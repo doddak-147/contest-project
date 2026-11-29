@@ -1968,22 +1968,6 @@
     "source": "콘테스트코리아"
   },
   {
-    "id": "contestkorea-202611160001",
-    "title": "TripPups AI Game Hackathon 2026",
-    "organization": "Trip-Pups/HACK:ON(해커온)",
-    "start_date": "2026-11-16",
-    "deadline": "2026-11-28",
-    "category": "학문•과학•IT",
-    "category_group": "IT",
-    "eligibility": "대학생 , 대학원생 , 일반인 , 외국인",
-    "award": "상품(종합 1위 ElevenLabs Pro 3개월 (297달러 상당))",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "접수 중",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202611160001",
-    "source": "콘테스트코리아"
-  },
-  {
     "id": "contestkorea-202611160002",
     "title": "2027 춘천마임축제 메인포스터 디자인 공모전",
     "organization": "(사)춘천마임축제/(사)춘천마임축제",
@@ -2160,22 +2144,6 @@
     "source": "콘테스트코리아"
   },
   {
-    "id": "contestkorea-202611160046",
-    "title": "제14회 전국서석 예술제",
-    "organization": "전국서석문화예술진흥회",
-    "start_date": "2026-11-02",
-    "deadline": "2026-11-28",
-    "category": "음악•콩쿠르•댄스",
-    "category_group": "ETC",
-    "eligibility": "초등학생 , 중학생 , 고등학생",
-    "award": "기타 :상장 및 트로피",
-    "award_detail": "",
-    "apply_method": "",
-    "status": "마감 임박",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202611160046",
-    "source": "콘테스트코리아"
-  },
-  {
     "id": "contestkorea-202611160048",
     "title": "2026 프리모 전국음악콩쿠르",
     "organization": "프리모 음악예술기획",
@@ -2285,22 +2253,6 @@
     "apply_method": "온라인접수",
     "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202611170034",
-    "source": "콘테스트코리아"
-  },
-  {
-    "id": "contestkorea-202611170042",
-    "title": "2027 지역 창업 솔버톤 대회",
-    "organization": "서울대학교 대학연대 지역인재양성 사업단/강원대학교 KNU창업혁신원, 경상국립대학교 창업지원단, 국립순천대학교 창업지원단, 부산대학교 창업지원단, 서울대학교 창업지원단, 울산과학기술원(UNIST) 산학협력단, 전북대학교 창업지원단, 제주대학교 RISE사업단, 포항공과대학교(POSTECH) 산학처, 한국에너지공과대학교(KENTECH) 가치창출센터, 호서대학교 창업중심대학사업단",
-    "start_date": "2026-11-16",
-    "deadline": "2026-11-28",
-    "category": "아이디어•건축•창업",
-    "category_group": "ETC",
-    "eligibility": "대학생 , 일반인",
-    "award": "상금(총상금 : 4,000만원 / 1위 : 500만원)",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "마감 임박",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202611170042",
     "source": "콘테스트코리아"
   },
   {
@@ -2571,7 +2523,7 @@
     "award": "상금(총상금 : 300만원 / 1위 : 100만원)",
     "award_detail": "",
     "apply_method": "온라인접수",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202611200017",
     "source": "콘테스트코리아"
   },
@@ -2891,7 +2843,7 @@
     "award": "상품(커피 기프티콘 5만원 권 등)",
     "award_detail": "",
     "apply_method": "온라인접수",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030210001&str_no=202611250036",
     "source": "콘테스트코리아"
   },

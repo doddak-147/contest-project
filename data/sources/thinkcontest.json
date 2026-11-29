@@ -379,7 +379,7 @@
     "award": "1천만원 미만",
     "award_detail": "상장 및 기부금 영수증",
     "apply_method": "홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=109604",
     "source": "씽굿"
   },
@@ -1211,7 +1211,7 @@
     "award": "기타",
     "award_detail": "",
     "apply_method": "접수폼, 홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112122",
     "source": "씽굿"
   },
@@ -1581,22 +1581,6 @@
     "apply_method": "우편",
     "status": "접수 예정",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112402",
-    "source": "씽굿"
-  },
-  {
-    "id": "thinkcontest-112405",
-    "title": "제6회숏츠멘터리공모전[AI시대, 기후기록]",
-    "organization": "사단법인지속가능월드네트워크",
-    "start_date": "2026-10-12",
-    "deadline": "2026-11-28",
-    "category": "영상/UCC",
-    "category_group": "ETC",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음",
-    "award": "1천만원 미만",
-    "award_detail": "100만원",
-    "apply_method": "접수폼",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112405",
     "source": "씽굿"
   },
   {
@@ -2619,7 +2603,7 @@
     "award": "1천만원 미만",
     "award_detail": "50만원",
     "apply_method": "홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112885",
     "source": "씽굿"
   },
@@ -2779,7 +2763,7 @@
     "award": "1천만원 미만",
     "award_detail": "150만원",
     "apply_method": "홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112953",
     "source": "씽굿"
   },
@@ -2907,7 +2891,7 @@
     "award": "1천만원 미만",
     "award_detail": "30만원",
     "apply_method": "접수폼",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112983",
     "source": "씽굿"
   },
@@ -2923,7 +2907,7 @@
     "award": "1천만원 미만",
     "award_detail": "애플 에어팟",
     "apply_method": "홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112997",
     "source": "씽굿"
   },
@@ -3051,7 +3035,7 @@
     "award": "1억 미만~5천만원 이상",
     "award_detail": "3,000 만원",
     "apply_method": "기타",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113016",
     "source": "씽굿"
   },
@@ -3067,7 +3051,7 @@
     "award": "1천만원 미만",
     "award_detail": "100만원",
     "apply_method": "이메일",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113018",
     "source": "씽굿"
   },
@@ -3101,22 +3085,6 @@
     "apply_method": "이메일",
     "status": "접수 중",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113047",
-    "source": "씽굿"
-  },
-  {
-    "id": "thinkcontest-113052",
-    "title": "2027 지역 창업 솔버톤 대회",
-    "organization": "서울대학교 대학연대 지역인재양성 사업단",
-    "start_date": "2026-11-16",
-    "deadline": "2026-11-28",
-    "category": "기획/아이디어, 취업/창업",
-    "category_group": "ETC",
-    "eligibility": "대학생, 대학원생, 일반인",
-    "award": "5천만원 미만~3천만원 이상",
-    "award_detail": "",
-    "apply_method": "접수폼",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113052",
     "source": "씽굿"
   },
   {
@@ -3547,7 +3515,7 @@
     "award": "기타",
     "award_detail": "",
     "apply_method": "홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113150",
     "source": "씽굿"
   },
@@ -3979,7 +3947,7 @@
     "award": "1천만원 미만",
     "award_detail": "300만원",
     "apply_method": "홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113226",
     "source": "씽굿"
   },
@@ -3995,7 +3963,7 @@
     "award": "기타",
     "award_detail": "",
     "apply_method": "접수폼",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113240",
     "source": "씽굿"
   },
@@ -4203,7 +4171,7 @@
     "award": "1천만원 미만",
     "award_detail": "100만원",
     "apply_method": "접수폼",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113269",
     "source": "씽굿"
   },
