@@ -30,6 +30,19 @@ def status_for(start_date, deadline, today=None):
     return "open"
 
 
+def effective_deadline(contest):
+    return contest.corrected_deadline or contest.deadline
+
+
+def deadline_correction(contest):
+    if contest.corrected_deadline:
+        return {"deadline": contest.corrected_deadline, "original_deadline": contest.deadline,
+                "evidence_url": contest.deadline_evidence_url}
+    return None
+
+
 def contest_payload(contest):
-    return {**contest.data, "id": contest.id, "status_code": status_for(contest.start_date, contest.deadline),
-            "last_seen_at": contest.last_seen_at}
+    deadline = effective_deadline(contest)
+    return {**contest.data, "id": contest.id, "deadline": deadline,
+            "status_code": status_for(contest.start_date, deadline),
+            "deadline_correction": deadline_correction(contest), "last_seen_at": contest.last_seen_at}

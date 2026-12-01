@@ -4,7 +4,7 @@ Requires requirements-dev.txt and an installed Chrome/Chromium (or CHROME_BIN).
 Produces screenshots/report in runtime/browser-qa; never uses personal browser data.
 """
 import base64
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 import json
 import os
 from pathlib import Path
@@ -24,8 +24,9 @@ sys.path.insert(0, str(ROOT))
 
 from backend.database import make_engine, session_factory
 from backend.domain import today_kst, utc_now
+from backend.ingestion import ingest_snapshot
 from backend.migrations import upgrade_schema
-from backend.models import User
+from backend.models import Contest, User
 from backend.security import PASSWORDS
 
 
@@ -172,12 +173,29 @@ def main():
 
                 browser.evaluate("document.querySelector('[data-action=bookmark]').click()")
                 browser.wait("document.getElementById('savedCount').textContent==='1'", "guest bookmark")
+                saved_id = browser.evaluate("document.querySelector('.board-card').dataset.contestId")
+                today = date.fromisoformat(today_kst())
+                deadline = (today + timedelta(days=3)).isoformat()
+                engine = make_engine(database_url)
+                try:
+                    with session_factory(engine)() as db:
+                        contest = db.get(Contest, saved_id)
+                        if contest.deadline == deadline:
+                            deadline = (today + timedelta(days=2)).isoformat()
+                        ingest_snapshot(db, [{**contest.data, "deadline": deadline}])
+                finally:
+                    engine.dispose()
+                browser.command("Page.reload")
+                browser.wait("document.querySelector('.board-notice.urgent')?.textContent==='3일 내 마감' && "
+                             "[...document.querySelectorAll('.board-notice')].some(e=>e.textContent.includes('마감일 변경'))",
+                             "guest notices after deadline change")
                 browser.evaluate("document.getElementById('accountButton').click();document.getElementById('accountSwitch').click();")
                 browser.evaluate(f"document.getElementById('username').value='qa-member';document.getElementById('displayName').value='검증 사용자';document.getElementById('password').value={json.dumps(password)};document.getElementById('accountForm').requestSubmit()")
                 browser.wait("!document.getElementById('logoutButton').hidden && document.getElementById('savedCount').textContent==='0'", "separate account storage")
                 checks.append("registration separates guest storage from account storage")
                 browser.evaluate("document.getElementById('importGuest').click()")
                 browser.wait("document.getElementById('savedCount').textContent==='1' && !document.getElementById('importGuest').disabled", "explicit guest import")
+                browser.wait("document.querySelector('.board-notice.urgent')?.textContent==='3일 내 마감'", "account deadline reminder")
                 browser.evaluate("document.querySelector('.board-card [data-action=tracker]').click()")
                 browser.wait("document.getElementById('trackerDialog').open", "tracker dialog")
                 browser.evaluate("document.getElementById('trackerProgress').value='preparing';document.getElementById('trackerNote').value='기기 간 동기화 검증 메모';document.querySelector('.checklist-field input').checked=true;document.getElementById('trackerForm').requestSubmit()")
@@ -185,6 +203,7 @@ def main():
                 stored = browser.evaluate("fetch('/api/tracker').then(r=>r.json()).then(r=>r.entries[0])")
                 assert stored["note"] == "기기 간 동기화 검증 메모" and stored["progress"] == "preparing"
                 checks.append("account tracker persists progress, notes and checklist")
+                checks.append("guest deadline changes and account three-day reminders render")
                 browser.evaluate("document.querySelector('.filter-panel').scrollIntoView({behavior:'instant'})")
                 browser.screenshot(evidence / "catalogue-desktop.png")
                 browser.command("Emulation.setDeviceMetricsOverride", width=390, height=844, deviceScaleFactor=1, mobile=True)
@@ -216,12 +235,26 @@ def main():
                 login_form(browser, "qa-operator", password)
                 browser.evaluate("document.getElementById('adminLink').click()")
                 browser.wait("document.querySelectorAll('.admin-metrics article').length===4", "admin dashboard")
+                browser.wait("document.querySelectorAll('#adminOperations article').length===2", "operations status cards")
                 conflict_count = browser.evaluate("document.querySelectorAll('[data-conflict]').length")
                 if conflict_count:
-                    browser.evaluate("document.querySelector('[data-conflict] input[name=note]').value='원문 비교를 통한 검토 완료';document.querySelector('[data-conflict]').requestSubmit()")
+                    corrected_date = (today + timedelta(days=60)).isoformat()
+                    corrected_id = browser.evaluate(f"""(() => {{
+                        const form = document.querySelector('[data-conflict]');
+                        form.elements.note.value = '원문 비교를 통한 검토 완료';
+                        form.elements.correctionMode.value = 'apply';
+                        form.elements.correctionMode.dispatchEvent(new Event('change', {{bubbles: true}}));
+                        form.elements.deadline.value = {json.dumps(corrected_date)};
+                        form.elements.evidence.value = 'https://organizer.example/notice';
+                        form.requestSubmit();
+                        return form.elements.contest.value;
+                    }})()""")
                     browser.wait("document.getElementById('auditList').textContent.includes('conflict.review')", "conflict audit")
+                    corrected = client.get(origin + "/api/contests/" + corrected_id).json()
+                    assert corrected["deadline"] == corrected_date
+                    assert corrected["deadline_correction"]["evidence_url"] == "https://organizer.example/notice"
                 browser.screenshot(evidence / "admin-desktop.png")
-                checks.append("authorized admin dashboard and conflict audit work")
+                checks.append("admin operation status and verified deadline correction work")
                 assert browser.evaluate("fetch('/api/admin/overview',{credentials:'omit'}).then(r=>r.status)") == 401
                 checks.append("admin API rejects unauthenticated requests")
                 assert not browser.exceptions, browser.exceptions

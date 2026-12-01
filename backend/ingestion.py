@@ -7,8 +7,8 @@ from uuid import uuid4
 
 from sqlalchemy import select
 
-from .domain import identity, today_kst, utc_now
-from .models import CollectionRun, Contest, ContestAlias, ContestChange, DataConflict, SourceRecord
+from .domain import effective_deadline, identity, today_kst, utc_now
+from .models import CollectionRun, Contest, ContestAlias, ContestChange, DataConflict, DeadlineChange, SourceRecord
 
 WATCHED = ("title", "organization", "start_date", "deadline", "category", "category_group",
            "eligibility", "award", "award_detail", "apply_method", "sources")
@@ -74,7 +74,8 @@ def ingest_snapshot(db, contests, raw=None, metadata=None, run_id=None):
         data = dict(data)
         data.setdefault("sources", [{"id": data["id"], "name": data.get("source", "출처"), "url": data["link"]}])
         data.setdefault("aliases", [data["id"]])
-        contest = db.get(Contest, data["id"])
+        contest = db.get(Contest, data["id"], with_for_update=True)
+        previous_deadline = effective_deadline(contest) if contest else None
         if contest is None:
             contest = Contest(id=data["id"], first_seen_at=now)
             db.add(contest)
@@ -93,6 +94,9 @@ def ingest_snapshot(db, contests, raw=None, metadata=None, run_id=None):
         db.flush()
         if change:
             db.add(ContestChange(contest_id=contest.id, kind=kind, changes=change, detected_at=now, run_id=run.id))
+        if previous_deadline and previous_deadline != effective_deadline(contest):
+            db.add(DeadlineChange(contest_id=contest.id, before=previous_deadline, after=effective_deadline(contest),
+                                  kind="source", detected_at=utc_now()))
         for alias in {contest.id, *data["aliases"]}:
             mapping = db.get(ContestAlias, alias)
             if mapping:

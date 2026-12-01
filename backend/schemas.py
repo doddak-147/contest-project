@@ -1,7 +1,7 @@
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_validator, model_validator
 
 from .domain import CHECKLIST
 
@@ -50,9 +50,29 @@ class CollectRequest(StrictModel):
     max_pages: int = Field(default=5, ge=1, le=20)
 
 
+class DeadlineCorrection(StrictModel):
+    contest_id: str = Field(min_length=1, max_length=160)
+    deadline: date | None
+    evidence_url: HttpUrl | None = None
+
+    @model_validator(mode="after")
+    def require_evidence(self):
+        if (self.deadline is None) != (self.evidence_url is None):
+            raise ValueError("정정할 날짜와 원문 주소를 함께 입력하세요.")
+        if self.evidence_url and (self.evidence_url.username or self.evidence_url.password):
+            raise ValueError("인증 정보가 없는 공개 원문 주소를 입력하세요.")
+        return self
+
+
 class ReviewConflict(StrictModel):
     status: Literal["resolved", "ignored"]
     note: str = Field(min_length=5, max_length=1000)
+    correction: DeadlineCorrection | None = None
+
+    @field_validator("note", mode="before")
+    @classmethod
+    def trim_note(cls, value):
+        return value.strip() if isinstance(value, str) else value
 
 
 class RoleChange(StrictModel):

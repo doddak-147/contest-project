@@ -8,6 +8,7 @@ User=contestly
 Group=contestly
 WorkingDirectory=/opt/contestly
 EnvironmentFile=/etc/contestly/contestly.env
+Environment=CONTESTLY_BACKUP_DIR=/var/lib/contestly/backups
 StateDirectory=contestly
 StateDirectoryMode=0750
 ExecStartPre=/opt/contestly/.venv/bin/python -m backend.manage init-db

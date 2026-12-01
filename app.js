@@ -68,8 +68,15 @@ function loadTracker() {
 
 function saveTracker() {
   if (Api.user) return;
-  for (const contest of [...state.contests, ...state.boardContests]) {
-    if (state.tracker[contest.id]) state.tracker[contest.id].snapshot = contest;
+  const catalogue = new Map([...state.contests, ...state.boardContests].map((contest) => [contest.id, contest]));
+  for (const [id, entry] of Object.entries(state.tracker)) {
+    const contest = catalogue.get(id);
+    if (!contest) continue;
+    const previous = entry.snapshot?.deadline;
+    if (previous && contest.deadline && previous !== contest.deadline) {
+      entry.deadlineChange = { before: previous, after: contest.deadline };
+    }
+    entry.snapshot = contest;
   }
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state.tracker));
 }
@@ -213,6 +220,7 @@ function createCard(contest) {
       <div class="contest-sources" aria-label="공모전 출처">
         <span>출처</span>
         ${contest.sources.map((source) => `<a href="${safeLink(source.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(source.name)}에서 공고 열기">${escapeHtml(source.name)} ↗</a>`).join("")}
+        ${contest.deadline_correction ? `<a href="${safeLink(contest.deadline_correction.evidence_url)}" target="_blank" rel="noopener noreferrer" title="수집 마감일 ${escapeHtml(contest.deadline_correction.original_deadline)}">마감일 정정 근거 ↗</a>` : ""}
         ${state.apiMode ? '<button class="history-button" type="button" data-action="history">변경 이력</button>' : ""}
       </div>
       ${saved ? `
@@ -360,11 +368,20 @@ async function goToPage(page) {
 function createBoardItem(contest) {
   const tracker = state.tracker[contest.id];
   const completed = tracker.checklist?.length || 0;
+  const deadline = getDeadlineInfo(contest.deadline, contest.start_date);
+  const days = getDDay(contest.deadline);
+  const near = tracker.progress !== "submitted" && deadline.status === "urgent" && days <= 3;
+  const change = tracker.deadlineChange;
+  const notices = [
+    near ? `<span class="board-notice urgent">${days === 0 ? "오늘 마감" : "3일 내 마감"}</span>` : "",
+    change ? `<span class="board-notice">마감일 변경 · ${formatDate(change.before)} → ${formatDate(change.after)}</span>` : "",
+  ].filter(Boolean);
   return `
     <article class="board-card" data-contest-id="${escapeHtml(contest.id)}">
-      <span class="board-dday">${getDeadlineInfo(contest.deadline).label}</span>
+      <span class="board-dday">${deadline.label}</span>
       <h4>${escapeHtml(contest.title)}</h4>
       <p>${completed}/5 체크 · ${tracker.note ? "메모 있음" : "메모 없음"}</p>
+      ${notices.length ? `<div class="board-notices">${notices.join("")}</div>` : ""}
       <div class="board-card-actions">
         <select data-action="progress" aria-label="${escapeHtml(contest.title)} 진행 상태">
           ${Object.entries(PROGRESS).map(([value, item]) => `<option value="${value}"${tracker.progress === value ? " selected" : ""}>${item.label}</option>`).join("")}
@@ -619,8 +636,12 @@ async function loadContests() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     state.contests = Array.isArray(data) ? data.map(normalizeContest) : [];
-    state.boardContests = Object.values(state.tracker).filter((entry) => entry.snapshot).map((entry) => normalizeContest(entry.snapshot));
+    const current = new Map(state.contests.map((contest) => [contest.id, contest]));
+    state.boardContests = Object.values(state.tracker)
+      .filter((entry) => entry.snapshot && !current.has(getContestId(entry.snapshot)))
+      .map((entry) => normalizeContest(entry.snapshot));
     migrateTrackerAliases();
+    saveTracker();
     populateCategoryFilter();
     updateStats();
     render();
@@ -686,7 +707,7 @@ async function refreshTracker() {
     state.tracker = {};
     state.boardContests = result.entries.map((entry) => {
       state.tracker[entry.contest.id] = { progress: entry.progress, note: entry.note, checklist: entry.checklist,
-        version: entry.version, savedAt: entry.savedAt };
+        version: entry.version, savedAt: entry.savedAt, deadlineChange: entry.deadlineChange };
       return normalizeContest(entry.contest);
     });
   } else {
@@ -730,8 +751,10 @@ async function showHistory(contest) {
     const result = await Api.request(`/api/contests/${encodeURIComponent(contest.id)}/history`);
     const fields = { title: "제목", organization: "주최기관", start_date: "접수 시작", deadline: "마감일", category: "분야", eligibility: "응모 대상", award: "시상", sources: "출처", category_group: "분류", award_detail: "시상 상세", apply_method: "접수 방법" };
     const valueText = (value) => Array.isArray(value) ? value.map((source) => source.name).join(", ") : String(value ?? "미정");
+    const labels = { created: "처음 확인한 공고", source_updated: "출처 정보 변경",
+      deadline_corrected: "관리자 마감일 정정", deadline_reverted: "마감일 정정 취소" };
     document.getElementById("historyList").innerHTML = `<p class="dialog-contest-title">${escapeHtml(result.title)}</p>` + result.items.map((item) => `
-      <article class="history-item"><strong>${item.kind === "created" ? "처음 확인한 공고" : item.kind === "source_updated" ? "출처 정보 변경" : "공고 정보 변경"}</strong>
+      <article class="history-item"><strong>${labels[item.kind] || "수집 정보 변경"}</strong>
       <time>${escapeHtml(new Date(item.detected_at).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" }))}</time>
       ${Object.entries(item.changes).map(([field, change]) => `<p>${escapeHtml(fields[field] || field)}: ${escapeHtml(valueText(change.before))} → ${escapeHtml(valueText(change.after))}</p>`).join("")}</article>`).join("");
     document.getElementById("historyDialog").showModal();

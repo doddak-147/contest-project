@@ -48,13 +48,33 @@ runuser -u contestly -- env DATABASE_URL=sqlite:////var/lib/contestly/contestly.
 
 ### 자동 수집과 백업
 
-앱 시작을 확인하고 타이머를 활성화합니다. 수집은 한국 시간 09시, SQLite 백업은 03시에 실행됩니다. 각 작업의 로그는 `journalctl -u contestly-collect` 또는 `journalctl -u contestly-backup`으로 봅니다. 백업 보관 기간과 외부 복사는 서버 운영 정책에 맞춰 정합니다.
+앱 시작을 확인하고 타이머를 활성화합니다. 수집은 한국 시간 09시, SQLite 백업은 03시에 실행됩니다. 모니터는 15분마다 상태를 점검합니다. 각 작업의 로그는 `journalctl -u contestly-collect`, `journalctl -u contestly-backup`, `journalctl -u contestly-monitor`로 봅니다.
 
 ```sh
 systemctl start contestly-backup.service
-systemctl enable --now contestly-collect.timer contestly-backup.timer
+systemctl enable --now contestly-collect.timer contestly-backup.timer contestly-monitor.timer
+systemctl start contestly-monitor.service
 systemctl list-timers 'contestly-*' --no-pager
 ```
+
+기존 Ubuntu 배포에 적용할 때는 먼저 로컬 백업을 확보하고 설치 명령으로 유닛을 갱신합니다. 앱을 재시작하면 Alembic이 기존 DB를 갱신합니다.
+
+```sh
+cd /opt/contestly
+systemctl start contestly-backup.service
+git pull --ff-only
+sh deploy/systemd/install.sh
+systemctl restart contestly
+curl --fail --retry 5 --retry-connrefused http://127.0.0.1:8001/api/health
+systemctl enable --now contestly-monitor.timer
+systemctl start contestly-monitor.service
+```
+
+### 수집·백업 실패 알림
+
+운영 관리의 **수집·백업 점검**에서 마지막 성공, 최근 실행, 실패 사유를 확인합니다. 모니터를 시작한 이후 수집은 09시 45분, 백업은 03시 30분까지 예약 실행 기록이 없으면 누락으로 표시합니다.
+
+외부로 알리려면 `/etc/contestly/contestly.env`에 `CONTESTLY_ALERT_WEBHOOK_URL`을 설정합니다. 수신기는 HTTPS POST로 `{"event":"contestly.operations","alerts":[{"task":"collection","status":"failed","at":"..."}]}` 형태의 JSON을 받습니다. 전송에 실패하면 다음 점검에서 재시도하고 전송에 성공한 같은 장애는 반복해서 보내지 않습니다. 설정을 바꾼 뒤 `systemctl start contestly-monitor.service`로 점검할 수 있습니다.
 
 ## Docker Compose 배포 준비
 
@@ -94,7 +114,7 @@ docker ps --format 'table {{.Names}}\t{{.Ports}}\t{{.Status}}'
 | `backup` | 기동 시 및 이후 한국 날짜마다 1회 백업, `database_backups` 볼륨 |
 | `proxy` | Caddy HTTPS, 인증서·설정 영속 볼륨 |
 
-예약 수집 실패는 자동 무한 재시도하지 않습니다. 원인을 확인하고 관리자 화면이나 CLI로 다시 실행합니다. 예약 백업은 실패 시 30초 후 다시 시도합니다. 백업 보관 기간별 삭제와 외부 저장소 복제는 아직 자동화하지 않았습니다. 같은 호스트의 볼륨만으로는 호스트 손실에 대비할 수 없으므로 별도 저장소로의 복사가 필요합니다.
+예약 수집이 실패하면 원인을 확인하고 관리자 화면이나 CLI로 다시 실행합니다. Compose의 예약 백업은 로컬 백업이 생성될 때까지 30초 간격으로 시도합니다. 별도 저장소에 보관하려면 아래 외부 복사 절차를 사용합니다.
 
 ## 일상 점검과 장애 대응
 
@@ -113,7 +133,9 @@ docker compose exec app python -m backend.manage collect --sources wevity --max-
 | 중단 후 수집 중으로 남음 | 프로세스 상태 확인, 1시간 임대 만료 후 다음 수집에서 회수; 실행 중인 잠금 강제 삭제 금지 |
 | 기록 저장 409 | 다른 기기의 최신 기록을 불러온 뒤 수정 내용을 다시 적용 |
 | 헬스 체크 503 | DB 컨테이너 상태·연결 설정·디스크 확인; DB 파일/볼륨을 지우지 않음 |
-| 마감일 충돌 | 양쪽 원문 확인 → 검토 메모와 처리 상태 저장; 이 작업은 공고 자동 병합이 아님 |
+| 마감일 충돌 | 양쪽 공고와 주최 측 요강 확인 → 대상 공고·날짜·원문 주소·근거 입력 → 공개 목록과 감사 로그 확인 |
+
+관리자 화면의 **마감일 정보 충돌 검토**에서 정정할 공고를 선택합니다. 목록·검색 필터·도전 보드·캘린더에는 정정값을 적용합니다. 수집 원본과 변경 이력은 보관하며 **정정 취소**를 선택하면 마지막으로 수집한 날짜를 사용합니다.
 
 ## SQLite 백업·복원 실증
 
@@ -131,6 +153,30 @@ py -3 -B scripts/verify_recovery.py
 ```
 
 보고서와 실증 DB는 `runtime/recovery-qa/run-*/`에 생성됩니다. 검증 보고서의 소요 시간은 해당 데이터·장비에서 측정한 값이지 운영 환경의 복구 시간 보장은 아닙니다.
+
+## 외부 백업과 보관 정리
+
+별도 저장소를 서버에 마운트하고 `contestly` 계정에 쓰기 권한을 설정합니다. 마운트의 루트에서 파일 하드 링크를 지원해야 합니다. 프로그램은 마운트 상태와 로컬 백업 디렉터리와의 파일시스템 분리를 확인합니다. `/mnt/contestly-backup`은 아래 예시의 경로입니다.
+
+시스템 타이머에서 자동 복사하려면 `/etc/contestly/contestly.env`에 `CONTESTLY_BACKUP_REPLICA_DIR=/mnt/contestly-backup`을 설정합니다. `systemctl edit contestly-backup.service`로 다음 설정을 추가하고 `systemctl daemon-reload` 뒤 백업 서비스를 실행합니다. 복사가 실패하면 로컬 백업은 보존하고 운영 화면에 일부 실패로 표시합니다.
+
+```ini
+[Service]
+ReadWritePaths=-/mnt/contestly-backup
+```
+
+이미 생성한 파일을 복사하거나, 로컬에서 정리할 목록을 확인하는 방법입니다. 보관 명령은 예약 파일명에 해당하는 백업만 다루며, DB 종류마다 최신 `--keep`개를 보관합니다. 더 오래된 백업은 외부의 파일과 매니페스트를 대조해 확인한 경우에만 정리 대상에 포함합니다. `--apply`를 추가해야 실제 로컬 쌍을 삭제합니다.
+
+```sh
+cd /opt/contestly
+runuser -u contestly -- .venv/bin/python -m backend.manage replicate-backup \
+  --input /var/lib/contestly/backups/contestly-20261201T023037Z.sqlite \
+  --destination /mnt/contestly-backup
+runuser -u contestly -- .venv/bin/python -m backend.manage backup-retention \
+  --directory /var/lib/contestly/backups --destination /mnt/contestly-backup --keep 14
+```
+
+외부 복사본을 시험 복원할 때는 `restore --input`에 마운트의 백업 파일을 지정하고 `--target`에 새 DB를 지정합니다. 체크섬, DB 무결성, 테이블별 건수 검증 결과를 확인합니다.
 
 ## PostgreSQL 백업·별도 DB 복원
 

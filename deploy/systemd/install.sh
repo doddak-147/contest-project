@@ -30,6 +30,7 @@ fi
 install -m 0644 deploy/systemd/contestly.service \
     deploy/systemd/contestly-collect.service deploy/systemd/contestly-collect.timer \
     deploy/systemd/contestly-backup.service deploy/systemd/contestly-backup.timer \
+    deploy/systemd/contestly-monitor.service deploy/systemd/contestly-monitor.timer \
     /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable --now contestly.service
