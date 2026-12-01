@@ -83,6 +83,12 @@ def replicate_backup(source, destination):
 def prune_local_backups(directory, destination, keep, *, apply=False):
     directory = Path(directory).resolve(strict=True)
     destination = mounted_backup_directory(directory, destination)
+    return apply_retention(directory, keep, lambda snapshot, metadata: (
+        verified_snapshot(destination / snapshot.name) == metadata
+    ), apply=apply)
+
+
+def apply_retention(directory, keep, replica_matches, *, apply=False):
     if keep < 1:
         raise ValueError("최신 백업을 하나 이상 보관해야 합니다.")
     snapshots = {".sqlite": [], ".dump": []}
@@ -103,7 +109,7 @@ def prune_local_backups(directory, destination, keep, *, apply=False):
     for items in snapshots.values():
         for _, snapshot, metadata in sorted(items, reverse=True)[keep:]:
             try:
-                verified = verified_snapshot(destination / snapshot.name) == metadata
+                verified = replica_matches(snapshot, metadata)
             except (ValueError, OSError):
                 verified = False
             if not verified:

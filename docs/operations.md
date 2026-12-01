@@ -178,6 +178,43 @@ runuser -u contestly -- .venv/bin/python -m backend.manage backup-retention \
 
 외부 복사본을 시험 복원할 때는 `restore --input`에 마운트의 백업 파일을 지정하고 `--target`에 새 DB를 지정합니다. 체크섬, DB 무결성, 테이블별 건수 검증 결과를 확인합니다.
 
+### Google Drive에 암호화 백업
+
+Ubuntu systemd 배포에서 `rclone`으로 Google Drive에 백업합니다. 앱은 DB와 매니페스트를 암호화 remote에 복사하고 업로드한 파일을 다시 내려받아 원본과 대조합니다. 복사가 실패하면 로컬 백업은 보존되고 관리자 화면에는 일부 실패가 표시됩니다.
+
+1. [rclone의 Google Drive 가이드](https://rclone.org/drive/#making-your-own-client-id)에 따라 Google Cloud 프로젝트에서 Drive API를 사용 설정하고 **데스크톱 앱** OAuth 클라이언트를 준비합니다. 개인 Drive를 사용할 때 권한 범위는 `drive.file`을 선택해 앱이 만든 파일과 폴더만 접근하도록 합니다. 외부 사용자용 앱을 테스트 상태로 두면 갱신 토큰이 7일 뒤 만료되므로 장기 자동 백업에서는 [게시 상태](https://developers.google.com/identity/protocols/oauth2#expiration)를 확인합니다.
+2. 로컬에서 기존 SSH 명령에 `-L 127.0.0.1:53682:127.0.0.1:53682`를 붙여 접속합니다. 서버가 아래 설정 도중 브라우저 인증을 물으면 `y`를 선택하고, 로컬 브라우저에서 표시된 루프백 링크를 열어 본인 Google 계정으로 승인합니다. [rclone SSH 터널 안내](https://rclone.org/remote_setup/#configuring-using-ssh-tunnel)
+3. 서버에 `rclone`을 설치하고 전용 계정으로 설정합니다.
+
+```sh
+apt-get update
+apt-get install -y rclone
+install -d -o contestly -g contestly -m 0700 /var/lib/contestly/rclone
+runuser -u contestly -- rclone --config /var/lib/contestly/rclone/rclone.conf config
+```
+
+`contestly-drive`는 `drive` 유형으로 만들고 위에서 준비한 OAuth 클라이언트와 `drive.file` 범위를 사용합니다. 이어서 `contestly-crypt`를 `crypt` 유형으로 만들고 대상은 `contestly-drive:Contestly-backups`로 지정합니다. 암호화 암호와 추가 암호를 사용했다면 둘 다 별도 안전한 위치에 보관해야 서버 유실 후 복원할 수 있습니다. `rclone.conf`에는 갱신 토큰과 암호화 정보가 들어 있습니다. [암호화 remote 설정](https://rclone.org/crypt/)
+
+4. 운영 코드가 갱신된 상태에서 `/etc/contestly/contestly.env`에 `CONTESTLY_BACKUP_DRIVE_REMOTE=contestly-crypt:`를 추가하고 아래 명령을 실행합니다. 백업 로그의 `replica.verified`가 `true`인지 확인합니다. 같은 설정을 매일 03시 예약 백업에 사용합니다.
+
+```sh
+chmod 0600 /var/lib/contestly/rclone/rclone.conf
+systemctl start contestly-backup.service
+journalctl -u contestly-backup.service -n 35 --no-pager
+```
+
+아래 `--drive-snapshot`에는 로그의 `replica.file` 값을 넣습니다. 복원은 별도 SQLite 파일에서 수행됩니다. 보관 정리는 Drive 사본을 내려받아 체크섬을 확인하며 기본 실행은 정리 목록만 표시합니다.
+
+```sh
+cd /opt/contestly
+restore_dir=$(runuser -u contestly -- mktemp -d /var/lib/contestly/restore-check.XXXXXX)
+runuser -u contestly -- .venv/bin/python -m backend.manage restore \
+  --drive-snapshot contestly-20261201T030000Z.sqlite --drive-remote contestly-crypt: \
+  --target "sqlite:///$restore_dir/recovered.sqlite"
+runuser -u contestly -- .venv/bin/python -m backend.manage backup-retention \
+  --directory /var/lib/contestly/backups --drive-remote contestly-crypt: --keep 14
+```
+
 ## PostgreSQL 백업·별도 DB 복원
 
 수동 백업 예시입니다. 파일 이름은 매번 바꿉니다.

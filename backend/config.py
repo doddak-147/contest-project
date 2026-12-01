@@ -20,6 +20,8 @@ class Settings:
     backup_dir: Path = ROOT / "backups"
     alert_webhook_url: str = ""
     backup_replica_dir: Path | None = None
+    backup_drive_remote: str = ""
+    rclone_config: Path = Path("/var/lib/contestly/rclone/rclone.conf")
 
     @classmethod
     def from_env(cls):
@@ -36,4 +38,6 @@ class Settings:
             backup_dir=Path(os.getenv("CONTESTLY_BACKUP_DIR", str(ROOT / "backups"))),
             alert_webhook_url=os.getenv("CONTESTLY_ALERT_WEBHOOK_URL", "").strip(),
             backup_replica_dir=Path(replica_dir) if replica_dir else None,
+            backup_drive_remote=os.getenv("CONTESTLY_BACKUP_DRIVE_REMOTE", "").strip(),
+            rclone_config=Path(os.getenv("RCLONE_CONFIG", "/var/lib/contestly/rclone/rclone.conf")),
         )

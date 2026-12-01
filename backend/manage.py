@@ -8,10 +8,11 @@ import time
 
 from sqlalchemy import select
 
-from .backup import backup_database, prune_local_backups, replicate_backup, restore_database
+from .backup import apply_retention, backup_database, prune_local_backups, replicate_backup, restore_database
 from .config import Settings
 from .database import make_engine, session_factory
 from .domain import KST, utc_now
+from .drive_backup import DriveBackup
 from .ingestion import import_directory
 from .migrations import upgrade_schema
 from .models import CollectionRun, User
@@ -20,15 +21,15 @@ from .ops_monitor import monitor_once, record_backup_outcome
 from .security import PASSWORDS
 
 
-def run_backup(database_url, output, replica_dir=None, *, scheduled=False):
+def run_backup(database_url, output, replica_dir=None, *, drive=None, scheduled=False):
     try:
         result = backup_database(database_url, output)
     except Exception as error:
         record_backup_outcome(output.parent, "failed", str(error)[-400:], scheduled=scheduled)
         raise
-    if replica_dir:
+    if drive or replica_dir:
         try:
-            result["replica"] = replicate_backup(output, replica_dir)
+            result["replica"] = drive.upload(output) if drive else replicate_backup(output, replica_dir)
         except (OSError, ValueError):
             record_backup_outcome(output.parent, "partial", "로컬 백업을 저장했지만 외부 복사 검증에 실패했습니다.",
                                   scheduled=scheduled)
@@ -58,33 +59,51 @@ def main():
     backup.add_argument("--scheduled", action="store_true", help="예약 백업 이력으로 기록")
     replica = commands.add_parser("replicate-backup")
     replica.add_argument("--input", type=Path, required=True)
-    replica.add_argument("--destination", type=Path)
+    destinations = replica.add_mutually_exclusive_group()
+    destinations.add_argument("--destination", type=Path)
+    destinations.add_argument("--drive-remote", help="Google Drive 암호화 rclone remote (예시 contestly-crypt:)")
     retention = commands.add_parser("backup-retention")
     retention.add_argument("--directory", type=Path)
-    retention.add_argument("--destination", type=Path)
+    destinations = retention.add_mutually_exclusive_group()
+    destinations.add_argument("--destination", type=Path)
+    destinations.add_argument("--drive-remote")
     retention.add_argument("--keep", type=int, required=True)
     retention.add_argument("--apply", action="store_true", help="검증된 오래된 로컬 백업 삭제")
     restore = commands.add_parser("restore")
-    restore.add_argument("--input", type=Path, required=True)
+    restore_sources = restore.add_mutually_exclusive_group(required=True)
+    restore_sources.add_argument("--input", type=Path)
+    restore_sources.add_argument("--drive-snapshot", help="Google Drive에 저장된 백업 파일명")
+    restore.add_argument("--drive-remote")
     restore.add_argument("--target", required=True, help="비어 있는 별도 DB의 URL")
     args = parser.parse_args()
     settings = Settings.from_env()
+    remote = getattr(args, "drive_remote", None) or settings.backup_drive_remote
+    drive = DriveBackup(remote, settings.rclone_config) if remote and not getattr(args, "destination", None) else None
     if args.command == "backup":
-        result = run_backup(settings.database_url, args.output, settings.backup_replica_dir, scheduled=args.scheduled)
+        result = run_backup(settings.database_url, args.output, settings.backup_replica_dir, drive=drive,
+                            scheduled=args.scheduled)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return
     if args.command in ("replicate-backup", "backup-retention"):
         destination = args.destination or settings.backup_replica_dir
-        if not destination:
-            parser.error("외부 백업 마운트(--destination)를 지정하세요.")
+        if not (drive or destination):
+            parser.error("외부 백업 마운트(--destination) 또는 Google Drive(--drive-remote)를 지정하세요.")
         if args.command == "replicate-backup":
-            result = replicate_backup(args.input, destination)
+            result = drive.upload(args.input) if drive else replicate_backup(args.input, destination)
         else:
-            result = prune_local_backups(args.directory or settings.backup_dir, destination, args.keep, apply=args.apply)
+            directory = args.directory or settings.backup_dir
+            if drive:
+                drive.validate_remote()
+                result = apply_retention(directory, args.keep, drive.matches, apply=args.apply)
+            else:
+                result = prune_local_backups(directory, destination, args.keep, apply=args.apply)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return
     if args.command == "restore":
-        print(json.dumps(restore_database(args.input, args.target), ensure_ascii=False, indent=2))
+        if args.drive_snapshot and not drive:
+            parser.error("복원에 사용할 Google Drive(--drive-remote)를 지정하세요.")
+        result = drive.restore(args.drive_snapshot, args.target) if args.drive_snapshot else restore_database(args.input, args.target)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
         return
     engine = make_engine(settings.database_url)
     factory = session_factory(engine)
@@ -136,7 +155,7 @@ def main():
             destination = args.directory / f"contestly-{day}-{datetime.now(KST).strftime('%H%M%S')}{suffix}"
             if not completed:
                 try:
-                    run_backup(settings.database_url, destination, settings.backup_replica_dir, scheduled=True)
+                    run_backup(settings.database_url, destination, settings.backup_replica_dir, drive=drive, scheduled=True)
                     print(f"일일 백업 완료: {destination}", flush=True)
                 except Exception as error:
                     print(f"일일 백업 실패: {type(error).__name__}", flush=True)
