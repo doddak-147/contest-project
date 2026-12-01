@@ -1,0 +1,9 @@
+[Unit]
+Description=Collect Contestly listings daily at 09:00 KST
+
+[Timer]
+OnCalendar=*-*-* 09:00:00 Asia/Seoul
+Persistent=true
+
+[Install]
+WantedBy=timers.target

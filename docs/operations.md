@@ -13,6 +13,49 @@ py -3 -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 
 `init-db`는 Alembic을 최신 버전까지 적용합니다. 기존 계정을 CLI로 자동 승격하지 않으며 기존 관리자가 화면에서 변경해야 합니다. 자기 자신의 관리자 권한을 내리는 요청은 거절합니다.
 
+## 기존 Nginx 서버에서 경량 배포
+
+Ubuntu에 Nginx가 이미 설치되어 있고 메모리 여유가 적을 때, FastAPI 한 프로세스를 systemd로 실행하고 SQLite를 사용합니다. `127.0.0.1:8001`을 앱 포트로 사용합니다. 코드와 가상환경은 `/opt/contestly`, DB·수집 데이터·백업은 `/var/lib/contestly`에 둡니다. 네트워크 변경 없이 앱과 DB부터 서버 안에서 확인할 수 있습니다.
+
+### 앱 설치와 내부 확인
+
+Ubuntu 서버에 `git`, `python3`, `python3-venv`가 필요합니다. 배포할 브랜치를 `/opt/contestly`에 체크아웃하고 `8001` 포트가 비어 있는지 확인합니다. 아래 명령은 root로 로그인한 서버에서 실행합니다.
+
+```sh
+cd /opt/contestly
+sh deploy/systemd/install.sh
+curl --fail http://127.0.0.1:8001/api/health
+```
+
+설치 명령은 전용 `contestly` 계정, 설정 파일, systemd 유닛을 준비합니다. 최초 설치 시 저장소의 스냅샷을 복사합니다. 앱은 시작할 때 DB 스키마와 스냅샷을 반영합니다. 실행 로그는 `journalctl -u contestly -n 60 --no-pager`로 확인합니다.
+
+### 공개 HTTPS 연결
+
+사용할 도메인의 DNS와 인증서가 준비되면 `/etc/contestly/contestly.env`의 `PUBLIC_ORIGIN`을 실제 HTTPS 주소로 설정합니다. [Nginx 프록시 위치 설정](../deploy/systemd/nginx-location.conf)은 해당 도메인의 HTTPS `server` 블록에 적용합니다. 기존 사이트와 같은 도메인을 재사용할 때는 그 사이트의 `location /`의 연결 대상을 교체합니다.
+
+```sh
+nginx -t && systemctl reload nginx
+systemctl restart contestly
+```
+
+브라우저나 `curl`에서 공개 주소의 `/api/health`를 확인합니다. 관리자 계정은 아래 명령으로 생성합니다. 서버 터미널에서 설정할 비밀번호를 입력합니다.
+
+```sh
+cd /opt/contestly
+runuser -u contestly -- env DATABASE_URL=sqlite:////var/lib/contestly/contestly.db \
+  /opt/contestly/.venv/bin/python -m backend.manage create-admin --username operator
+```
+
+### 자동 수집과 백업
+
+앱 시작을 확인하고 타이머를 활성화합니다. 수집은 한국 시간 09시, SQLite 백업은 03시에 실행됩니다. 각 작업의 로그는 `journalctl -u contestly-collect` 또는 `journalctl -u contestly-backup`으로 봅니다. 백업 보관 기간과 외부 복사는 서버 운영 정책에 맞춰 정합니다.
+
+```sh
+systemctl start contestly-backup.service
+systemctl enable --now contestly-collect.timer contestly-backup.timer
+systemctl list-timers 'contestly-*' --no-pager
+```
+
 ## Docker Compose 배포 준비
 
 필요 조건은 Docker Compose, 서비스 도메인의 서버 IP 연결, 외부 80/443 포트입니다. CI에서 이미지 빌드·PostgreSQL 복원·복원 DB에 연결한 앱 컨테이너 기동은 검증했습니다. Caddy·수집·백업을 포함한 Compose 전체 기동은 배포 서버에서 추가 확인해야 합니다. 아래 기본 절차는 80/443 포트를 이 서비스가 사용할 수 있는 서버 기준입니다.
