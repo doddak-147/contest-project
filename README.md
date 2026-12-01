@@ -2,7 +2,7 @@
 
 여러 사이트의 공모전을 통합 검색하고, 지원 준비부터 서비스 운영까지 관리하는 웹 애플리케이션입니다. 기존 정적 페이지를 **FastAPI + 관계형 DB** 구조로 확장했습니다.
 
-이어서 작업하려면 [작업 체크포인트·집에서 이어하기](docs/HANDOFF.md)를 먼저 확인하세요. 완료한 구현·CI 검증·확인한 서버 사양과 다음 조회 명령을 정리했습니다.
+네이버 클라우드에서 운영 중인 [Contestly 공개 서비스](https://service-contest-2026-api.duckdns.org/)를 이용할 수 있습니다. 배포 환경과 확인 결과는 [검증 기록](docs/verification.md#네이버-클라우드-공개-배포--2026-12-01)에 정리했습니다.
 
 ## 구현한 기능
 
@@ -53,7 +53,7 @@ py -3 -m backend.manage schedule
 
 `data/sources/*.json`은 출처별 마지막 성공 데이터, `data/contests.json`은 통합 목록, `data/collection-status.json`은 수집 결과입니다. 일부 출처가 실패하면 유효한 이전 데이터를 사용하고, 모두 실패하면 기존 통합 목록과 DB를 유지합니다. 최근 페이지 수집은 사이트 전체를 포괄하지 않습니다.
 
-`scripts/scrape.py`와 `Daily Contest Update` GitHub Actions는 **JSON만 갱신**합니다. 운영 DB 갱신에는 위의 `manage collect` 또는 `import-data`가 필요합니다. Docker 운영 환경에서는 별도 수집 컨테이너가 이를 담당합니다.
+`scripts/scrape.py`와 `Daily Contest Update` GitHub Actions는 **JSON만 갱신**합니다. 운영 DB 갱신에는 위의 `manage collect` 또는 `import-data`가 필요합니다. 공개 서버에서는 systemd 수집 타이머가, Docker 환경에서는 별도 수집 컨테이너가 이를 실행합니다.
 
 ## 검증
 
@@ -66,7 +66,7 @@ py -3 -B scripts/verify_recovery.py
 
 브라우저 검증에는 Chrome/Chromium이 필요하며 `CHROME_BIN`으로 경로를 지정할 수 있습니다. 별도 임시 DB·프로필을 사용합니다. 복원 검증은 현재 SQLite DB를 읽어 **새 DB**로 복원하며 원본을 변경하지 않습니다. 결과는 `runtime/` 아래에 생성됩니다.
 
-2026-11-03 결과: 로컬 자동 테스트 **35개 통과 / PostgreSQL 1개 건너뜀**, GitHub Actions에서는 PostgreSQL 테스트를 포함해 **36개 모두 통과**, 브라우저 시나리오 **9개 통과**했습니다. CI에서 Docker 이미지 빌드, 공모전 **509개**의 PostgreSQL 백업·복원, 계정·메모 보존과 세션 폐기, 복원 DB에 연결한 컨테이너 기동까지 확인했습니다. SQLite 복원도 검증했습니다. [검증 기록](docs/verification.md)에 실행 링크와 측정값이 있습니다. 공개 서버 배포는 아직 하지 않았습니다.
+GitHub Actions에서 자동 테스트 **36개**와 브라우저 시나리오 **9개**가 통과했습니다. CI에서 Docker 이미지 빌드, Compose HTTPS와 백업, PostgreSQL 복원 후 앱 기동, Ubuntu systemd 배포와 SQLite 백업을 확인했습니다. [CI 결과](https://github.com/doddak-147/contest-project/actions/runs/46560214461) · [세부 검증 기록](docs/verification.md)
 
 ## 설계·운영·포트폴리오 문서
 
