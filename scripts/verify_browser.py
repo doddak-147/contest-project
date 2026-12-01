@@ -72,8 +72,11 @@ class Browser:
         filename.write_bytes(base64.b64decode(image["data"]))
 
 
-def wait_http(client, url):
+def wait_http(client, url, process):
     for _ in range(100):
+        exit_code = process.poll()
+        if exit_code is not None:
+            raise RuntimeError(f"Process exited with code {exit_code} before responding at {url}")
         try:
             result = client.get(url)
             if result.status_code == 200:
@@ -143,14 +146,20 @@ def main():
                 server = subprocess.Popen([sys.executable, "-m", "uvicorn", "backend.main:app", "--host", "127.0.0.1", "--port", str(port)],
                                           cwd=ROOT, env=environment, stdout=log, stderr=log)
             with httpx.Client(trust_env=False, timeout=10) as client:
-                wait_http(client, origin + "/api/health")
+                wait_http(client, origin + "/api/health", server)
                 expected = client.get(origin + "/api/contests").json()
-                chrome_process = subprocess.Popen([chrome, "--headless=new", "--disable-gpu", "--no-first-run",
-                    "--disable-dev-shm-usage", f"--remote-debugging-port={debug_port}",
-                    f"--user-data-dir={temporary / 'chrome'}", "about:blank"],
-                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                chrome_log = evidence / "chrome.log"
+                with chrome_log.open("w", encoding="utf-8") as log:
+                    chrome_process = subprocess.Popen([chrome, "--headless=new", "--disable-gpu", "--no-first-run",
+                        "--disable-dev-shm-usage", f"--remote-debugging-port={debug_port}",
+                        f"--user-data-dir={temporary / 'chrome'}", "about:blank"],
+                        stdout=log, stderr=log)
                 debug_origin = f"http://127.0.0.1:{debug_port}"
-                wait_http(client, debug_origin + "/json/version")
+                try:
+                    wait_http(client, debug_origin + "/json/version", chrome_process)
+                except RuntimeError as error:
+                    diagnostics = chrome_log.read_text(encoding="utf-8", errors="replace")[-4000:].strip()
+                    raise RuntimeError(f"{error}\nChrome startup log:\n{diagnostics}") from error
                 target = client.put(debug_origin + "/json/new?about:blank").json()
                 browser = Browser(target["webSocketDebuggerUrl"])
                 browser.command("Page.enable")
