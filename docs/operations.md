@@ -13,9 +13,72 @@ py -3 -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 
 `init-db`는 Alembic을 최신 버전까지 적용합니다. 기존 계정을 CLI로 자동 승격하지 않으며 기존 관리자가 화면에서 변경해야 합니다. 자기 자신의 관리자 권한을 내리는 요청은 거절합니다.
 
+## 기존 Nginx 서버에서 경량 배포
+
+Ubuntu에 Nginx가 이미 설치되어 있고 메모리 여유가 적을 때, FastAPI 한 프로세스를 systemd로 실행하고 SQLite를 사용합니다. `127.0.0.1:8001`을 앱 포트로 사용합니다. 코드와 가상환경은 `/opt/contestly`, DB·수집 데이터·백업은 `/var/lib/contestly`에 둡니다. 네트워크 변경 없이 앱과 DB부터 서버 안에서 확인할 수 있습니다.
+
+### 앱 설치와 내부 확인
+
+Ubuntu 서버에 `git`, `python3`, `python3-venv`가 필요합니다. 배포할 브랜치를 `/opt/contestly`에 체크아웃하고 `8001` 포트가 비어 있는지 확인합니다. 아래 명령은 root로 로그인한 서버에서 실행합니다.
+
+```sh
+cd /opt/contestly
+sh deploy/systemd/install.sh
+curl --fail http://127.0.0.1:8001/api/health
+```
+
+설치 명령은 전용 `contestly` 계정, 설정 파일, systemd 유닛을 준비합니다. 최초 설치 시 저장소의 스냅샷을 복사합니다. 앱은 시작할 때 DB 스키마와 스냅샷을 반영합니다. 실행 로그는 `journalctl -u contestly -n 60 --no-pager`로 확인합니다.
+
+### 공개 HTTPS 연결
+
+사용할 도메인의 DNS와 인증서가 준비되면 `/etc/contestly/contestly.env`의 `PUBLIC_ORIGIN`을 실제 HTTPS 주소로 설정합니다. [Nginx 프록시 위치 설정](../deploy/systemd/nginx-location.conf)은 해당 도메인의 HTTPS `server` 블록에 적용합니다. 기존 사이트와 같은 도메인을 재사용할 때는 그 사이트의 `location /`의 연결 대상을 교체합니다.
+
+```sh
+nginx -t && systemctl reload nginx
+systemctl restart contestly
+```
+
+브라우저나 `curl`에서 공개 주소의 `/api/health`를 확인합니다. 관리자 계정은 아래 명령으로 생성합니다. 서버 터미널에서 설정할 비밀번호를 입력합니다.
+
+```sh
+cd /opt/contestly
+runuser -u contestly -- env DATABASE_URL=sqlite:////var/lib/contestly/contestly.db \
+  /opt/contestly/.venv/bin/python -m backend.manage create-admin --username operator
+```
+
+### 자동 수집과 백업
+
+앱 시작을 확인하고 타이머를 활성화합니다. 수집은 한국 시간 09시, SQLite 백업은 03시에 실행됩니다. 모니터는 15분마다 상태를 점검합니다. 각 작업의 로그는 `journalctl -u contestly-collect`, `journalctl -u contestly-backup`, `journalctl -u contestly-monitor`로 봅니다.
+
+```sh
+systemctl start contestly-backup.service
+systemctl enable --now contestly-collect.timer contestly-backup.timer contestly-monitor.timer
+systemctl start contestly-monitor.service
+systemctl list-timers 'contestly-*' --no-pager
+```
+
+기존 Ubuntu 배포에 적용할 때는 먼저 로컬 백업을 확보하고 설치 명령으로 유닛을 갱신합니다. 앱을 재시작하면 Alembic이 기존 DB를 갱신합니다.
+
+```sh
+cd /opt/contestly
+systemctl start contestly-backup.service
+git pull --ff-only
+sh deploy/systemd/install.sh
+systemctl restart contestly
+curl --fail --retry 5 --retry-connrefused http://127.0.0.1:8001/api/health
+systemctl enable --now contestly-monitor.timer
+systemctl start contestly-monitor.service
+```
+
+### 수집·백업 실패 알림
+
+운영 관리의 **수집·백업 점검**에서 마지막 성공, 최근 실행, 실패 사유를 확인합니다. 모니터를 시작한 이후 수집은 09시 45분, 백업은 03시 30분까지 예약 실행 기록이 없으면 누락으로 표시합니다.
+
+외부로 알리려면 `/etc/contestly/contestly.env`에 `CONTESTLY_ALERT_WEBHOOK_URL`을 설정합니다. 수신기는 HTTPS POST로 `{"event":"contestly.operations","alerts":[{"task":"collection","status":"failed","at":"..."}]}` 형태의 JSON을 받습니다. 전송에 실패하면 다음 점검에서 재시도하고 전송에 성공한 같은 장애는 반복해서 보내지 않습니다. 설정을 바꾼 뒤 `systemctl start contestly-monitor.service`로 점검할 수 있습니다.
+
 ## Docker Compose 배포 준비
 
-필요 조건은 Docker Compose, 서비스 도메인의 서버 IP 연결, 외부 80/443 포트입니다. CI에서 이미지 빌드·PostgreSQL 복원·복원 DB에 연결한 앱 컨테이너 기동은 검증했습니다. Caddy·수집·백업을 포함한 Compose 전체 기동은 배포 서버에서 추가 확인해야 합니다. 아래 기본 절차는 80/443 포트를 이 서비스가 사용할 수 있는 서버 기준입니다.
+필요 조건은 Docker Compose, 서비스 도메인의 서버 IP 연결, 외부 80/443 포트입니다. CI에서는 이미지 빌드, Caddy HTTPS, 예약 PostgreSQL 백업, 별도 DB 복원과 앱 기동을 확인했습니다. 수집 컨테이너는 실제 출처 사이트에 요청을 보내므로 Compose 기동 검증에서 제외했습니다. 아래 절차는 이 서비스가 80/443 포트를 사용할 수 있는 서버 기준입니다.
 
 1. `.env.example`을 `.env`로 복사하고 `DOMAIN`을 실제 도메인으로 설정합니다.
 2. `POSTGRES_PASSWORD`에 생성한 임의의 16진수 비밀번호를 설정합니다. `python -c "import secrets; print(secrets.token_hex(32))"`로 생성할 수 있습니다.
@@ -51,7 +114,7 @@ docker ps --format 'table {{.Names}}\t{{.Ports}}\t{{.Status}}'
 | `backup` | 기동 시 및 이후 한국 날짜마다 1회 백업, `database_backups` 볼륨 |
 | `proxy` | Caddy HTTPS, 인증서·설정 영속 볼륨 |
 
-예약 수집 실패는 자동 무한 재시도하지 않습니다. 원인을 확인하고 관리자 화면이나 CLI로 다시 실행합니다. 예약 백업은 실패 시 30초 후 다시 시도합니다. 백업 보관 기간별 삭제와 외부 저장소 복제는 아직 자동화하지 않았습니다. 같은 호스트의 볼륨만으로는 호스트 손실에 대비할 수 없으므로 별도 저장소로의 복사가 필요합니다.
+예약 수집이 실패하면 원인을 확인하고 관리자 화면이나 CLI로 다시 실행합니다. Compose의 예약 백업은 로컬 백업이 생성될 때까지 30초 간격으로 시도합니다. 별도 저장소에 보관하려면 아래 외부 복사 절차를 사용합니다.
 
 ## 일상 점검과 장애 대응
 
@@ -70,7 +133,9 @@ docker compose exec app python -m backend.manage collect --sources wevity --max-
 | 중단 후 수집 중으로 남음 | 프로세스 상태 확인, 1시간 임대 만료 후 다음 수집에서 회수; 실행 중인 잠금 강제 삭제 금지 |
 | 기록 저장 409 | 다른 기기의 최신 기록을 불러온 뒤 수정 내용을 다시 적용 |
 | 헬스 체크 503 | DB 컨테이너 상태·연결 설정·디스크 확인; DB 파일/볼륨을 지우지 않음 |
-| 마감일 충돌 | 양쪽 원문 확인 → 검토 메모와 처리 상태 저장; 이 작업은 공고 자동 병합이 아님 |
+| 마감일 충돌 | 양쪽 공고와 주최 측 요강 확인 → 대상 공고·날짜·원문 주소·근거 입력 → 공개 목록과 감사 로그 확인 |
+
+관리자 화면의 **마감일 정보 충돌 검토**에서 정정할 공고를 선택합니다. 목록·검색 필터·도전 보드·캘린더에는 정정값을 적용합니다. 수집 원본과 변경 이력은 보관하며 **정정 취소**를 선택하면 마지막으로 수집한 날짜를 사용합니다.
 
 ## SQLite 백업·복원 실증
 
@@ -88,6 +153,73 @@ py -3 -B scripts/verify_recovery.py
 ```
 
 보고서와 실증 DB는 `runtime/recovery-qa/run-*/`에 생성됩니다. 검증 보고서의 소요 시간은 해당 데이터·장비에서 측정한 값이지 운영 환경의 복구 시간 보장은 아닙니다.
+
+## 외부 백업과 보관 정리
+
+별도 저장소를 서버에 마운트하고 `contestly` 계정에 쓰기 권한을 설정합니다. 마운트의 루트에서 파일 하드 링크를 지원해야 합니다. 프로그램은 마운트 상태와 로컬 백업 디렉터리와의 파일시스템 분리를 확인합니다. `/mnt/contestly-backup`은 아래 예시의 경로입니다.
+
+시스템 타이머에서 자동 복사하려면 `/etc/contestly/contestly.env`에 `CONTESTLY_BACKUP_REPLICA_DIR=/mnt/contestly-backup`을 설정합니다. `systemctl edit contestly-backup.service`로 다음 설정을 추가하고 `systemctl daemon-reload` 뒤 백업 서비스를 실행합니다. 복사가 실패하면 로컬 백업은 보존하고 운영 화면에 일부 실패로 표시합니다.
+
+```ini
+[Service]
+ReadWritePaths=-/mnt/contestly-backup
+```
+
+이미 생성한 파일을 복사하거나, 로컬에서 정리할 목록을 확인하는 방법입니다. 보관 명령은 예약 파일명에 해당하는 백업만 다루며, DB 종류마다 최신 `--keep`개를 보관합니다. 더 오래된 백업은 외부의 파일과 매니페스트를 대조해 확인한 경우에만 정리 대상에 포함합니다. `--apply`를 추가해야 실제 로컬 쌍을 삭제합니다.
+
+```sh
+cd /opt/contestly
+runuser -u contestly -- .venv/bin/python -m backend.manage replicate-backup \
+  --input /var/lib/contestly/backups/contestly-20261201T023037Z.sqlite \
+  --destination /mnt/contestly-backup
+runuser -u contestly -- .venv/bin/python -m backend.manage backup-retention \
+  --directory /var/lib/contestly/backups --destination /mnt/contestly-backup --keep 14
+```
+
+외부 복사본을 시험 복원할 때는 `restore --input`에 마운트의 백업 파일을 지정하고 `--target`에 새 DB를 지정합니다. 체크섬, DB 무결성, 테이블별 건수 검증 결과를 확인합니다.
+
+### Google Drive에 수동 보관
+
+1. `/var/lib/contestly/backups`에서 생성 시각이 같은 SQLite 백업과 `.sqlite.json` 매니페스트를 받습니다.
+2. 매니페스트의 SHA-256과 백업 파일을 대조한 뒤 두 파일을 암호화된 `.7z`로 묶습니다. 비밀번호는 별도로 보관합니다.
+3. 압축을 풀어 두 파일을 다시 확인한 뒤 `.7z`를 Drive에 업로드합니다. 복원할 때도 두 파일을 같은 폴더에 풀고 `restore --input`에 SQLite 파일을 지정합니다.
+
+### Google Drive에 자동 복사
+
+Ubuntu systemd 배포에서 `rclone`으로 Google Drive에 백업합니다. 앱은 DB와 매니페스트를 암호화 remote에 복사하고 업로드한 파일을 다시 내려받아 원본과 대조합니다. 복사가 실패하면 로컬 백업은 보존되고 관리자 화면에는 일부 실패가 표시됩니다.
+
+1. [rclone의 Google Drive 가이드](https://rclone.org/drive/#making-your-own-client-id)에 따라 Google Cloud 프로젝트에서 Drive API를 사용 설정하고 **데스크톱 앱** OAuth 클라이언트를 준비합니다. 개인 Drive를 사용할 때 권한 범위는 `drive.file`을 선택해 앱이 만든 파일과 폴더만 접근하도록 합니다. 외부 사용자용 앱을 테스트 상태로 두면 갱신 토큰이 7일 뒤 만료되므로 장기 자동 백업에서는 [게시 상태](https://developers.google.com/identity/protocols/oauth2#expiration)를 확인합니다.
+2. 로컬에서 기존 SSH 명령에 `-L 127.0.0.1:53682:127.0.0.1:53682`를 붙여 접속합니다. 서버가 아래 설정 도중 브라우저 인증을 물으면 `y`를 선택하고, 로컬 브라우저에서 표시된 루프백 링크를 열어 본인 Google 계정으로 승인합니다. [rclone SSH 터널 안내](https://rclone.org/remote_setup/#configuring-using-ssh-tunnel)
+3. 서버에 `rclone`을 설치하고 전용 계정으로 설정합니다.
+
+```sh
+apt-get update
+apt-get install -y rclone
+install -d -o contestly -g contestly -m 0700 /var/lib/contestly/rclone
+runuser -u contestly -- rclone --config /var/lib/contestly/rclone/rclone.conf config
+```
+
+`contestly-drive`는 `drive` 유형으로 만들고 위에서 준비한 OAuth 클라이언트와 `drive.file` 범위를 사용합니다. 이어서 `contestly-crypt`를 `crypt` 유형으로 만들고 대상은 `contestly-drive:Contestly-backups`로 지정합니다. 암호화 암호와 추가 암호를 사용했다면 둘 다 별도 안전한 위치에 보관해야 서버 유실 후 복원할 수 있습니다. `rclone.conf`에는 갱신 토큰과 암호화 정보가 들어 있습니다. [암호화 remote 설정](https://rclone.org/crypt/)
+
+4. 운영 코드가 갱신된 상태에서 `/etc/contestly/contestly.env`에 `CONTESTLY_BACKUP_DRIVE_REMOTE=contestly-crypt:`를 추가하고 아래 명령을 실행합니다. 백업 로그의 `replica.verified`가 `true`인지 확인합니다. 같은 설정을 매일 03시 예약 백업에 사용합니다.
+
+```sh
+chmod 0600 /var/lib/contestly/rclone/rclone.conf
+systemctl start contestly-backup.service
+journalctl -u contestly-backup.service -n 35 --no-pager
+```
+
+아래 `--drive-snapshot`에는 로그의 `replica.file` 값을 넣습니다. 복원은 별도 SQLite 파일에서 수행됩니다. 보관 정리는 Drive 사본을 내려받아 체크섬을 확인하며 기본 실행은 정리 목록만 표시합니다.
+
+```sh
+cd /opt/contestly
+restore_dir=$(runuser -u contestly -- mktemp -d /var/lib/contestly/restore-check.XXXXXX)
+runuser -u contestly -- .venv/bin/python -m backend.manage restore \
+  --drive-snapshot contestly-20261201T030000Z.sqlite --drive-remote contestly-crypt: \
+  --target "sqlite:///$restore_dir/recovered.sqlite"
+runuser -u contestly -- .venv/bin/python -m backend.manage backup-retention \
+  --directory /var/lib/contestly/backups --drive-remote contestly-crypt: --keep 14
+```
 
 ## PostgreSQL 백업·별도 DB 복원
 

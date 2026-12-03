@@ -1,9 +1,12 @@
 """Consistent backups; restores require an empty destination and verify the result."""
 import hashlib
 from contextlib import closing
+from datetime import datetime
 import json
 import os
 from pathlib import Path
+import re
+import shutil
 import sqlite3
 import subprocess
 import tempfile
@@ -15,9 +18,109 @@ from .database import make_engine
 from .domain import utc_now
 
 
+SCHEDULED_SNAPSHOT = re.compile(r"contestly-\d{8}(?:T\d{6}Z|-\d{6})\.(?:sqlite|dump)")
+
+
 def checksum(path):
     with Path(path).open("rb") as file:
         return hashlib.file_digest(file, "sha256").hexdigest()
+
+
+def manifest_path(snapshot):
+    return snapshot.with_suffix(snapshot.suffix + ".json")
+
+
+def verified_snapshot(snapshot):
+    manifest = manifest_path(snapshot)
+    if snapshot.is_symlink() or manifest.is_symlink() or not snapshot.is_file() or not manifest.is_file():
+        raise ValueError("백업 파일과 매니페스트가 필요합니다.")
+    metadata = json.loads(manifest.read_text(encoding="utf-8"))
+    if not isinstance(metadata, dict) or metadata.get("sha256") != checksum(snapshot):
+        raise ValueError("백업 파일의 체크섬이 일치하지 않습니다.")
+    return metadata
+
+
+def mounted_backup_directory(source_directory, destination):
+    destination = Path(destination).resolve(strict=True)
+    if not destination.is_mount() or destination.stat().st_dev == source_directory.stat().st_dev:
+        raise ValueError("별도 파일시스템이 연결된 마운트 경로를 지정하세요.")
+    return destination
+
+
+def replicate_backup(source, destination):
+    source = Path(source).absolute()
+    metadata = verified_snapshot(source)
+    destination = mounted_backup_directory(source.parent, destination)
+    replica = destination / source.name
+    replica_manifest = manifest_path(replica)
+    if replica_manifest.exists():
+        if verified_snapshot(replica) != metadata:
+            raise ValueError("외부 저장소에 내용이 다른 백업이 있습니다.")
+        return {"path": str(replica), "sha256": metadata["sha256"], "copied": False}
+
+    with tempfile.TemporaryDirectory(prefix=".contestly-copy-", dir=destination) as temporary:
+        working = Path(temporary) / source.name
+        shutil.copyfile(source, working)
+        working.chmod(0o600)
+        if checksum(working) != metadata["sha256"]:
+            raise ValueError("복사본의 체크섬이 원본과 다릅니다.")
+        working_manifest = manifest_path(working)
+        working_manifest.write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
+        working_manifest.chmod(0o600)
+        try:
+            os.link(working, replica)
+        except FileExistsError:
+            if replica.is_symlink() or not replica.is_file() or checksum(replica) != metadata["sha256"]:
+                raise ValueError("외부 저장소에 내용이 다른 백업이 있습니다.") from None
+        try:
+            os.link(working_manifest, replica_manifest)
+        except FileExistsError:
+            if verified_snapshot(replica) != metadata:
+                raise ValueError("외부 저장소에 내용이 다른 매니페스트가 있습니다.") from None
+    return {"path": str(replica), "sha256": metadata["sha256"], "copied": True}
+
+
+def prune_local_backups(directory, destination, keep, *, apply=False):
+    directory = Path(directory).resolve(strict=True)
+    destination = mounted_backup_directory(directory, destination)
+    return apply_retention(directory, keep, lambda snapshot, metadata: (
+        verified_snapshot(destination / snapshot.name) == metadata
+    ), apply=apply)
+
+
+def apply_retention(directory, keep, replica_matches, *, apply=False):
+    if keep < 1:
+        raise ValueError("최신 백업을 하나 이상 보관해야 합니다.")
+    snapshots = {".sqlite": [], ".dump": []}
+    unverified = []
+    for snapshot in directory.iterdir():
+        if not SCHEDULED_SNAPSHOT.fullmatch(snapshot.name):
+            continue
+        try:
+            metadata = verified_snapshot(snapshot)
+            created = datetime.fromisoformat(metadata.get("created_at", ""))
+            if not created.tzinfo:
+                raise ValueError("백업 시간대 정보가 필요합니다.")
+        except (ValueError, OSError, TypeError):
+            unverified.append(snapshot.name)
+            continue
+        snapshots[snapshot.suffix].append((created, snapshot, metadata))
+    removable = []
+    for items in snapshots.values():
+        for _, snapshot, metadata in sorted(items, reverse=True)[keep:]:
+            try:
+                verified = replica_matches(snapshot, metadata)
+            except (ValueError, OSError):
+                verified = False
+            if not verified:
+                unverified.append(snapshot.name)
+                continue
+            if apply:
+                manifest_path(snapshot).unlink()
+                snapshot.unlink()
+            removable.append(snapshot.name)
+    return {"applied": apply, "keep_latest_per_type": keep, "removable": removable,
+            "retained_unverified": sorted(unverified)}
 
 
 def counts(connection):
@@ -33,7 +136,7 @@ def pg_environment(url):
 
 def backup_database(database_url, destination):
     destination = Path(destination).resolve()
-    manifest = destination.with_suffix(destination.suffix + ".json")
+    manifest = manifest_path(destination)
     if destination.exists() or manifest.exists():
         raise ValueError("백업 대상 파일이 이미 있습니다. 새 파일명을 사용하세요.")
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -86,9 +189,7 @@ def create_backup(database_url, destination):
 
 def restore_database(source, target_url):
     source = Path(source).resolve()
-    manifest = json.loads(source.with_suffix(source.suffix + ".json").read_text(encoding="utf-8"))
-    if checksum(source) != manifest["sha256"]:
-        raise ValueError("백업 파일의 체크섬이 일치하지 않습니다.")
+    manifest = verified_snapshot(source)
     url = make_url(target_url)
     dialect = url.get_backend_name()
     if dialect != manifest["dialect"]:

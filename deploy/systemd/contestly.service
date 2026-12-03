@@ -1,0 +1,26 @@
+[Unit]
+Description=Contestly web application
+After=network.target
+
+[Service]
+Type=exec
+User=contestly
+Group=contestly
+WorkingDirectory=/opt/contestly
+EnvironmentFile=/etc/contestly/contestly.env
+Environment=CONTESTLY_BACKUP_DIR=/var/lib/contestly/backups
+StateDirectory=contestly
+StateDirectoryMode=0750
+ExecStartPre=/opt/contestly/.venv/bin/python -m backend.manage init-db
+ExecStartPre=/opt/contestly/.venv/bin/python -m backend.manage import-data
+ExecStart=/opt/contestly/.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8001 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

@@ -6,17 +6,20 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from alembic import command
+from alembic.config import Config
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select, text
 
-from backend.backup import backup_database, restore_database
-from backend.config import Settings
+from backend.backup import backup_database, prune_local_backups, replicate_backup, restore_database
+from backend.config import ROOT, Settings
 from backend.database import make_engine
 from backend.domain import today_kst, utc_now
 from backend.ingestion import ingest_snapshot
 from backend.main import create_app
-from backend.models import (AuditLog, CollectionRun, Contest, ContestChange, DataConflict, LoginSession,
-                            OperationLock, TrackerEntry, User)
+from backend.migrations import upgrade_schema
+from backend.models import (AuditLog, CollectionRun, Contest, ContestChange, DataConflict, DeadlineChange, LoginSession,
+                            OperationLock, SourceRecord, TrackerEntry, User)
 from backend.operations import execute_collection, reserve_collection
 from backend.security import PASSWORDS
 
@@ -75,7 +78,7 @@ class ApplicationTests(unittest.TestCase):
     def test_migrations_health_and_private_files(self):
         self.assertEqual(self.client.get("/api/health").json()["database"], "ok")
         with self.factory() as db:
-            self.assertEqual(db.scalar(text("SELECT version_num FROM alembic_version")), "0001_initial")
+            self.assertEqual(db.scalar(text("SELECT version_num FROM alembic_version")), "0002_deadline_corrections")
         for path in ("/.env", "/runtime/contestly.db", "/backend/config.py", "/data/sources/wevity.json"):
             self.assertEqual(self.client.get(path).status_code, 404)
 
@@ -87,6 +90,49 @@ class ApplicationTests(unittest.TestCase):
         self.assertEqual(self.client.get("/api/contests?status=closed").json()["total"], 1)
         self.assertEqual(self.client.get("/api/contests?mode=urgent").json()["total"], 1)
         self.assertEqual(self.client.get("/api/contests?source=위비티").json()["total"], 1)
+
+    def test_deadline_migration_carries_existing_history_forward(self):
+        with self.factory() as db:
+            ingest_snapshot(db, [sample(end=5)])
+            change = db.scalar(select(ContestChange).where(ContestChange.contest_id == "main",
+                                                           ContestChange.kind == "updated"))
+            expected = (change.changes["deadline"]["before"], change.changes["deadline"]["after"], change.detected_at)
+        engine = self.app.state.engine
+        config = Config(str(ROOT / "alembic.ini"))
+        with engine.begin() as connection:
+            config.attributes["connection"] = connection
+            command.downgrade(config, "0001_initial")
+        upgrade_schema(engine)
+        with self.factory() as db:
+            change = db.scalars(select(DeadlineChange).where(DeadlineChange.contest_id == "main")).one()
+            self.assertEqual((change.before, change.after, change.detected_at), expected)
+            self.assertEqual(db.get(Contest, "main").deadline, sample(end=5)["deadline"])
+
+    def test_deadline_correction_survives_collection_and_can_be_reverted(self):
+        self.admin_login()
+        conflict = self.client.get("/api/admin/conflicts").json()["items"][0]
+        url = f"/api/admin/conflicts/{conflict['id']}"
+        corrected = (date.fromisoformat(today_kst()) + timedelta(days=2)).isoformat()
+        body = {"status": "resolved", "note": "공식 모집 요강에서 접수 마감일 확인",
+                "correction": {"contest_id": "conflict-b", "deadline": corrected,
+                               "evidence_url": "https://organizer.example/notice"}}
+        self.assertEqual(self.client.patch(url, json=body).status_code, 403)
+        self.assertEqual(self.client.patch(url, json=body, headers=self.csrf()).status_code, 200)
+        with self.factory() as db:
+            ingest_snapshot(db, self.rows[:-1] + [sample("conflict-b", title="마감일 충돌 공모전", end=14)])
+            self.assertEqual(db.get(SourceRecord, "conflict-b").data["deadline"],
+                             sample("conflict-b", end=14)["deadline"])
+        contest = self.client.get("/api/contests/conflict-b-old").json()
+        self.assertEqual(contest["deadline"], corrected)
+        self.assertEqual(contest["deadline_correction"]["evidence_url"], "https://organizer.example/notice")
+        self.assertEqual(self.client.get("/api/contests?days=3").json()["items"][0]["id"], "conflict-b")
+        history = self.client.get("/api/contests/conflict-b/history").json()["items"]
+        self.assertIn("deadline_corrected", {item["kind"] for item in history})
+        body["correction"] = {"contest_id": "conflict-b", "deadline": None}
+        self.assertEqual(self.client.patch(url, json=body, headers=self.csrf()).status_code, 200)
+        contest = self.client.get("/api/contests/conflict-b").json()
+        self.assertEqual(contest["deadline"], sample("conflict-b", end=14)["deadline"])
+        self.assertIsNone(contest["deadline_correction"])
 
     def test_search_validation_literal_wildcards_and_alias_lookup(self):
         self.assertEqual(self.client.get("/api/contests", params={"q": "' OR 1=1 --"}).json()["total"], 0)
@@ -147,7 +193,13 @@ class ApplicationTests(unittest.TestCase):
         entries = self.client.get("/api/tracker").json()["entries"]
         self.assertEqual(entries[0]["contest"]["status_code"], "closed")
         self.assertEqual(entries[0]["note"], "마감 뒤에도 보존")
+        self.assertEqual(entries[0]["deadlineChange"]["before"], sample()["deadline"])
+        self.assertEqual(entries[0]["deadlineChange"]["after"], revised[0]["deadline"])
         self.assertEqual(self.client.get("/api/contests?mode=saved&status=all").json()["total"], 1)
+        with TestClient(self.app) as newer_member:
+            self.register("saved-later", newer_member)
+            newer_member.put("/api/tracker/main", headers=self.csrf(newer_member), json={})
+            self.assertNotIn("deadlineChange", newer_member.get("/api/tracker").json()["entries"][0])
         history = self.client.get("/api/contests/main/history").json()["items"]
         self.assertIn("deadline", history[0]["changes"])
         with self.factory() as db:
@@ -253,6 +305,32 @@ class ApplicationTests(unittest.TestCase):
         self.assertFalse(target.exists())
         self.assertFalse(target.with_suffix(".sqlite.json").exists())
         self.assertFalse(list(self.root.glob(".contestly-backup-*")))
+
+    def test_replica_restores_and_retention_preserves_unverified_backups(self):
+        local, external = self.root / "backups", self.root / "external"
+        external.mkdir()
+        originals = [local / f"contestly-2026120{day}T030000Z.sqlite" for day in range(1, 4)]
+        for index, path in enumerate(originals, start=1):
+            with patch("backend.backup.utc_now", return_value=f"2026-12-0{index}T03:00:00+00:00"):
+                backup_database(self.settings.database_url, path)
+        with self.assertRaisesRegex(ValueError, "마운트"):
+            replicate_backup(originals[0], external)
+        with patch("backend.backup.mounted_backup_directory", return_value=external):
+            for original in originals[:2]:
+                self.assertTrue(replicate_backup(original, external)["copied"])
+            self.assertFalse(replicate_backup(originals[0], external)["copied"])
+            target = "sqlite:///" + (self.root / "replica-restored.sqlite").as_posix()
+            self.assertEqual(restore_database(external / originals[0].name, target)["table_counts"]["contests"], 5)
+            with (external / originals[1].name).open("ab") as file:
+                file.write(b"simulated damage")
+            plan = prune_local_backups(local, external, 1)
+            self.assertEqual(plan["removable"], [originals[0].name])
+            self.assertEqual(plan["retained_unverified"], [originals[1].name])
+            self.assertTrue(all(path.exists() for path in originals))
+            prune_local_backups(local, external, 1, apply=True)
+        self.assertFalse(originals[0].exists())
+        self.assertTrue((external / originals[0].name).exists())
+        self.assertTrue(all(path.exists() for path in originals[1:]))
 
 
 if __name__ == "__main__":

@@ -13,16 +13,18 @@ from sqlalchemy.exc import IntegrityError
 
 from .config import ROOT, Settings
 from .database import make_engine, session_factory
-from .domain import PROGRESS, contest_payload, today_kst, utc_now
+from .domain import PROGRESS, contest_payload, deadline_correction, effective_deadline, today_kst, utc_now
 from .ingestion import import_directory
 from .models import (AuditLog, Base, CollectionRun, Contest, ContestAlias, ContestChange,
-                     DataConflict, LoginSession, SourceRecord, TrackerEntry, User)
+                     DataConflict, DeadlineChange, LoginSession, SourceRecord, TrackerEntry, User)
+from .ops_monitor import operation_status
 from .schemas import (CollectRequest, Credentials, ImportEntries, Lookup, Register,
                       ReviewConflict, RoleChange, TrackerWrite)
 from .security import (CSRF_COOKIE, DUMMY_HASH, PASSWORDS, SESSION_COOKIE, check_origin, digest,
                        get_user, issue_session, require_admin, require_csrf, throttle_auth, user_payload)
 
 logger = logging.getLogger("uvicorn.error.contestly")
+PUBLIC_DEADLINE = func.coalesce(Contest.corrected_deadline, Contest.deadline)
 
 
 def get_db(request: Request):
@@ -40,10 +42,13 @@ def find_contest(db, contest_id):
     return contest
 
 
-def tracker_payload(entry, contest):
-    return {"contest": contest_payload(contest), "progress": entry.progress, "note": entry.note,
-            "checklist": entry.checklist, "version": entry.version, "savedAt": entry.saved_at,
-            "updatedAt": entry.updated_at}
+def tracker_payload(entry, contest, change=None):
+    payload = {"contest": contest_payload(contest), "progress": entry.progress, "note": entry.note,
+               "checklist": entry.checklist, "version": entry.version, "savedAt": entry.saved_at,
+               "updatedAt": entry.updated_at}
+    if change:
+        payload["deadlineChange"] = {"before": change.before, "after": change.after, "detected_at": change.detected_at}
+    return payload
 
 
 def create_app(settings=None):
@@ -106,16 +111,16 @@ def create_app(settings=None):
                       sort: Literal["deadline", "latest", "title"] = "deadline", page: int = Query(1, ge=1, le=100000),
                       page_size: int = Query(24, ge=1, le=100), db=Depends(get_db)):
         today = today_kst()
-        open_condition = and_(Contest.deadline >= today, or_(Contest.start_date == "", Contest.start_date <= today))
+        open_condition = and_(PUBLIC_DEADLINE >= today, or_(Contest.start_date == "", Contest.start_date <= today))
         stmt = select(Contest)
         if status == "active":
-            stmt = stmt.where(Contest.deadline >= today)
+            stmt = stmt.where(PUBLIC_DEADLINE >= today)
         elif status == "open":
             stmt = stmt.where(open_condition)
         elif status == "upcoming":
-            stmt = stmt.where(Contest.deadline >= today, Contest.start_date > today)
+            stmt = stmt.where(PUBLIC_DEADLINE >= today, Contest.start_date > today)
         elif status == "closed":
-            stmt = stmt.where(Contest.deadline < today)
+            stmt = stmt.where(PUBLIC_DEADLINE < today)
         if q.strip():
             pattern = "%" + q.strip().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
             stmt = stmt.where(or_(*(column.ilike(pattern, escape="\\") for column in
@@ -129,24 +134,24 @@ def create_app(settings=None):
         if eligibility != "all":
             stmt = stmt.where(or_(*(Contest.eligibility.contains(word) for word in targets[eligibility])))
         if days is not None:
-            stmt = stmt.where(Contest.deadline >= today, Contest.deadline <= (date.fromisoformat(today) + timedelta(days=days)).isoformat())
+            stmt = stmt.where(PUBLIC_DEADLINE >= today, PUBLIC_DEADLINE <= (date.fromisoformat(today) + timedelta(days=days)).isoformat())
         if mode == "it":
             stmt = stmt.where(Contest.category_group == "IT")
         elif mode == "urgent":
-            stmt = stmt.where(open_condition, Contest.deadline <= (date.fromisoformat(today) + timedelta(days=7)).isoformat())
+            stmt = stmt.where(open_condition, PUBLIC_DEADLINE <= (date.fromisoformat(today) + timedelta(days=7)).isoformat())
         elif mode == "saved":
             user = get_user(request, db)
             stmt = stmt.where(Contest.id.in_(select(TrackerEntry.contest_id).where(TrackerEntry.user_id == user.id)))
         total = db.scalar(select(func.count()).select_from(stmt.subquery()))
         pages = max(1, math.ceil(total / page_size))
         page = min(page, pages)
-        order = Contest.title if sort == "title" else Contest.deadline.desc() if sort == "latest" else Contest.deadline
+        order = Contest.title if sort == "title" else PUBLIC_DEADLINE.desc() if sort == "latest" else PUBLIC_DEADLINE
         rows = db.scalars(stmt.order_by(order, Contest.id).offset((page - 1) * page_size).limit(page_size)).all()
         stats = {
             "open": db.scalar(select(func.count()).select_from(Contest).where(open_condition)),
             "it": db.scalar(select(func.count()).select_from(Contest).where(open_condition, Contest.category_group == "IT")),
-            "urgent": db.scalar(select(func.count()).select_from(Contest).where(open_condition, Contest.deadline <= (date.fromisoformat(today) + timedelta(days=7)).isoformat())),
-            "upcoming": db.scalar(select(func.count()).select_from(Contest).where(Contest.deadline >= today, Contest.start_date > today)),
+            "urgent": db.scalar(select(func.count()).select_from(Contest).where(open_condition, PUBLIC_DEADLINE <= (date.fromisoformat(today) + timedelta(days=7)).isoformat())),
+            "upcoming": db.scalar(select(func.count()).select_from(Contest).where(PUBLIC_DEADLINE >= today, Contest.start_date > today)),
         }
         return {"items": [contest_payload(row) for row in rows], "total": total, "page": page,
                 "page_size": page_size, "pages": pages, "stats": stats}
@@ -170,8 +175,14 @@ def create_app(settings=None):
     def contest_history(contest_id: str, db=Depends(get_db)):
         contest = find_contest(db, contest_id)
         changes = db.scalars(select(ContestChange).where(ContestChange.contest_id == contest.id).order_by(ContestChange.id.desc()).limit(100))
-        return {"title": contest.title, "items": [{"kind": row.kind, "changes": row.changes,
-                "source_record_id": row.source_record_id, "detected_at": row.detected_at} for row in changes]}
+        items = [{"kind": row.kind, "changes": row.changes, "source_record_id": row.source_record_id,
+                  "detected_at": row.detected_at} for row in changes]
+        revisions = db.scalars(select(DeadlineChange).where(DeadlineChange.contest_id == contest.id,
+            DeadlineChange.kind != "source").order_by(DeadlineChange.id.desc()).limit(100))
+        items.extend({"kind": row.kind, "changes": {"deadline": {"before": row.before, "after": row.after}},
+                      "source_record_id": None, "detected_at": row.detected_at} for row in revisions)
+        items.sort(key=lambda item: item["detected_at"], reverse=True)
+        return {"title": contest.title, "items": items[:100]}
 
     @app.get("/api/collection-status", tags=["operations"])
     def collection_status(db=Depends(get_db)):
@@ -222,8 +233,16 @@ def create_app(settings=None):
     @app.get("/api/tracker", tags=["tracker"])
     def tracker(request: Request, db=Depends(get_db)):
         user = get_user(request, db)
-        rows = db.execute(select(TrackerEntry, Contest).join(Contest).where(TrackerEntry.user_id == user.id).order_by(TrackerEntry.saved_at.desc()))
-        return {"entries": [tracker_payload(entry, contest) for entry, contest in rows]}
+        latest_change = (select(DeadlineChange.id)
+                         .where(DeadlineChange.contest_id == TrackerEntry.contest_id,
+                                DeadlineChange.detected_at > TrackerEntry.saved_at)
+                         .order_by(DeadlineChange.detected_at.desc(), DeadlineChange.id.desc())
+                         .limit(1).correlate(TrackerEntry).scalar_subquery())
+        rows = db.execute(select(TrackerEntry, Contest, DeadlineChange)
+                          .join(Contest, Contest.id == TrackerEntry.contest_id)
+                          .outerjoin(DeadlineChange, DeadlineChange.id == latest_change)
+                          .where(TrackerEntry.user_id == user.id).order_by(TrackerEntry.saved_at.desc()))
+        return {"entries": [tracker_payload(entry, contest, change) for entry, contest, change in rows]}
 
     @app.put("/api/tracker/{contest_id}", tags=["tracker"])
     def save_entry(contest_id: str, body: TrackerWrite, request: Request, db=Depends(get_db)):
@@ -294,9 +313,10 @@ def create_app(settings=None):
         require_admin(request, db)
         runs = list(db.scalars(select(CollectionRun).order_by(CollectionRun.started_at.desc()).limit(30)))
         return {"contests": db.scalar(select(func.count()).select_from(Contest)),
-                "archived": db.scalar(select(func.count()).select_from(Contest).where(Contest.deadline < today_kst())),
+                "archived": db.scalar(select(func.count()).select_from(Contest).where(PUBLIC_DEADLINE < today_kst())),
                 "users": db.scalar(select(func.count()).select_from(User)),
                 "open_conflicts": db.scalar(select(func.count()).select_from(DataConflict).where(DataConflict.status == "open")),
+                "operations": operation_status(db, settings.backup_dir),
                 "runs": [{"id": run.id, "trigger": run.trigger, "status": run.status, "started_at": run.started_at,
                           "finished_at": run.finished_at, "summary": run.summary, "error": run.error} for run in runs]}
 
@@ -316,9 +336,14 @@ def create_app(settings=None):
     @app.get("/api/admin/conflicts", tags=["admin"])
     def conflicts(request: Request, db=Depends(get_db)):
         require_admin(request, db)
+        rows = list(db.scalars(select(DataConflict).order_by(DataConflict.id.desc()).limit(200)))
+        contest_ids = {contest_id for row in rows for contest_id in (row.left_id, row.right_id)}
+        corrections = {row.id: deadline_correction(row) for row in db.scalars(
+            select(Contest).where(Contest.id.in_(contest_ids), Contest.corrected_deadline.is_not(None)))}
         return {"items": [{"id": row.id, "left_id": row.left_id, "right_id": row.right_id, "details": row.details,
-                           "status": row.status, "note": row.note, "reviewed_at": row.reviewed_at}
-                          for row in db.scalars(select(DataConflict).order_by(DataConflict.id.desc()).limit(200))]}
+                           "status": row.status, "note": row.note, "reviewed_at": row.reviewed_at,
+                           "left_correction": corrections.get(row.left_id), "right_correction": corrections.get(row.right_id)}
+                          for row in rows]}
 
     @app.patch("/api/admin/conflicts/{conflict_id}", tags=["admin"])
     def review_conflict(conflict_id: int, body: ReviewConflict, request: Request, db=Depends(get_db)):
@@ -327,9 +352,27 @@ def create_app(settings=None):
         if not conflict:
             raise HTTPException(404, "검토 항목을 찾을 수 없습니다.")
         previous = {"status": conflict.status, "note": conflict.note}
-        conflict.status, conflict.note, conflict.reviewed_by, conflict.reviewed_at = body.status, body.note, user.id, utc_now()
+        if body.correction:
+            correction = body.correction
+            if body.status != "resolved" or correction.contest_id not in (conflict.left_id, conflict.right_id):
+                raise HTTPException(422, "이 충돌에 해당하는 공고를 선택하고 검토 상태를 확인 완료로 설정하세요.")
+            contest = db.get(Contest, correction.contest_id, with_for_update=True)
+            date_text = correction.deadline.isoformat() if correction.deadline else None
+            if date_text and contest.start_date and date_text < contest.start_date:
+                raise HTTPException(422, "정정 마감일은 접수 시작일보다 빠를 수 없습니다.")
+            previous_deadline = effective_deadline(contest)
+            previous["correction"] = deadline_correction(contest)
+            contest.corrected_deadline = date_text
+            contest.deadline_evidence_url = str(correction.evidence_url) if correction.evidence_url else None
+            now = utc_now()
+            if previous_deadline != effective_deadline(contest):
+                db.add(DeadlineChange(contest_id=contest.id, before=previous_deadline, after=effective_deadline(contest),
+                                      kind="deadline_corrected" if date_text else "deadline_reverted", detected_at=now))
+        else:
+            now = utc_now()
+        conflict.status, conflict.note, conflict.reviewed_by, conflict.reviewed_at = body.status, body.note, user.id, now
         db.add(AuditLog(actor_id=user.id, action="conflict.review", target=str(conflict.id),
-                        details={"before": previous, "after": body.model_dump()}, created_at=utc_now()))
+                        details={"before": previous, "after": body.model_dump(mode="json", exclude_none=True)}, created_at=now))
         db.commit()
         return {"ok": True}
 

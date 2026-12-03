@@ -41,6 +41,8 @@ class Contest(Base):
     normalized_organization: Mapped[str] = mapped_column(String(800))
     start_date: Mapped[str] = mapped_column(String(10), default="")
     deadline: Mapped[str] = mapped_column(String(10), index=True)
+    corrected_deadline: Mapped[str | None] = mapped_column(String(10))
+    deadline_evidence_url: Mapped[str | None] = mapped_column(Text)
     category: Mapped[str] = mapped_column(Text)
     category_group: Mapped[str] = mapped_column(String(8))
     eligibility: Mapped[str] = mapped_column(Text)
@@ -87,6 +89,17 @@ class ContestChange(Base):
     changes: Mapped[dict] = mapped_column(JSON)
     detected_at: Mapped[str] = mapped_column(String(32))
     run_id: Mapped[str] = mapped_column(ForeignKey("collection_runs.id"))
+
+
+class DeadlineChange(Base):
+    __tablename__ = "deadline_changes"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    contest_id: Mapped[str] = mapped_column(ForeignKey("contests.id"))
+    before: Mapped[str] = mapped_column(String(10))
+    after: Mapped[str] = mapped_column(String(10))
+    kind: Mapped[str] = mapped_column(String(24))
+    detected_at: Mapped[str] = mapped_column(String(32))
+    __table_args__ = (Index("ix_deadline_changes_contest_time", "contest_id", "detected_at"),)
 
 
 class TrackerEntry(Base):

@@ -1,0 +1,22 @@
+[Unit]
+Description=Collect Contestly contest listings
+Wants=network-online.target
+After=network-online.target contestly.service
+Requisite=contestly.service
+
+[Service]
+Type=oneshot
+User=contestly
+Group=contestly
+WorkingDirectory=/opt/contestly
+EnvironmentFile=/etc/contestly/contestly.env
+StateDirectory=contestly
+StateDirectoryMode=0750
+ExecStart=/opt/contestly/.venv/bin/python -m backend.manage collect --scheduled
+TimeoutStartSec=25min
+Nice=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+UMask=0027

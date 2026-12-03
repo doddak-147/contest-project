@@ -5,6 +5,7 @@ x-app-env: &app-env
   AUTO_INIT_DB: 'false'
   SEED_SNAPSHOT: 'false'
   CONTEST_DATA_DIR: /app/runtime/catalogue
+  CONTESTLY_BACKUP_DIR: /backups
 
 services:
   db:
@@ -28,6 +29,7 @@ services:
     environment: *app-env
     volumes:
       - catalogue:/app/runtime/catalogue
+      - database_backups:/backups:ro
     ports:
       - '127.0.0.1:8000:8000'
     depends_on:

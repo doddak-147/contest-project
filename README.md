@@ -20,14 +20,14 @@
 ## 구현한 기능
 
 - **통합 수집과 탐색** — 출처별 원본과 공고 ID를 보존하면서 중복 공고를 통합합니다. 서버 검색·필터·정렬과 24개 단위 페이지네이션을 지원합니다.
-- **개인 도전 보드** — 찜한 공고의 준비 단계, 메모, 체크리스트를 계정에 저장하고 마감일을 캘린더로 내보냅니다. 비회원 기록도 원할 때 계정으로 가져올 수 있으며, 마감 후에도 기록을 다시 볼 수 있습니다.
-- **운영 관리** — 관리자가 출처별 수집 결과와 마감일 충돌을 검토하고 권한 변경 내역을 감사 로그에서 확인합니다. 공개 서비스에서는 원문 근거를 남기는 마감일 정정, 찜한 공고의 3일 내 마감·변경 표시, 수집·백업 점검을 이용할 수 있습니다.
+- **개인 도전 보드** — 찜한 공고의 준비 단계, 메모, 체크리스트를 계정에 저장합니다. 보드에서 3일 내 마감과 마감일 변경을 확인하고 캘린더 파일을 내려받을 수 있습니다. 비회원 기록도 원할 때 계정으로 가져올 수 있습니다.
+- **운영 관리** — 관리자가 수집·백업 상태를 점검하고 마감일 충돌을 검토합니다. 정정값은 수집 원본과 함께 보존되며, 정정 근거와 권한 변경은 감사 로그에 기록됩니다.
 
 ## 배포와 운영
 
 공개 서비스는 네이버 클라우드의 Ubuntu 서버에서 **Nginx · systemd · FastAPI · SQLite**로 운영합니다. 한국 시간 매일 **03시 백업**, **09시 수집**, **15분마다 운영 점검**을 실행합니다. 사이트와 같은 버전을 실행하려면 배포 커밋의 소스를 사용합니다. [공개 서비스 배포 소스 `6ee2631`](https://github.com/doddak-147/contest-project/tree/6ee2631104b483bc828076cdb576e9d70d0279fb)
 
-운영 SQLite 백업은 별도 DB로 복원해 체크섬과 테이블별 건수를 비교했습니다. 2026년 12월 3일 예약 백업은 외부 보관용 암호화 `.7z`로 묶고, 압축을 다시 풀어 두 파일의 체크섬을 대조했습니다. [배포·백업·복원 절차](https://github.com/doddak-147/contest-project/blob/codex/compose-deployment-checks/docs/operations.md)
+운영 SQLite 백업은 별도 DB로 복원해 체크섬과 테이블별 건수를 비교했습니다. 2026년 12월 3일 예약 백업은 외부 보관용 암호화 `.7z`로 묶고, 압축을 다시 풀어 두 파일의 체크섬을 대조했습니다. [배포·백업·복원 절차](docs/operations.md)
 
 ## 로컬 실행
 
@@ -86,8 +86,8 @@ py -3 -B scripts/verify_recovery.py
 ## 설계·운영·포트폴리오 문서
 
 - [아키텍처·ERD·설계 결정](docs/architecture.md)
-- [공개 배포 및 복원 검증 기록](https://github.com/doddak-147/contest-project/blob/codex/compose-deployment-checks/docs/verification.md#%EB%84%A4%EC%9D%B4%EB%B2%84-%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C-%EA%B3%B5%EA%B0%9C-%EB%B0%B0%ED%8F%AC--2026-12-01)
-- [포트폴리오 설명과 면접 시연 순서](https://github.com/doddak-147/contest-project/blob/codex/compose-deployment-checks/docs/portfolio.md)
+- [공개 배포 및 복원 검증 기록](docs/verification.md)
+- [포트폴리오 설명과 면접 시연 순서](docs/portfolio.md)
 - [마감일 충돌 원문 검토 기록](docs/data-quality-review.md)
 
 비회원 기록은 해당 브라우저의 `localStorage`, 로그인 기록은 서버 DB에 저장합니다. 기존 비회원 기록은 사용자 선택 시에만 계정으로 가져옵니다. 정적 미리보기(`py -3 -m http.server 8000`)도 유지하지만 계정·관리자·서버 이력 기능은 API 서버에서만 제공됩니다.
