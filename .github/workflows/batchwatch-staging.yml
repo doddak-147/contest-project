@@ -1,0 +1,35 @@
+name: Contestly BatchWatch staging
+
+on:
+  schedule:
+    - cron: '12 * * * *'
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: 테스트 입력
+        required: true
+        default: healthy
+        type: choice
+        options: [healthy, layout, duplicate, error]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: contestly-batchwatch-staging
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BATCHWATCH_SCENARIO: ${{ inputs.scenario || 'healthy' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install 'requests>=2.32,<3' 'beautifulsoup4>=4.12,<5'
+      - run: python -m scripts.batchwatch_staging
