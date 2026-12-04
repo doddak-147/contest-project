@@ -65,8 +65,11 @@ def send_collection(run_id, event):
         return request(client, "POST", EVENTS, {**event, "run_id": run_id, "scheduled": True})
 
 
-def tick(client, *, collection_enabled, webhook_url=""):
-    status = request(client, "POST", "/api/monitor/systemd", {"collection_enabled": collection_enabled})
+def tick(client, *, collection_enabled, webhook_url="", public_collection=None):
+    heartbeat = {"collection_enabled": collection_enabled}
+    if public_collection is not None:
+        heartbeat["public_collection"] = public_collection
+    status = request(client, "POST", "/api/monitor/systemd", heartbeat)
     delivered = 0
     if webhook_url:
         for alert in request(client, "GET", NOTIFICATIONS):
@@ -74,6 +77,23 @@ def tick(client, *, collection_enabled, webhook_url=""):
             request(client, "POST", NOTIFICATIONS + "/ack", {"id": alert["id"]})
             delivered += 1
     return {"checked_at": status["checks"]["systemd"]["checked_at"], "delivered": delivered}
+
+
+def public_catalogue_status():
+    try:
+        response = httpx.get("http://127.0.0.1:8001/api/collection-status", timeout=2, trust_env=False)
+        response.raise_for_status()
+        data = response.json()
+    except (httpx.HTTPError, ValueError):
+        return None
+    if not isinstance(data, dict) or not isinstance(data.get("updated_at"), str) or not isinstance(data.get("sources"), dict):
+        return None
+    fields = ("status", "count", "last_success_at")
+    known = ("thinkcontest", "wevity", "contestkorea")
+    return {"updated_at": data["updated_at"], "sources": {
+        key: {field: data["sources"][key].get(field) for field in fields}
+        for key in known if isinstance(data["sources"].get(key), dict)
+    }}
 
 
 def main():
@@ -89,7 +109,8 @@ def main():
     path = os.getenv("BATCHWATCH_COLLECTION_TOKEN_FILE", "")
     enabled = collection_mode() != "off" and bool(path) and Path(path).is_file()
     with batchwatch_client(token_file) as client:
-        result = tick(client, collection_enabled=enabled, webhook_url=os.getenv("CONTESTLY_ALERT_WEBHOOK_URL", "").strip())
+        result = tick(client, collection_enabled=enabled, webhook_url=os.getenv("CONTESTLY_ALERT_WEBHOOK_URL", "").strip(),
+                      public_collection=public_catalogue_status())
     print(json.dumps(result))
 
 
