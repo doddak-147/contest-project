@@ -125,6 +125,18 @@ def operation_status(db, directory, *, now=None, since=None):
     return {"collection": collection_status(db, now, since), "backup": backup}
 
 
+def post_webhook(webhook_url, payload, *, key=None):
+    parsed = urlsplit(webhook_url)
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        raise ValueError("운영 알림은 인증 정보가 포함되지 않은 HTTPS 웹훅 주소가 필요합니다.")
+    try:
+        headers = {"Idempotency-Key": key} if key else {}
+        response = httpx.post(webhook_url, json=payload, headers=headers, timeout=8)
+        response.raise_for_status()
+    except httpx.HTTPError:
+        raise RuntimeError("운영 알림 웹훅 전송 실패") from None
+
+
 def monitor_once(db, directory, webhook_url, *, now=None):
     now = now or datetime.now(KST)
     path = directory / MONITOR_FILE
@@ -140,13 +152,6 @@ def monitor_once(db, directory, webhook_url, *, now=None):
     next_sent = {task: key for task, key in sent.items() if current.get(task) == key}
     write_json(path, {"started_at": since.isoformat(), "sent": next_sent})
     if alerts and webhook_url:
-        parsed = urlsplit(webhook_url)
-        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
-            raise ValueError("운영 알림은 인증 정보가 포함되지 않은 HTTPS 웹훅 주소가 필요합니다.")
-        try:
-            response = httpx.post(webhook_url, json={"event": "contestly.operations", "alerts": alerts}, timeout=8)
-            response.raise_for_status()
-        except httpx.HTTPError:
-            raise RuntimeError("운영 알림 웹훅 전송 실패") from None
+        post_webhook(webhook_url, {"event": "contestly.operations", "alerts": alerts})
         write_json(path, {"started_at": since.isoformat(), "sent": current})
     return {"operations": statuses, "notified": len(alerts) if webhook_url else 0}

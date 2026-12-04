@@ -1,0 +1,10 @@
+[Unit]
+Description=Check BatchWatch every five minutes
+
+[Timer]
+OnCalendar=*-*-* *:0/5:00
+AccuracySec=10s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

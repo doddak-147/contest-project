@@ -9,6 +9,7 @@ import time
 from sqlalchemy import select
 
 from .backup import apply_retention, backup_database, prune_local_backups, replicate_backup, restore_database
+from .batchwatch_server import collection_mode
 from .config import Settings
 from .database import make_engine, session_factory
 from .domain import KST, utc_now
@@ -124,10 +125,11 @@ def main():
             db.commit()
         print("관리자 계정 생성 완료")
     elif args.command == "collect":
+        mode = collection_mode() if args.scheduled else "off"
         run_id = reserve_collection(factory, args.sources, args.max_pages, "scheduled" if args.scheduled else "cli")
         if not run_id:
             raise SystemExit("다른 수집 작업이 실행 중입니다.")
-        if not execute_collection(factory, settings.data_dir, run_id, args.sources, args.max_pages):
+        if not execute_collection(factory, settings.data_dir, run_id, args.sources, args.max_pages, batchwatch_mode=mode):
             raise SystemExit("수집 실패. 관리자 화면에서 실행 기록을 확인하세요.")
         print(f"수집 및 DB 반영 완료: {run_id}")
     elif args.command == "monitor":
@@ -135,6 +137,7 @@ def main():
             result = monitor_once(db, settings.backup_dir, settings.alert_webhook_url)
         print(json.dumps(result, ensure_ascii=False, indent=2))
     elif args.command == "schedule":
+        mode = collection_mode()
         while True:
             now = datetime.now(KST)
             day = now.date().isoformat()
@@ -145,7 +148,7 @@ def main():
                 sources = ["thinkcontest", "wevity", "contestkorea"]
                 run_id = reserve_collection(factory, sources, 5, "scheduled")
                 if run_id:
-                    execute_collection(factory, settings.data_dir, run_id, sources, 5)
+                    execute_collection(factory, settings.data_dir, run_id, sources, 5, batchwatch_mode=mode)
             time.sleep(30)
     elif args.command == "backup-schedule":
         while True:

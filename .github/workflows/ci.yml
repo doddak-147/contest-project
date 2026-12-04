@@ -227,7 +227,8 @@ jobs:
       - name: Verify local startup, backup, and timer schedules
         shell: bash
         run: |
-          sudo systemd-analyze verify /etc/systemd/system/contestly*.service /etc/systemd/system/contestly*.timer
+          sudo systemd-analyze verify /etc/systemd/system/contestly*.service /etc/systemd/system/contestly*.timer /etc/systemd/system/batchwatch-monitor.*
+          systemd-analyze calendar '*-*-* *:0/5:00'
           mkdir -p runtime/systemd-qa
           curl --fail --silent --show-error --max-time 5 --retry 10 --retry-connrefused \
             http://127.0.0.1:8001/api/health --output runtime/systemd-qa/health.json

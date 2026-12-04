@@ -1,0 +1,19 @@
+[Unit]
+Description=BatchWatch operation check and pending alert delivery
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=contestly
+Group=contestly
+WorkingDirectory=/opt/contestly
+EnvironmentFile=/etc/contestly/contestly.env
+LoadCredential=batchwatch-monitor:/etc/contestly/batchwatch-monitor.token
+ExecStart=/opt/contestly/.venv/bin/python -m backend.batchwatch_server
+TimeoutStartSec=3min
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+UMask=0027
