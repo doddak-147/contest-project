@@ -251,9 +251,9 @@ PY
 
 Ubuntu의 `batchwatch-monitor.timer`는 5분마다 BatchWatch에 점검 신호를 보내고, 웹훅이 설정된 경우 출처별 장애·복구 알림을 전송합니다. 기존 설치 스크립트는 유닛을 등록합니다. 타이머 활성화는 운영 자격 증명을 설정한 뒤 진행합니다.
 
-1. 각각 독립적인 32바이트 난수의 16진 토큰을 만듭니다. 타이머 토큰은 `/etc/contestly/batchwatch-monitor.token`에 소유자 `root`, 권한 `0600`으로 둡니다. 운영 수집 토큰은 `/etc/contestly/batchwatch-collection.token`에 소유자 `root`, 그룹 `contestly`, 권한 `0640`으로 둡니다. 원문 토큰은 서버에서만 사용합니다.
+1. 각각 독립적인 32바이트 난수의 16진 토큰을 만듭니다. 타이머 토큰은 `/etc/contestly/batchwatch-monitor.token`에 소유자 `root`, 권한 `0600`으로 둡니다. 운영 수집 토큰은 `/etc/contestly-batchwatch/collection.token`에 소유자 `root`, 그룹 `contestly`, 권한 `0640`으로 둡니다. `/etc/contestly-batchwatch` 디렉터리는 `root:contestly`, 권한 `0710`으로 만들어 수집 서비스가 이 파일에 접근할 수 있게 합니다. 원문 토큰은 서버에서만 사용합니다.
 2. 개행을 제외한 토큰 문자열의 SHA-256 해시를 BatchWatch 서버 환경 변수 `BATCHWATCH_SYSTEMD_TOKEN_SHA256`, `BATCHWATCH_COLLECTION_TOKEN_SHA256`에 각각 반영합니다.
-3. `/etc/contestly/contestly.env`에서 `BATCHWATCH_COLLECTION_TOKEN_FILE=/etc/contestly/batchwatch-collection.token`과 `CONTESTLY_BATCHWATCH_MODE=observe`를 설정합니다. 웹훅 전송에 사용할 운영자 소유의 HTTPS 주소가 준비되면 기존 `CONTESTLY_ALERT_WEBHOOK_URL`에 지정합니다.
+3. `/etc/contestly/contestly.env`에서 `BATCHWATCH_COLLECTION_TOKEN_FILE=/etc/contestly-batchwatch/collection.token`과 `CONTESTLY_BATCHWATCH_MODE=observe`를 설정합니다. 웹훅 전송에 사용할 운영자 소유의 HTTPS 주소가 준비되면 기존 `CONTESTLY_ALERT_WEBHOOK_URL`에 지정합니다.
 4. `systemctl start batchwatch-monitor.service`와 `journalctl -u batchwatch-monitor.service -n 20`으로 첫 점검을 확인하고 `systemctl enable --now batchwatch-monitor.timer`로 예약합니다. BatchWatch에 **Ubuntu 5분 타이머**가 기록되는지 확인합니다.
 5. 매일 오전 9시 KST의 전체 예약 수집이 **Contestly 운영 DB 수집**에 표시되는지 확인합니다. 최소 세 번의 비교 가능한 정상 수집과 출처별 기준값을 보고 나서 `CONTESTLY_BATCHWATCH_MODE=enforce`로 전환합니다. 관찰 모드에서는 검증 실패가 기존 DB 수집을 중단하지 않습니다. 강제 모드에서는 검증할 수 없거나 모든 출처가 보류되면 기존 DB를 유지합니다. 승인된 출처가 있으면 보류된 출처의 직전 정상 데이터와 합쳐 반영합니다.
 
