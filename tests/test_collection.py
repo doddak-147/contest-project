@@ -194,6 +194,38 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         self.assertEqual(metadata["sources"]["thinkcontest"]["status"], "not_refreshed")
 
+    def test_promotes_approved_sources_and_preserves_the_held_source_bytes(self):
+        from scripts.promote_contests import promote
+
+        published = self.root / "published"
+        candidate = self.root / "candidate"
+        published_wevity = published / "sources/wevity.json"
+        original = record("wevity", title="이전에 검증한 위비티 공모전")
+        scrape.write_json_safely(published_wevity, [original])
+        scrape.write_json_safely(published / "contests.json", [original])
+        source_types = {
+            "thinkcontest": record("thinkcontest", title="정상 씽굿 공모전"),
+            "wevity": record("wevity", title="급감 후보"),
+            "contestkorea": record("contestkorea", title="정상 콘테스트코리아 공모전"),
+        }
+        statuses = {key: {"scope": "recent", "max_pages": 5, "status": "success", "count": 1} for key in source_types}
+        scrape.write_json_safely(candidate / "collection-status.json", {"sources": statuses})
+        scrape.write_json_safely(published / "collection-status.json", {"sources": {}})
+        for key, row in source_types.items():
+            scrape.write_json_safely(candidate / "sources" / f"{key}.json", [row])
+        before = published_wevity.read_bytes()
+
+        with patch("scripts.scrape.today_kst", return_value=date(2026, 11, 3)):
+            self.assertEqual(promote(candidate, published, ["wevity"]), ["thinkcontest", "contestkorea"])
+        self.assertEqual(published_wevity.read_bytes(), before)
+        published_rows = json.loads((published / "contests.json").read_text(encoding="utf-8"))
+        self.assertEqual({row["title"] for row in published_rows}, {
+            "이전에 검증한 위비티 공모전", "정상 씽굿 공모전", "정상 콘테스트코리아 공모전",
+        })
+        metadata = json.loads((published / "collection-status.json").read_text(encoding="utf-8"))
+        self.assertEqual(metadata["sources"]["wevity"]["status"], "cached")
+        self.assertEqual(promote(candidate, published, list(source_types)), [])
+
 
 if __name__ == "__main__":
     unittest.main()

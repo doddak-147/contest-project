@@ -68,7 +68,7 @@ py -3 -m backend.manage schedule
 
 `data/sources/*.json`은 출처별 마지막 성공 데이터, `data/contests.json`은 통합 목록, `data/collection-status.json`은 수집 결과입니다. 일부 출처가 실패하면 유효한 이전 데이터를 사용하고, 모두 실패하면 기존 통합 목록과 DB를 유지합니다. 최근 페이지 수집은 사이트 전체를 포괄하지 않습니다.
 
-`Daily Contest Update` GitHub Actions는 저장소의 JSON 스냅샷을 갱신합니다. 공개 서버의 DB 갱신은 systemd 수집 타이머가 맡으며, Docker Compose 구성에서는 별도의 수집 컨테이너가 같은 역할을 합니다.
+`Daily Contest Update` GitHub Actions는 저장소의 JSON 후보를 임시 디렉터리에서 수집하고 BatchWatch 검증을 거쳐 승인된 출처를 갱신합니다. 보류된 출처는 기존 정상 데이터를 사용합니다. 수동 실행에서 `publish`를 해제하면 실제 수집과 사전 검증을 확인합니다. 공개 서버의 DB 갱신은 systemd 수집 타이머가 맡으며, Docker Compose 구성에서는 별도의 수집 컨테이너가 같은 역할을 합니다. [BatchWatch 연동 화면](https://batchwatch-doyoon.dle7908.chatgpt.site/#staging)
 
 ## 검증
 

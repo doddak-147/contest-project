@@ -58,22 +58,29 @@ jobs:
         env:
           MAX_PAGES: ${{ inputs.max_pages || '5' }}
         run: |
-          data_dir=data
-          if [[ "$BATCHWATCH_MODE" == verify ]]; then
-            data_dir=$(mktemp -d)
-            cp -a data/. "$data_dir/"
-          fi
+          data_dir="$RUNNER_TEMP/contestly-candidate"
+          mkdir -p "$data_dir"
+          cp -a data/. "$data_dir/"
           python -u scripts/scrape.py --max-pages "$MAX_PAGES" --data-dir "$data_dir" --telemetry-output "$RUNNER_TEMP/contestly-telemetry.json"
+
+      - name: BatchWatch 공개 전 검증
+        id: review
+        env:
+          BATCHWATCH_START_OUTCOME: ${{ steps.batchwatch_start.outcome }}
+        run: python -m scripts.batchwatch_contestly review --telemetry "$RUNNER_TEMP/contestly-telemetry.json" --review "$RUNNER_TEMP/contestly-review.json"
 
       - name: 변경사항 커밋 및 푸시
         id: publish
         if: env.BATCHWATCH_MODE == 'publish'
         run: |
+          python -m scripts.promote_contests --candidate "$RUNNER_TEMP/contestly-candidate" --published data --review "$RUNNER_TEMP/contestly-review.json"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/contests.json data/collection-status.json data/sources/
-          git diff --cached --quiet || git commit -m "daily update contests data"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "daily update contests data"
+            git push
+          fi
 
       - name: BatchWatch에 실행 결과 기록
         if: always() && steps.checkout.outcome == 'success' && steps.python.outcome == 'success'
@@ -82,4 +89,5 @@ jobs:
           BATCHWATCH_START_OUTCOME: ${{ steps.batchwatch_start.outcome }}
           SCRAPE_OUTCOME: ${{ steps.scrape.outcome }}
           PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
+          REVIEW_OUTCOME: ${{ steps.review.outcome }}
         run: python -m scripts.batchwatch_contestly finish --telemetry "$RUNNER_TEMP/contestly-telemetry.json"
