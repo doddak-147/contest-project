@@ -9,9 +9,14 @@ on:
         description: '위비티·콘테스트코리아 목록별 수집 페이지 수 (1~100)'
         required: false
         default: '5'
+      publish:
+        description: '공개 데이터 갱신 (해제하면 실제 수집 검증만 실행)'
+        type: boolean
+        default: true
 
 permissions:
   contents: write
+  id-token: write
 
 concurrency:
   group: contest-data-update
@@ -21,15 +26,24 @@ jobs:
   update-contests:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      BATCHWATCH_MODE: ${{ github.event_name == 'workflow_dispatch' && !inputs.publish && 'verify' || 'publish' }}
 
     steps:
       - name: 저장소 가져오기
+        id: checkout
         uses: actions/checkout@v4
 
       - name: Python 설치
+        id: python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
+      - name: BatchWatch에 시작 기록
+        id: batchwatch_start
+        continue-on-error: true
+        run: python -m scripts.batchwatch_contestly start
 
       - name: 라이브러리 설치
         run: |
@@ -40,14 +54,32 @@ jobs:
         run: python -B -m unittest discover -s tests -v
 
       - name: 스크래퍼 실행
+        id: scrape
         env:
           MAX_PAGES: ${{ inputs.max_pages || '5' }}
-        run: python -u scripts/scrape.py --max-pages "$MAX_PAGES"
+        run: |
+          data_dir=data
+          if [[ "$BATCHWATCH_MODE" == verify ]]; then
+            data_dir=$(mktemp -d)
+            cp -a data/. "$data_dir/"
+          fi
+          python -u scripts/scrape.py --max-pages "$MAX_PAGES" --data-dir "$data_dir" --telemetry-output "$RUNNER_TEMP/contestly-telemetry.json"
 
       - name: 변경사항 커밋 및 푸시
+        id: publish
+        if: env.BATCHWATCH_MODE == 'publish'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/contests.json data/collection-status.json data/sources/
           git diff --cached --quiet || git commit -m "daily update contests data"
           git push
+
+      - name: BatchWatch에 실행 결과 기록
+        if: always() && steps.checkout.outcome == 'success' && steps.python.outcome == 'success'
+        continue-on-error: true
+        env:
+          BATCHWATCH_START_OUTCOME: ${{ steps.batchwatch_start.outcome }}
+          SCRAPE_OUTCOME: ${{ steps.scrape.outcome }}
+          PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
+        run: python -m scripts.batchwatch_contestly finish --telemetry "$RUNNER_TEMP/contestly-telemetry.json"

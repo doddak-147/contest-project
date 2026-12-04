@@ -133,7 +133,7 @@ def refresh_source(key: str, max_pages: int, previous: list[dict], old_status: d
         return rows, status
 
 
-def run(max_pages: int = 5, selected_sources: list[str] | None = None) -> dict:
+def run(max_pages: int = 5, selected_sources: list[str] | None = None, telemetry_output: Path | None = None) -> dict:
     previous = read_json(OUTPUT_PATH, [])
     old_metadata = read_json(METADATA_PATH, {})
     old_sources = old_metadata.get("sources", {})
@@ -159,18 +159,21 @@ def run(max_pages: int = 5, selected_sources: list[str] | None = None) -> dict:
             statuses[key] = {**old_sources.get(key, {}), "name": collector.NAME, "url": collector.URL,
                              "status": "not_refreshed", "count": len(rows)}
 
-    if not any(statuses[key]["status"] == "success" for key in chosen):
-        raise RuntimeError("모든 수집 요청이 실패해 기존 통합 데이터 파일을 유지합니다.")
-    contests = merge_contests(records, previous)
-    if not contests:
-        raise RuntimeError("통합 결과가 비어 있어 기존 데이터를 유지합니다.")
+    any_success = any(statuses[key]["status"] == "success" for key in chosen)
+    contests = merge_contests(records, previous) if any_success else None
     metadata = {
         "updated_at": datetime.now(KST).isoformat(timespec="seconds"),
-        "count": len(contests),
-        "raw_count": len(records),
-        "duplicate_count": len(records) - len(contests),
+        "count": len(contests) if contests is not None else None,
+        "raw_count": len(records) if contests is not None else None,
+        "duplicate_count": len(records) - len(contests) if contests is not None else None,
         "sources": {key: statuses[key] for key in COLLECTORS},
     }
+    if telemetry_output is not None:
+        write_json_safely(telemetry_output, metadata)
+    if not any_success:
+        raise RuntimeError("모든 수집 요청이 실패해 기존 통합 데이터 파일을 유지합니다.")
+    if not contests:
+        raise RuntimeError("통합 결과가 비어 있어 기존 데이터를 유지합니다.")
     write_json_safely(OUTPUT_PATH, contests)
     write_json_safely(METADATA_PATH, metadata)
     print(f"완료! {len(records)}개 원본 → {len(contests)}개 공모전 (중복 {metadata['duplicate_count']}개 통합)", flush=True)
@@ -182,6 +185,7 @@ def main() -> None:
     parser.add_argument("--max-pages", type=int, default=5, help="추가 사이트의 목록별 수집 페이지 수 (기본 5)")
     parser.add_argument("--sources", nargs="+", choices=list(COLLECTORS), help="특정 사이트만 갱신")
     parser.add_argument("--data-dir", type=Path, help="수집 결과를 저장할 디렉터리")
+    parser.add_argument("--telemetry-output", type=Path, help="이번 실행의 출처별 수집 지표를 저장할 파일")
     args = parser.parse_args()
     if not 1 <= args.max_pages <= 100:
         parser.error("--max-pages는 1~100 사이여야 합니다.")
@@ -190,7 +194,7 @@ def main() -> None:
         OUTPUT_PATH = args.data_dir / "contests.json"
         METADATA_PATH = args.data_dir / "collection-status.json"
         CACHE_DIR = args.data_dir / "sources"
-    run(args.max_pages, args.sources)
+    run(args.max_pages, args.sources, args.telemetry_output)
 
 
 if __name__ == "__main__":

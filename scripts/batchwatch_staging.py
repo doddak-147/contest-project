@@ -3,16 +3,11 @@
 import argparse
 import json
 import os
-from time import sleep
-from urllib.error import HTTPError, URLError
-from urllib.parse import parse_qsl, urlencode, urlsplit
-from urllib.request import Request, urlopen
-
 from bs4 import BeautifulSoup
 
+from scripts.batchwatch_client import report, workflow_token
 from scripts.sources.wevity import parse_listing
 
-SITE = "https://batchwatch-doyoon.dle7908.chatgpt.site"
 SCENARIOS = ("healthy", "layout", "duplicate", "error")
 
 
@@ -36,39 +31,6 @@ def parse_fixture(scenario: str) -> dict:
     )
     parsed = parse_listing(BeautifulSoup('<ul class="list">' + rows + "</ul>", "html.parser"))
     return {"phase": "complete", "raw_count": len(parsed), "unique_count": len({entry_id for entry_id, _ in parsed})}
-
-
-def workflow_token() -> str:
-    target = urlsplit(os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"])
-    query = dict(parse_qsl(target.query))
-    query["audience"] = SITE
-    request = Request(
-        target._replace(query=urlencode(query)).geturl(),
-        headers={"Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]},
-    )
-    with urlopen(request, timeout=10) as response:
-        return json.load(response)["value"]
-
-
-def report(token: str, event: dict) -> dict:
-    request = Request(
-        SITE + "/api/staging/events",
-        headers={"Authorization": "Bearer " + token, "Content-Type": "application/json", "User-Agent": "Contestly BatchWatch staging"},
-        data=json.dumps(event).encode("utf-8"),
-        method="POST",
-    )
-    for attempt in range(3):
-        try:
-            with urlopen(request, timeout=12) as response:
-                return json.load(response)
-        except HTTPError as error:
-            if error.code < 500 or attempt == 2:
-                raise RuntimeError(f"BatchWatch returned HTTP {error.code} for {event['phase']}") from None
-        except (URLError, TimeoutError):
-            if attempt == 2:
-                raise RuntimeError(f"BatchWatch could not receive {event['phase']}") from None
-        sleep(attempt + 1)
-    raise AssertionError("unreachable")
 
 
 def main() -> None:

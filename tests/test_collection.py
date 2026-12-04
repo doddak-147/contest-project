@@ -157,12 +157,21 @@ class RecoveryTests(unittest.TestCase):
     def test_all_sources_fail_without_overwriting_published_data(self):
         scrape.write_json_safely(scrape.OUTPUT_PATH, [record()])
         before = scrape.OUTPUT_PATH.read_bytes()
+        telemetry = self.root / "batchwatch-telemetry.json"
         with patch.object(thinkcontest, "collect", side_effect=TimeoutError("timeout")), \
              patch.object(wevity, "collect", side_effect=TimeoutError("timeout")), \
              patch.object(contestkorea, "collect", side_effect=TimeoutError("timeout")):
             with self.assertRaises(RuntimeError):
-                scrape.run()
+                scrape.run(telemetry_output=telemetry)
         self.assertEqual(scrape.OUTPUT_PATH.read_bytes(), before)
+        from scripts.batchwatch_contestly import finish_event
+
+        event = finish_event(telemetry, "publish", "failure", "skipped")
+        self.assertEqual(event["outcome"], "execution")
+        self.assertIsNone(event["unique_count"])
+        self.assertEqual(event["sources"]["thinkcontest"]["status"], "cached")
+        self.assertIsNone(event["sources"]["thinkcontest"]["fetched_count"])
+        self.assertNotIn("error", event["sources"]["thinkcontest"])
 
     def test_partial_failure_publishes_success_and_preserves_failed_source(self):
         scrape.write_json_safely(scrape.CACHE_DIR / "thinkcontest.json", [record()])
