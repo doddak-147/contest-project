@@ -80,22 +80,6 @@
     "source": "콘테스트코리아"
   },
   {
-    "id": "contestkorea-202610290010",
-    "title": "2026 토양의 날 흙길 챌린지",
-    "organization": "기후에너지환경부 /한국환경산업기술원",
-    "start_date": "2026-10-26",
-    "deadline": "2026-12-05",
-    "category": "사진•영상•영화제",
-    "category_group": "ETC",
-    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
-    "award": "상품(커피쿠폰 )",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "접수 중",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202610290010",
-    "source": "콘테스트코리아"
-  },
-  {
     "id": "contestkorea-202610300016",
     "title": "2027 전국 알밤 베이커리⸱떡 경연대회",
     "organization": "공주시/공주시",
@@ -221,22 +205,6 @@
     "apply_method": "온라인접수",
     "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202611030034",
-    "source": "콘테스트코리아"
-  },
-  {
-    "id": "contestkorea-202611030051",
-    "title": "제1회 CLIIP AI 웹툰 영상화 공모전",
-    "organization": "CLIIP/CLIIP WEBTOON",
-    "start_date": "2026-11-03",
-    "deadline": "2026-12-05",
-    "category": "미술•디자인•웹툰",
-    "category_group": "IT",
-    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
-    "award": "기타 :총 8개 작품 선정 / 총 350만원 상당 CLIIP AI 제작 크레딧 제공 대상 1명: 100만원 상당 최우수상 2명: 각 50만원 상당 우수상 5명: 각 30만원 상당 ※ 현금이 아닌 CLIIP 서비스 전용 AI 제작 크레딧으로 제공하며, 수상 확정 후 3개월에 걸쳐 분할 지급됩니다.",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "접수 중",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202611030051",
     "source": "콘테스트코리아"
   },
   {
@@ -1360,22 +1328,6 @@
     "source": "콘테스트코리아"
   },
   {
-    "id": "contestkorea-202611190012",
-    "title": "2027 부산 다대포 마라톤 대회",
-    "organization": "부산다대포마라톤조직위원회",
-    "start_date": "2026-11-17",
-    "deadline": "2026-12-05",
-    "category": "스포츠",
-    "category_group": "ETC",
-    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
-    "award": "없음",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "마감 임박",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030810001&str_no=202611190012",
-    "source": "콘테스트코리아"
-  },
-  {
     "id": "contestkorea-202611190035",
     "title": "제 3회 스마트그리드 아이디어 공모전",
     "organization": "한국스마트그리드협회",
@@ -1611,7 +1563,7 @@
     "award": "기타 :커피쿠폰",
     "award_detail": "",
     "apply_method": "온라인접수",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202611230009",
     "source": "콘테스트코리아"
   },
@@ -2203,7 +2155,7 @@
     "award": "상금+상품(총상금 : 300만원 / 1위 : 100만원 / 참가상품 )",
     "award_detail": "",
     "apply_method": "이메일접수",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202611260048",
     "source": "콘테스트코리아"
   },
@@ -2731,7 +2683,7 @@
     "award": "없음",
     "award_detail": "",
     "apply_method": "온라인접수",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612030003",
     "source": "콘테스트코리아"
   },
@@ -2763,7 +2715,7 @@
     "award": "상금(총상금 : 156만원 / 1위 : 100만원)",
     "award_detail": "",
     "apply_method": "온라인접수",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612030020",
     "source": "콘테스트코리아"
   },

@@ -272,22 +272,6 @@
     "source": "위비티"
   },
   {
-    "id": "wevity-111956",
-    "title": "2026 세계 토양의날 챌린지",
-    "organization": "기후에너지환경부 / 한국환경산업기술원",
-    "start_date": "2026-10-26",
-    "deadline": "2026-12-05",
-    "category": "기타",
-    "category_group": "ETC",
-    "eligibility": "제한없음",
-    "award": "다양한 혜택",
-    "award_detail": "",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=111956",
-    "source": "위비티"
-  },
-  {
     "id": "wevity-112021",
     "title": "VIVID RE:PLAY 6개 IP로 만드는 AI영상 공모전",
     "organization": "(주)아캐인 / VIVID",
@@ -3277,6 +3261,22 @@
     "apply_method": "",
     "status": "접수 중",
     "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112739",
+    "source": "위비티"
+  },
+  {
+    "id": "wevity-112742",
+    "title": "2026 지역 중소기업 숏폼 영상 공모전",
+    "organization": "중소벤처기업부 / 중소기업기술정보진흥원, 한국전파진흥협회",
+    "start_date": "2026-12-04",
+    "deadline": "2026-12-24",
+    "category": "영상/UCC/사진",
+    "category_group": "ETC",
+    "eligibility": "제한없음",
+    "award": "5천만원이상",
+    "award_detail": "실사 700만원, AI 400만원",
+    "apply_method": "",
+    "status": "접수 중",
+    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112742",
     "source": "위비티"
   }
 ]
