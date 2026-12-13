@@ -1,141 +1,5 @@
 [
   {
-    "id": "wevity-112284",
-    "title": "2027 전북도민일보 신춘문예 공모",
-    "organization": "전북도민일보",
-    "start_date": "2026-11-12",
-    "deadline": "2026-12-12",
-    "category": "문학/글/시나리오",
-    "category_group": "ETC",
-    "eligibility": "제한없음, 기타",
-    "award": "1천만원이하",
-    "award_detail": "250만원",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112284",
-    "source": "위비티",
-    "aliases": [
-      "wevity-112284"
-    ],
-    "sources": [
-      {
-        "id": "wevity-112284",
-        "name": "위비티",
-        "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112284"
-      }
-    ]
-  },
-  {
-    "id": "thinkcontest-113419",
-    "title": "AI 게임 해커톤 2026, 로블록스·마인크래프트로 우리 동네 축제 만들기",
-    "organization": "HACK:ON(해커온)",
-    "start_date": "2026-12-03",
-    "deadline": "2026-12-12",
-    "category": "게임/소프트웨어, 기획/아이디어",
-    "category_group": "IT",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음",
-    "award": "기타",
-    "award_detail": "",
-    "apply_method": "홈페이지",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113419",
-    "source": "씽굿",
-    "aliases": [
-      "thinkcontest-113419"
-    ],
-    "sources": [
-      {
-        "id": "thinkcontest-113419",
-        "name": "씽굿",
-        "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113419"
-      }
-    ]
-  },
-  {
-    "id": "thinkcontest-113299",
-    "title": "[인스타그램 댓글 이벤트 5] 우리 함께 어울림, 내가 만든 1 DAY!",
-    "organization": "대덕구청소년어울림센터",
-    "start_date": "2026-11-28",
-    "deadline": "2026-12-12",
-    "category": "기획/아이디어, 이벤트",
-    "category_group": "ETC",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 지역 제한, 기타",
-    "award": "기타",
-    "award_detail": "커피 상품권 1만원",
-    "apply_method": "기타",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113299",
-    "source": "씽굿",
-    "aliases": [
-      "thinkcontest-113299"
-    ],
-    "sources": [
-      {
-        "id": "thinkcontest-113299",
-        "name": "씽굿",
-        "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113299"
-      }
-    ]
-  },
-  {
-    "id": "contestkorea-202612030026",
-    "title": "이상한 나라의 백설공주 챕터1 스토리 BGM 공모",
-    "organization": "Sesi Studio/레몬사운드",
-    "start_date": "2026-11-28",
-    "deadline": "2026-12-12",
-    "category": "음악•콩쿠르•댄스",
-    "category_group": "ETC",
-    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
-    "award": "기타 :아티스트 제시가에 따른 독점 라이선스",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "마감 임박",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612030026",
-    "source": "콘테스트코리아",
-    "aliases": [
-      "contestkorea-202612030026"
-    ],
-    "sources": [
-      {
-        "id": "contestkorea-202612030026",
-        "name": "콘테스트코리아",
-        "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612030026"
-      }
-    ]
-  },
-  {
-    "id": "thinkcontest-113412",
-    "title": "이상한 나라의 백설공주 챕터1 전투 BGM 공모전",
-    "organization": "Sesi Studio",
-    "start_date": "2026-11-28",
-    "deadline": "2026-12-12",
-    "category": "음악",
-    "category_group": "ETC",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음",
-    "award": "1천만원 미만",
-    "award_detail": "100만원",
-    "apply_method": "홈페이지",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113412",
-    "source": "씽굿",
-    "aliases": [
-      "contestkorea-202612030024",
-      "thinkcontest-113412"
-    ],
-    "sources": [
-      {
-        "id": "thinkcontest-113412",
-        "name": "씽굿",
-        "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113412"
-      },
-      {
-        "id": "contestkorea-202612030024",
-        "name": "콘테스트코리아",
-        "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612030024"
-      }
-    ]
-  },
-  {
     "id": "contestkorea-202612020016",
     "title": "2026 사회연대경제 AI뮤직비디오(영상) 공모전",
     "organization": "경상북도, 경상북도사회적경제지원센터",
@@ -3096,7 +2960,7 @@
     "award": "기타",
     "award_detail": "없음(확인서·배너·블로그 소개)",
     "apply_method": "홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112862",
     "source": "씽굿",
     "aliases": [
@@ -3258,7 +3122,7 @@
     "award": "3천만원 미만~1천만원 이상",
     "award_detail": "500만원",
     "apply_method": "접수폼, 기타",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113556",
     "source": "씽굿",
     "aliases": [
@@ -3400,7 +3264,7 @@
     "award": "3천만원 미만~1천만원 이상",
     "award_detail": "1,000만원",
     "apply_method": "홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113354",
     "source": "씽굿",
     "aliases": [
@@ -3463,6 +3327,32 @@
         "id": "wevity-112815",
         "name": "위비티",
         "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112815"
+      }
+    ]
+  },
+  {
+    "id": "contestkorea-202612090031",
+    "title": "[한국원자력협력재단] 2027 원자력 AI 부트캠프 참가자 모집(~'26.12.20)",
+    "organization": "한국원자력협력재단/한국원자력협력재단",
+    "start_date": "2026-11-26",
+    "deadline": "2026-12-20",
+    "category": "학문•과학•IT",
+    "category_group": "IT",
+    "eligibility": "대학생 , 대학원생",
+    "award": "상금(총상금 : 360만원 / 1위 : 120만원)",
+    "award_detail": "",
+    "apply_method": "이메일접수",
+    "status": "마감 임박",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612090031",
+    "source": "콘테스트코리아",
+    "aliases": [
+      "contestkorea-202612090031"
+    ],
+    "sources": [
+      {
+        "id": "contestkorea-202612090031",
+        "name": "콘테스트코리아",
+        "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612090031"
       }
     ]
   },
@@ -3568,7 +3458,7 @@
     "award": "1천만원 미만",
     "award_detail": "70만원",
     "apply_method": "이메일",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113047",
     "source": "씽굿",
     "aliases": [
@@ -3594,7 +3484,7 @@
     "award": "3천만원 미만~1천만원 이상",
     "award_detail": "200만원",
     "apply_method": "홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112787",
     "source": "씽굿",
     "aliases": [
@@ -3632,7 +3522,7 @@
     "award": "상금(총상금 : 500만원 / 1위 : 100만원)",
     "award_detail": "",
     "apply_method": "온라인접수",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612010008",
     "source": "콘테스트코리아",
     "aliases": [
@@ -3658,7 +3548,7 @@
     "award": "1천만원 미만",
     "award_detail": "",
     "apply_method": "이메일",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112834",
     "source": "씽굿",
     "aliases": [
@@ -3684,7 +3574,7 @@
     "award": "기타 :출연료",
     "award_detail": "",
     "apply_method": "온라인접수",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202611260031",
     "source": "콘테스트코리아",
     "aliases": [
@@ -3710,7 +3600,7 @@
     "award": "1천만원 미만",
     "award_detail": "300만원",
     "apply_method": "홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113121",
     "source": "씽굿",
     "aliases": [
@@ -3762,7 +3652,7 @@
     "award": "기타",
     "award_detail": "",
     "apply_method": "접수폼, 이메일",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113008",
     "source": "씽굿",
     "aliases": [
@@ -3814,7 +3704,7 @@
     "award": "5천만원 미만~3천만원 이상",
     "award_detail": "2천만 원",
     "apply_method": "이메일",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113002",
     "source": "씽굿",
     "aliases": [
@@ -3852,10 +3742,11 @@
     "award": "1천만원 미만",
     "award_detail": "50만원",
     "apply_method": "홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113541",
     "source": "씽굿",
     "aliases": [
+      "contestkorea-202612090030",
       "thinkcontest-113541",
       "wevity-112809"
     ],
@@ -3864,6 +3755,11 @@
         "id": "thinkcontest-113541",
         "name": "씽굿",
         "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113541"
+      },
+      {
+        "id": "contestkorea-202612090030",
+        "name": "콘테스트코리아",
+        "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612090030"
       },
       {
         "id": "wevity-112809",
@@ -7047,6 +6943,32 @@
     ]
   },
   {
+    "id": "wevity-112818",
+    "title": "AI 온이음 DREAM 챌린지 - AI 경진대회",
+    "organization": "교육부, 한국장학재단",
+    "start_date": "2026-11-24",
+    "deadline": "2026-12-31",
+    "category": "게임/소프트웨어",
+    "category_group": "IT",
+    "eligibility": "기타",
+    "award": "3천만원~1천만원",
+    "award_detail": "500만원",
+    "apply_method": "",
+    "status": "접수 중",
+    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112818",
+    "source": "위비티",
+    "aliases": [
+      "wevity-112818"
+    ],
+    "sources": [
+      {
+        "id": "wevity-112818",
+        "name": "위비티",
+        "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112818"
+      }
+    ]
+  },
+  {
     "id": "wevity-112696",
     "title": "CUBE 2027(CUrieus Biosimulation Exercise) AI 신약 설계 공모전",
     "organization": "커넥츠",
@@ -8251,6 +8173,32 @@
     ]
   },
   {
+    "id": "wevity-112824",
+    "title": "제3기 부산시 어린이기자단 모집",
+    "organization": "부산시",
+    "start_date": "2026-12-01",
+    "deadline": "2026-12-31",
+    "category": "대외활동/서포터즈",
+    "category_group": "ETC",
+    "eligibility": "기타",
+    "award": "다양한 혜택",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 중",
+    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112824",
+    "source": "위비티",
+    "aliases": [
+      "wevity-112824"
+    ],
+    "sources": [
+      {
+        "id": "wevity-112824",
+        "name": "위비티",
+        "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112824"
+      }
+    ]
+  },
+  {
     "id": "thinkcontest-113454",
     "title": "제3회 더블하트 백일장 공모전",
     "organization": "더블하트(주)",
@@ -8627,6 +8575,32 @@
         "id": "wevity-112851",
         "name": "위비티",
         "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112851"
+      }
+    ]
+  },
+  {
+    "id": "wevity-112822",
+    "title": "NH농협은행 대학생홍보대사 N돌핀 15기 모집",
+    "organization": "NH농협은행",
+    "start_date": "2026-12-14",
+    "deadline": "2027-01-03",
+    "category": "대외활동/서포터즈",
+    "category_group": "ETC",
+    "eligibility": "대학생, 기타",
+    "award": "다양한 혜택",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 예정",
+    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112822",
+    "source": "위비티",
+    "aliases": [
+      "wevity-112822"
+    ],
+    "sources": [
+      {
+        "id": "wevity-112822",
+        "name": "위비티",
+        "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112822"
       }
     ]
   },
@@ -9569,6 +9543,32 @@
     ]
   },
   {
+    "id": "wevity-112862",
+    "title": "제6회 전국 장애-비장애 대학(원)생 창업경진대회",
+    "organization": "청년장애인 창업공유대학(12개 대학) / 한경국립대학교, 충북대학교, 부산대학교",
+    "start_date": "2026-12-14",
+    "deadline": "2027-01-10",
+    "category": "취업/창업",
+    "category_group": "ETC",
+    "eligibility": "대학생",
+    "award": "3천만원~1천만원",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 예정",
+    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112862",
+    "source": "위비티",
+    "aliases": [
+      "wevity-112862"
+    ],
+    "sources": [
+      {
+        "id": "wevity-112862",
+        "name": "위비티",
+        "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112862"
+      }
+    ]
+  },
+  {
     "id": "wevity-112811",
     "title": "제7회 계간 파란 신인상 공모",
     "organization": "계간 파란",
@@ -10425,6 +10425,58 @@
         "id": "wevity-112262",
         "name": "위비티",
         "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112262"
+      }
+    ]
+  },
+  {
+    "id": "wevity-112819",
+    "title": "한국토지주택공사(LH) 신도시 혁신 아이디어 공모전",
+    "organization": "한국토지주택공사(LH)",
+    "start_date": "2026-12-14",
+    "deadline": "2027-01-22",
+    "category": "건축/건설/인테리어",
+    "category_group": "ETC",
+    "eligibility": "기타",
+    "award": "5억 원",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 예정",
+    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112819",
+    "source": "위비티",
+    "aliases": [
+      "wevity-112819"
+    ],
+    "sources": [
+      {
+        "id": "wevity-112819",
+        "name": "위비티",
+        "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112819"
+      }
+    ]
+  },
+  {
+    "id": "contestkorea-202612100031",
+    "title": "2026, 2027 브릴리언트 인터내셔널 뮤직 콩쿠르",
+    "organization": "브릴리언트 인터내셔널 뮤직 콩쿠르/브릴리언트 인터내셔널 뮤직 콩쿠르",
+    "start_date": "2026-12-10",
+    "deadline": "2027-01-23",
+    "category": "음악•콩쿠르•댄스",
+    "category_group": "ETC",
+    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+    "award": "상금+상품(총상금 : 100,000만원 / 1위 : 100,000만원 / 브릴리언트 전체대상)",
+    "award_detail": "",
+    "apply_method": "이메일접수, 온라인접수",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612100031",
+    "source": "콘테스트코리아",
+    "aliases": [
+      "contestkorea-202612100031"
+    ],
+    "sources": [
+      {
+        "id": "contestkorea-202612100031",
+        "name": "콘테스트코리아",
+        "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612100031"
       }
     ]
   },

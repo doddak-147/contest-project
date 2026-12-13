@@ -1563,7 +1563,7 @@
     "award": "기타 :출연료",
     "award_detail": "",
     "apply_method": "온라인접수",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202611260031",
     "source": "콘테스트코리아"
   },
@@ -1963,7 +1963,7 @@
     "award": "상금(총상금 : 500만원 / 1위 : 100만원)",
     "award_detail": "",
     "apply_method": "온라인접수",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612010008",
     "source": "콘테스트코리아"
   },
@@ -2480,38 +2480,6 @@
     "source": "콘테스트코리아"
   },
   {
-    "id": "contestkorea-202612030024",
-    "title": "이상한 나라의 백설공주 챕터1 전투 BGM 공모전",
-    "organization": "Sesi Studio/레몬사운드",
-    "start_date": "2026-11-28",
-    "deadline": "2026-12-12",
-    "category": "음악•콩쿠르•댄스",
-    "category_group": "ETC",
-    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
-    "award": "상금(총상금 : 100만원 / 1위 : 100만원)",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "마감 임박",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612030024",
-    "source": "콘테스트코리아"
-  },
-  {
-    "id": "contestkorea-202612030026",
-    "title": "이상한 나라의 백설공주 챕터1 스토리 BGM 공모",
-    "organization": "Sesi Studio/레몬사운드",
-    "start_date": "2026-11-28",
-    "deadline": "2026-12-12",
-    "category": "음악•콩쿠르•댄스",
-    "category_group": "ETC",
-    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
-    "award": "기타 :아티스트 제시가에 따른 독점 라이선스",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "마감 임박",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612030026",
-    "source": "콘테스트코리아"
-  },
-  {
     "id": "contestkorea-202612030028",
     "title": "더마드라이 AI디어 영상 광고 공모전",
     "organization": "(주)트루석세스헬스앤메디컬",
@@ -2992,6 +2960,38 @@
     "source": "콘테스트코리아"
   },
   {
+    "id": "contestkorea-202612090030",
+    "title": "제85회 CRAMONG WINTER 디자인 공모전",
+    "organization": "끄라몽",
+    "start_date": "2026-12-04",
+    "deadline": "2026-12-20",
+    "category": "미술•디자인•웹툰",
+    "category_group": "IT",
+    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+    "award": "상금(총상금 : 50만원 / 1위 : 50만원)",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "마감 임박",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612090030",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612090031",
+    "title": "[한국원자력협력재단] 2027 원자력 AI 부트캠프 참가자 모집(~'26.12.20)",
+    "organization": "한국원자력협력재단/한국원자력협력재단",
+    "start_date": "2026-11-26",
+    "deadline": "2026-12-20",
+    "category": "학문•과학•IT",
+    "category_group": "IT",
+    "eligibility": "대학생 , 대학원생",
+    "award": "상금(총상금 : 360만원 / 1위 : 120만원)",
+    "award_detail": "",
+    "apply_method": "이메일접수",
+    "status": "마감 임박",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612090031",
+    "source": "콘테스트코리아"
+  },
+  {
     "id": "contestkorea-202612100003",
     "title": "아르콘의 AI디어 어워즈",
     "organization": "컴투스 <제우스: 오만의 신>",
@@ -3005,6 +3005,22 @@
     "apply_method": "온라인접수",
     "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612100003",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612100031",
+    "title": "2026, 2027 브릴리언트 인터내셔널 뮤직 콩쿠르",
+    "organization": "브릴리언트 인터내셔널 뮤직 콩쿠르/브릴리언트 인터내셔널 뮤직 콩쿠르",
+    "start_date": "2026-12-10",
+    "deadline": "2027-01-23",
+    "category": "음악•콩쿠르•댄스",
+    "category_group": "ETC",
+    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+    "award": "상금+상품(총상금 : 100,000만원 / 1위 : 100,000만원 / 브릴리언트 전체대상)",
+    "award_detail": "",
+    "apply_method": "이메일접수, 온라인접수",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612100031",
     "source": "콘테스트코리아"
   },
   {

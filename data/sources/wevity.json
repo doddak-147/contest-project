@@ -448,22 +448,6 @@
     "source": "위비티"
   },
   {
-    "id": "wevity-112284",
-    "title": "2027 전북도민일보 신춘문예 공모",
-    "organization": "전북도민일보",
-    "start_date": "2026-11-12",
-    "deadline": "2026-12-12",
-    "category": "문학/글/시나리오",
-    "category_group": "ETC",
-    "eligibility": "제한없음, 기타",
-    "award": "1천만원이하",
-    "award_detail": "250만원",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112284",
-    "source": "위비티"
-  },
-  {
     "id": "wevity-112285",
     "title": "세종사이버대학교 전국민 AI 공모전 (AI 불씨)",
     "organization": "세종사이버대학교",
@@ -3104,6 +3088,38 @@
     "source": "위비티"
   },
   {
+    "id": "wevity-112818",
+    "title": "AI 온이음 DREAM 챌린지 - AI 경진대회",
+    "organization": "교육부, 한국장학재단",
+    "start_date": "2026-11-24",
+    "deadline": "2026-12-31",
+    "category": "게임/소프트웨어",
+    "category_group": "IT",
+    "eligibility": "기타",
+    "award": "3천만원~1천만원",
+    "award_detail": "500만원",
+    "apply_method": "",
+    "status": "접수 중",
+    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112818",
+    "source": "위비티"
+  },
+  {
+    "id": "wevity-112819",
+    "title": "한국토지주택공사(LH) 신도시 혁신 아이디어 공모전",
+    "organization": "한국토지주택공사(LH)",
+    "start_date": "2026-12-14",
+    "deadline": "2027-01-22",
+    "category": "건축/건설/인테리어",
+    "category_group": "ETC",
+    "eligibility": "기타",
+    "award": "5억 원",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 예정",
+    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112819",
+    "source": "위비티"
+  },
+  {
     "id": "wevity-112820",
     "title": "2027학년도 학교폭력 피해학생 정서지원 대학생 멘토 모집(전남광주통합특별시)",
     "organization": "사)학교폭력피해자가족협의회 / 해맑음 호남센터",
@@ -3136,6 +3152,22 @@
     "source": "위비티"
   },
   {
+    "id": "wevity-112822",
+    "title": "NH농협은행 대학생홍보대사 N돌핀 15기 모집",
+    "organization": "NH농협은행",
+    "start_date": "2026-12-14",
+    "deadline": "2027-01-03",
+    "category": "대외활동/서포터즈",
+    "category_group": "ETC",
+    "eligibility": "대학생, 기타",
+    "award": "다양한 혜택",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 예정",
+    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112822",
+    "source": "위비티"
+  },
+  {
     "id": "wevity-112823",
     "title": "(18만원-돈의 설계자 시즌1)을 위한 캐릭터 및 네이밍 공모전 (참가비 있음)",
     "organization": "스페이스피플 / 스페이스피플",
@@ -3149,6 +3181,22 @@
     "apply_method": "",
     "status": "접수 예정",
     "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112823",
+    "source": "위비티"
+  },
+  {
+    "id": "wevity-112824",
+    "title": "제3기 부산시 어린이기자단 모집",
+    "organization": "부산시",
+    "start_date": "2026-12-01",
+    "deadline": "2026-12-31",
+    "category": "대외활동/서포터즈",
+    "category_group": "ETC",
+    "eligibility": "기타",
+    "award": "다양한 혜택",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 중",
+    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112824",
     "source": "위비티"
   },
   {
@@ -3261,6 +3309,22 @@
     "apply_method": "",
     "status": "접수 예정",
     "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112853",
+    "source": "위비티"
+  },
+  {
+    "id": "wevity-112862",
+    "title": "제6회 전국 장애-비장애 대학(원)생 창업경진대회",
+    "organization": "청년장애인 창업공유대학(12개 대학) / 한경국립대학교, 충북대학교, 부산대학교",
+    "start_date": "2026-12-14",
+    "deadline": "2027-01-10",
+    "category": "취업/창업",
+    "category_group": "ETC",
+    "eligibility": "대학생",
+    "award": "3천만원~1천만원",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 예정",
+    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112862",
     "source": "위비티"
   }
 ]

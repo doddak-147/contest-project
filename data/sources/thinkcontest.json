@@ -971,7 +971,7 @@
     "award": "3천만원 미만~1천만원 이상",
     "award_detail": "200만원",
     "apply_method": "홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112787",
     "source": "씽굿"
   },
@@ -1035,7 +1035,7 @@
     "award": "1천만원 미만",
     "award_detail": "",
     "apply_method": "이메일",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112834",
     "source": "씽굿"
   },
@@ -1051,7 +1051,7 @@
     "award": "기타",
     "award_detail": "없음(확인서·배너·블로그 소개)",
     "apply_method": "홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112862",
     "source": "씽굿"
   },
@@ -1179,7 +1179,7 @@
     "award": "5천만원 미만~3천만원 이상",
     "award_detail": "2천만 원",
     "apply_method": "이메일",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113002",
     "source": "씽굿"
   },
@@ -1211,7 +1211,7 @@
     "award": "기타",
     "award_detail": "",
     "apply_method": "접수폼, 이메일",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113008",
     "source": "씽굿"
   },
@@ -1243,7 +1243,7 @@
     "award": "1천만원 미만",
     "award_detail": "70만원",
     "apply_method": "이메일",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113047",
     "source": "씽굿"
   },
@@ -1339,7 +1339,7 @@
     "award": "1천만원 미만",
     "award_detail": "300만원",
     "apply_method": "홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113121",
     "source": "씽굿"
   },
@@ -1808,22 +1808,6 @@
     "source": "씽굿"
   },
   {
-    "id": "thinkcontest-113299",
-    "title": "[인스타그램 댓글 이벤트 5] 우리 함께 어울림, 내가 만든 1 DAY!",
-    "organization": "대덕구청소년어울림센터",
-    "start_date": "2026-11-28",
-    "deadline": "2026-12-12",
-    "category": "기획/아이디어, 이벤트",
-    "category_group": "ETC",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 지역 제한, 기타",
-    "award": "기타",
-    "award_detail": "커피 상품권 1만원",
-    "apply_method": "기타",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113299",
-    "source": "씽굿"
-  },
-  {
     "id": "thinkcontest-113308",
     "title": "[1분 참여/경품] 제주개발공사 웹진 '삼다소담' 구독 이벤트 (~12/18)",
     "organization": "제주특별자치도개발공사(JPDC)",
@@ -2107,7 +2091,7 @@
     "award": "3천만원 미만~1천만원 이상",
     "award_detail": "1,000만원",
     "apply_method": "홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113354",
     "source": "씽굿"
   },
@@ -2251,7 +2235,7 @@
     "award": "1천만원 미만",
     "award_detail": "200만원",
     "apply_method": "접수폼",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113395",
     "source": "씽굿"
   },
@@ -2269,22 +2253,6 @@
     "apply_method": "홈페이지",
     "status": "접수 중",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113408",
-    "source": "씽굿"
-  },
-  {
-    "id": "thinkcontest-113412",
-    "title": "이상한 나라의 백설공주 챕터1 전투 BGM 공모전",
-    "organization": "Sesi Studio",
-    "start_date": "2026-11-28",
-    "deadline": "2026-12-12",
-    "category": "음악",
-    "category_group": "ETC",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음",
-    "award": "1천만원 미만",
-    "award_detail": "100만원",
-    "apply_method": "홈페이지",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113412",
     "source": "씽굿"
   },
   {
@@ -2317,22 +2285,6 @@
     "apply_method": "홈페이지",
     "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113415",
-    "source": "씽굿"
-  },
-  {
-    "id": "thinkcontest-113419",
-    "title": "AI 게임 해커톤 2026, 로블록스·마인크래프트로 우리 동네 축제 만들기",
-    "organization": "HACK:ON(해커온)",
-    "start_date": "2026-12-03",
-    "deadline": "2026-12-12",
-    "category": "게임/소프트웨어, 기획/아이디어",
-    "category_group": "IT",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음",
-    "award": "기타",
-    "award_detail": "",
-    "apply_method": "홈페이지",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113419",
     "source": "씽굿"
   },
   {
@@ -2939,7 +2891,7 @@
     "award": "기타",
     "award_detail": "우수 3팀 시상 및 2027 창업중심대학 연계",
     "apply_method": "접수폼",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113538",
     "source": "씽굿"
   },
@@ -2971,7 +2923,7 @@
     "award": "1천만원 미만",
     "award_detail": "50만원",
     "apply_method": "홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113541",
     "source": "씽굿"
   },
@@ -3035,7 +2987,7 @@
     "award": "3천만원 미만~1천만원 이상",
     "award_detail": "500만원",
     "apply_method": "접수폼, 기타",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113556",
     "source": "씽굿"
   },
