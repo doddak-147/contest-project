@@ -224,22 +224,6 @@
     "source": "위비티"
   },
   {
-    "id": "wevity-112021",
-    "title": "VIVID RE:PLAY 6개 IP로 만드는 AI영상 공모전",
-    "organization": "(주)아캐인 / VIVID",
-    "start_date": "2026-10-30",
-    "deadline": "2026-12-13",
-    "category": "영상/UCC/사진",
-    "category_group": "ETC",
-    "eligibility": "일반인, 대학생",
-    "award": "3천만원~1천만원",
-    "award_detail": "",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112021",
-    "source": "위비티"
-  },
-  {
     "id": "wevity-112034",
     "title": "2026 미미홈 꾸미기 콘테스트 (미미홈꾸)",
     "organization": "(주)미미월드",
@@ -320,22 +304,6 @@
     "source": "위비티"
   },
   {
-    "id": "wevity-112149",
-    "title": "국회의원 주진우 청년 명예보좌관 4기 모집",
-    "organization": "국회 주진우 의원실",
-    "start_date": "2026-11-03",
-    "deadline": "2026-12-13",
-    "category": "대외활동/서포터즈",
-    "category_group": "ETC",
-    "eligibility": "일반인, 대학생, 기타",
-    "award": "다양한 혜택",
-    "award_detail": "",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112149",
-    "source": "위비티"
-  },
-  {
     "id": "wevity-112151",
     "title": "[동성케미컬] 신입사원 채용 일정 공개! 현직자 1:1 상담부터 자소서 피드백까지",
     "organization": "동성케미컬",
@@ -405,7 +373,7 @@
     "organization": "알로나",
     "start_date": "2026-11-16",
     "deadline": "2027-01-10",
-    "category": "문학/글/시나리오",
+    "category": "문학/글/시나리오, 예체능/미술/음악, 기타",
     "category_group": "IT",
     "eligibility": "일반인, 대학생",
     "award": "1천만원이하",
@@ -421,7 +389,7 @@
     "organization": "밝은성모안과의원",
     "start_date": "2026-11-09",
     "deadline": "2027-01-22",
-    "category": "디자인/캐릭터/웹툰",
+    "category": "디자인/캐릭터/웹툰, 예체능/미술/음악, 기타",
     "category_group": "IT",
     "eligibility": "대학생, 청소년",
     "award": "1천만원이하",
@@ -592,38 +560,6 @@
     "source": "위비티"
   },
   {
-    "id": "wevity-112334",
-    "title": "제3회 너의 드론이 보여 사진 공모전",
-    "organization": "세종사이버대학교 드론로봇융합학과",
-    "start_date": "2026-11-04",
-    "deadline": "2026-12-13",
-    "category": "영상/UCC/사진",
-    "category_group": "ETC",
-    "eligibility": "일반인, 대학생, 기타",
-    "award": "1천만원이하",
-    "award_detail": "30만원",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112334",
-    "source": "위비티"
-  },
-  {
-    "id": "wevity-112343",
-    "title": "VIVID RE:PLAY 6개 IP로 만드는 AI영상 공모전",
-    "organization": "(주)아캐인 / VIVID",
-    "start_date": "2026-10-30",
-    "deadline": "2026-12-13",
-    "category": "광고/마케팅, 영상/UCC/사진, 웹/모바일/IT, 예체능/미술/음악, 기타",
-    "category_group": "IT",
-    "eligibility": "제한없음",
-    "award": "3천만원~1천만원",
-    "award_detail": "500만원",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112343",
-    "source": "위비티"
-  },
-  {
     "id": "wevity-112365",
     "title": "제27회 전국국악동요경연대회",
     "organization": "한국코다이협회ㅡ비영리전문예술법인 / 모드니예술",
@@ -733,22 +669,6 @@
     "apply_method": "",
     "status": "접수 예정",
     "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112450",
-    "source": "위비티"
-  },
-  {
-    "id": "wevity-112451",
-    "title": "한국세라믹기술원 대국민 안전제안 공모전",
-    "organization": "한국세라믹기술원",
-    "start_date": "2026-11-23",
-    "deadline": "2026-12-13",
-    "category": "기획/아이디어",
-    "category_group": "ETC",
-    "eligibility": "제한없음, 기타",
-    "award": "다양한 혜택",
-    "award_detail": "",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112451",
     "source": "위비티"
   },
   {
@@ -928,22 +848,6 @@
     "source": "위비티"
   },
   {
-    "id": "wevity-112505",
-    "title": "AI x Seoul 혁신 콘텐츠 공모전 작품 공모",
-    "organization": "성균관대학교 문화예술미디어융합원 외",
-    "start_date": "2026-11-09",
-    "deadline": "2026-12-13",
-    "category": "영상/UCC/사진",
-    "category_group": "IT",
-    "eligibility": "대학생, 기타",
-    "award": "1천만원이하",
-    "award_detail": "100만원",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112505",
-    "source": "위비티"
-  },
-  {
     "id": "wevity-112508",
     "title": "제1회 서울국제AI광고영상제 (SIADAFF)",
     "organization": "(주)케이미디어진흥원 / 한국미디어창업뉴스",
@@ -1021,22 +925,6 @@
     "apply_method": "",
     "status": "접수 중",
     "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112542",
-    "source": "위비티"
-  },
-  {
-    "id": "wevity-112543",
-    "title": "2027 경상북도 SNS 서포터즈 모집",
-    "organization": "경상북도청",
-    "start_date": "2026-11-23",
-    "deadline": "2026-12-13",
-    "category": "대외활동/서포터즈",
-    "category_group": "ETC",
-    "eligibility": "제한없음",
-    "award": "다양한 혜택",
-    "award_detail": "",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112543",
     "source": "위비티"
   },
   {
@@ -1168,22 +1056,6 @@
     "source": "위비티"
   },
   {
-    "id": "wevity-112559",
-    "title": "국립공원 60주년 기념 제1회 국립공원 디자인 대전(기념품 부분)",
-    "organization": "국립공원공단",
-    "start_date": "2026-11-23",
-    "deadline": "2026-12-13",
-    "category": "예체능/미술/음악",
-    "category_group": "ETC",
-    "eligibility": "기타",
-    "award": "다양한 혜택",
-    "award_detail": "",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112559",
-    "source": "위비티"
-  },
-  {
     "id": "wevity-112563",
     "title": "HJC 헬멧 그래픽 디자인 공모전 2026",
     "organization": "(주) 에이치제이씨 (HJC Corporation)",
@@ -1213,22 +1085,6 @@
     "apply_method": "",
     "status": "접수 중",
     "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112564",
-    "source": "위비티"
-  },
-  {
-    "id": "wevity-112566",
-    "title": "[데이즈온] 건강·뷰티 서포터즈 1기 모집",
-    "organization": "데이즈온(주)",
-    "start_date": "2026-11-23",
-    "deadline": "2026-12-13",
-    "category": "대외활동/서포터즈",
-    "category_group": "ETC",
-    "eligibility": "일반인, 대학생",
-    "award": "다양한 혜택",
-    "award_detail": "",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112566",
     "source": "위비티"
   },
   {
@@ -1472,22 +1328,6 @@
     "source": "위비티"
   },
   {
-    "id": "wevity-112616",
-    "title": "2026 사회연대경제 AI뮤직비디오(영상) 공모전",
-    "organization": "경상북도",
-    "start_date": "2026-11-27",
-    "deadline": "2026-12-13",
-    "category": "영상/UCC/사진",
-    "category_group": "ETC",
-    "eligibility": "제한없음",
-    "award": "1천만원이하",
-    "award_detail": "150만원",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112616",
-    "source": "위비티"
-  },
-  {
     "id": "wevity-112618",
     "title": "대한토목학회 이음기자단 2기 모집 (토목 계열 · 미디어, 영상 계열)",
     "organization": "(사)대한토목학회",
@@ -1581,22 +1421,6 @@
     "apply_method": "",
     "status": "접수 중",
     "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112629",
-    "source": "위비티"
-  },
-  {
-    "id": "wevity-112630",
-    "title": "2026년 청년 모두를 위한 재무상담 우수사례 수기 공모전",
-    "organization": "서민금융진흥원",
-    "start_date": "2026-12-01",
-    "deadline": "2026-12-13",
-    "category": "문학/글/시나리오",
-    "category_group": "ETC",
-    "eligibility": "일반인, 대학생, 기타",
-    "award": "1천만원이하",
-    "award_detail": "50만원",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112630",
     "source": "위비티"
   },
   {
@@ -1872,22 +1696,6 @@
     "source": "위비티"
   },
   {
-    "id": "wevity-112675",
-    "title": "AI게임·아트 페스타 2026 WINTER 대학생 디지털아트 공모전 with NC AI",
-    "organization": "AI게임·아트 페스타 조직위원회",
-    "start_date": "2026-12-01",
-    "deadline": "2026-12-13",
-    "category": "디자인/캐릭터/웹툰",
-    "category_group": "IT",
-    "eligibility": "대학생",
-    "award": "1천만원이하",
-    "award_detail": "30만원",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112675",
-    "source": "위비티"
-  },
-  {
     "id": "wevity-112678",
     "title": "제12기 고용·산재보험 바로알리미 모집",
     "organization": "근로복지공단",
@@ -1901,22 +1709,6 @@
     "apply_method": "",
     "status": "접수 중",
     "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112678",
-    "source": "위비티"
-  },
-  {
-    "id": "wevity-112680",
-    "title": "KENSINGTON GLOBAL SUPPORTERS RECRUITMENT (켄싱턴 글로벌 서포터즈 모집)",
-    "organization": "이랜드파크",
-    "start_date": "2026-12-03",
-    "deadline": "2026-12-13",
-    "category": "대외활동/서포터즈",
-    "category_group": "ETC",
-    "eligibility": "일반인, 대학생",
-    "award": "다양한 혜택",
-    "award_detail": "",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112680",
     "source": "위비티"
   },
   {
@@ -2112,22 +1904,6 @@
     "source": "위비티"
   },
   {
-    "id": "wevity-112699",
-    "title": "세븐일레븐 사진공모전 (너의 곁에 세븐일레븐)",
-    "organization": "세븐일레븐",
-    "start_date": "2026-12-03",
-    "deadline": "2026-12-13",
-    "category": "영상/UCC/사진",
-    "category_group": "ETC",
-    "eligibility": "일반인, 대학생, 청소년",
-    "award": "1천만원이하",
-    "award_detail": "100만원",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112699",
-    "source": "위비티"
-  },
-  {
     "id": "wevity-112700",
     "title": "주니토니 극장판 OST 어린이 가창자 선발 대회",
     "organization": "키즈캐슬",
@@ -2176,22 +1952,6 @@
     "source": "위비티"
   },
   {
-    "id": "wevity-112703",
-    "title": "무역투자연구센터 Post 수출 1조 달러 아이디어 공모전",
-    "organization": "무역투자연구센터",
-    "start_date": "2026-11-24",
-    "deadline": "2026-12-13",
-    "category": "기획/아이디어",
-    "category_group": "ETC",
-    "eligibility": "일반인, 대학생, 기타",
-    "award": "1천만원이하",
-    "award_detail": "100만원",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112703",
-    "source": "위비티"
-  },
-  {
     "id": "wevity-112704",
     "title": "2027년 화순군립최상준미술관 전시 작가 선정 공모",
     "organization": "화순군립최상준미술관",
@@ -2205,22 +1965,6 @@
     "apply_method": "",
     "status": "접수 중",
     "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112704",
-    "source": "위비티"
-  },
-  {
-    "id": "wevity-112705",
-    "title": "[대전] NEXT GEUMSAN 중부대학교 AI 해커톤 창업 디자인 경진대회",
-    "organization": "중부대학교 도농복합경제지원센터 / 중부대학교 도농복합경제지원센터",
-    "start_date": "2026-11-17",
-    "deadline": "2026-12-13",
-    "category": "취업/창업",
-    "category_group": "IT",
-    "eligibility": "일반인, 대학생, 기타",
-    "award": "1천만원이하",
-    "award_detail": "50만원",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112705",
     "source": "위비티"
   },
   {
@@ -2299,7 +2043,7 @@
     "award": "다양한 혜택",
     "award_detail": "",
     "apply_method": "",
-    "status": "접수 예정",
+    "status": "접수 중",
     "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112714",
     "source": "위비티"
   },
@@ -2477,22 +2221,6 @@
     "apply_method": "",
     "status": "접수 중",
     "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112731",
-    "source": "위비티"
-  },
-  {
-    "id": "wevity-112732",
-    "title": "2026 사회연대경제 AI뮤직비디오(영상) 공모전",
-    "organization": "경상북도",
-    "start_date": "2026-11-27",
-    "deadline": "2026-12-13",
-    "category": "광고/마케팅, 영상/UCC/사진, 웹/모바일/IT, 예체능/미술/음악, 대외활동/서포터즈",
-    "category_group": "IT",
-    "eligibility": "제한없음",
-    "award": "1천만원이하",
-    "award_detail": "150만원",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112732",
     "source": "위비티"
   },
   {
@@ -3035,7 +2763,7 @@
     "award": "다양한 혜택",
     "award_detail": "",
     "apply_method": "",
-    "status": "접수 예정",
+    "status": "접수 중",
     "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112812",
     "source": "위비티"
   },
@@ -3115,7 +2843,7 @@
     "award": "5억 원",
     "award_detail": "",
     "apply_method": "",
-    "status": "접수 예정",
+    "status": "접수 중",
     "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112819",
     "source": "위비티"
   },
@@ -3163,7 +2891,7 @@
     "award": "다양한 혜택",
     "award_detail": "",
     "apply_method": "",
-    "status": "접수 예정",
+    "status": "접수 중",
     "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112822",
     "source": "위비티"
   },
@@ -3179,7 +2907,7 @@
     "award": "3천만원~1천만원",
     "award_detail": "1,000만원",
     "apply_method": "",
-    "status": "접수 예정",
+    "status": "접수 중",
     "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112823",
     "source": "위비티"
   },
@@ -3307,7 +3035,7 @@
     "award": "1천만원이하",
     "award_detail": "200만원",
     "apply_method": "",
-    "status": "접수 예정",
+    "status": "접수 중",
     "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112853",
     "source": "위비티"
   },
@@ -3323,8 +3051,24 @@
     "award": "3천만원~1천만원",
     "award_detail": "",
     "apply_method": "",
-    "status": "접수 예정",
+    "status": "접수 중",
     "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112862",
+    "source": "위비티"
+  },
+  {
+    "id": "wevity-112867",
+    "title": "워홀메이트 홍보영상 공모전 (총상금 50만 원)",
+    "organization": "워홀메이트",
+    "start_date": "2026-12-13",
+    "deadline": "2026-12-31",
+    "category": "광고/마케팅",
+    "category_group": "ETC",
+    "eligibility": "제한없음",
+    "award": "1천만원이하",
+    "award_detail": "30만원",
+    "apply_method": "",
+    "status": "접수 중",
+    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112867",
     "source": "위비티"
   }
 ]
