@@ -800,22 +800,6 @@
     "source": "위비티"
   },
   {
-    "id": "wevity-112528",
-    "title": "제1회 AI 영상 공모전 (AI가 상상하는 중국) (내용변경)",
-    "organization": "공자아카데미㈜ / 서울공자아카데미",
-    "start_date": "2026-11-25",
-    "deadline": "2026-12-16",
-    "category": "영상/UCC/사진",
-    "category_group": "IT",
-    "eligibility": "제한없음",
-    "award": "1천만원이하",
-    "award_detail": "50만원",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112528",
-    "source": "위비티"
-  },
-  {
     "id": "wevity-112542",
     "title": "2027년도 제8회 미니픽션 신인상 공모",
     "organization": "한국미니픽션작가회",
@@ -1376,22 +1360,6 @@
     "source": "위비티"
   },
   {
-    "id": "wevity-112652",
-    "title": "2027년 경찰대학 치안정책연구소 연구주제 공모",
-    "organization": "경찰대학 치안정책연구소",
-    "start_date": "2026-11-16",
-    "deadline": "2026-12-16",
-    "category": "논문/리포트",
-    "category_group": "ETC",
-    "eligibility": "제한없음, 기타",
-    "award": "다양한 혜택",
-    "award_detail": "",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112652",
-    "source": "위비티"
-  },
-  {
     "id": "wevity-112654",
     "title": "2028 남녀공학 중학교 전환에 따른 제주중앙여자중학교 학교 이름 공모",
     "organization": "제주중앙여자중학교",
@@ -1680,22 +1648,6 @@
     "source": "위비티"
   },
   {
-    "id": "wevity-112700",
-    "title": "주니토니 극장판 OST 어린이 가창자 선발 대회",
-    "organization": "키즈캐슬",
-    "start_date": "2026-12-03",
-    "deadline": "2026-12-16",
-    "category": "기타",
-    "category_group": "ETC",
-    "eligibility": "어린이, 기타",
-    "award": "1천만원이하",
-    "award_detail": "300만원",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112700",
-    "source": "위비티"
-  },
-  {
     "id": "wevity-112701",
     "title": "2027년 부동산경매 낙찰가 맞추기 전국경연대회",
     "organization": "세종사이버대학교 자산관리건축건설학부 / 태인경매",
@@ -1725,22 +1677,6 @@
     "apply_method": "",
     "status": "접수 중",
     "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112702",
-    "source": "위비티"
-  },
-  {
-    "id": "wevity-112704",
-    "title": "2027년 화순군립최상준미술관 전시 작가 선정 공모",
-    "organization": "화순군립최상준미술관",
-    "start_date": "2026-11-26",
-    "deadline": "2026-12-16",
-    "category": "예체능/미술/음악",
-    "category_group": "ETC",
-    "eligibility": "기타",
-    "award": "다양한 혜택",
-    "award_detail": "",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112704",
     "source": "위비티"
   },
   {
@@ -3024,6 +2960,22 @@
     "source": "위비티"
   },
   {
+    "id": "wevity-112913",
+    "title": "2026 부산형 앵커 대학생 AI 홍보 콘텐츠 공모전",
+    "organization": "부산앵커센터",
+    "start_date": "2026-12-09",
+    "deadline": "2027-01-15",
+    "category": "광고/마케팅",
+    "category_group": "IT",
+    "eligibility": "기타",
+    "award": "1천만원이하",
+    "award_detail": "200만원",
+    "apply_method": "",
+    "status": "접수 중",
+    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112913",
+    "source": "위비티"
+  },
+  {
     "id": "wevity-112917",
     "title": "[문화체육관광부] 대한민국 바로알림단 22기 모집",
     "organization": "문화체육관광부",
@@ -3149,6 +3101,22 @@
     "apply_method": "",
     "status": "접수 중",
     "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112945",
+    "source": "위비티"
+  },
+  {
+    "id": "wevity-112952",
+    "title": "2027 RE:SSO 스토리 공모전",
+    "organization": "RESSO",
+    "start_date": "2026-12-18",
+    "deadline": "2027-01-10",
+    "category": "기타",
+    "category_group": "ETC",
+    "eligibility": "일반인, 대학생",
+    "award": "1천만원이하",
+    "award_detail": "100만원",
+    "apply_method": "",
+    "status": "접수 예정",
+    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112952",
     "source": "위비티"
   }
 ]

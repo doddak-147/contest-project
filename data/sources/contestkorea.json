@@ -1424,22 +1424,6 @@
     "source": "콘테스트코리아"
   },
   {
-    "id": "contestkorea-202611260043",
-    "title": "화순군립최상준미술관 2027년 전시 작가 선정 공모",
-    "organization": "화순군립최상준미술관",
-    "start_date": "2026-11-26",
-    "deadline": "2026-12-16",
-    "category": "미술•디자인•웹툰",
-    "category_group": "IT",
-    "eligibility": "일반인 , 해당자 ▶ ( 전남광주통합특별시에 미술 활동 기반을 둔 작가 )",
-    "award": "기타 :전시 지원 및 홍보",
-    "award_detail": "",
-    "apply_method": "이메일접수",
-    "status": "마감 임박",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202611260043",
-    "source": "콘테스트코리아"
-  },
-  {
     "id": "contestkorea-202611260044",
     "title": "2026 미디어아트 영상 공모전",
     "organization": "전남광주통합특별시 동구",
@@ -1453,22 +1437,6 @@
     "apply_method": "이메일접수",
     "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202611260044",
-    "source": "콘테스트코리아"
-  },
-  {
-    "id": "contestkorea-202611260045",
-    "title": "2026 청년 상담수기 공모 '올해의 마음어워즈'",
-    "organization": "수원시청소년청년재단",
-    "start_date": "2026-12-01",
-    "deadline": "2026-12-16",
-    "category": "문학•문예",
-    "category_group": "ETC",
-    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
-    "award": "기타 :청년 개인상담 재이용권 및 소정의 선물",
-    "award_detail": "",
-    "apply_method": "이메일접수",
-    "status": "마감 임박",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202611260045",
     "source": "콘테스트코리아"
   },
   {
@@ -2208,22 +2176,6 @@
     "source": "콘테스트코리아"
   },
   {
-    "id": "contestkorea-202612030037",
-    "title": "꼬마마법사 주니토니 극장판 OST 어린이 가창자 선발 대회",
-    "organization": "(주)키즈캐슬",
-    "start_date": "2026-12-03",
-    "deadline": "2026-12-16",
-    "category": "음악•콩쿠르•댄스",
-    "category_group": "ETC",
-    "eligibility": "유치원 , 초등학생",
-    "award": "상금+상품(총상금 : 400만원 / 1위 : 300만원 / OST 정식 음원 발매 지원 및 극장판 엔딩 크레딧 등재)",
-    "award_detail": "",
-    "apply_method": "이메일접수, 온라인접수",
-    "status": "마감 임박",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612030037",
-    "source": "콘테스트코리아"
-  },
-  {
     "id": "contestkorea-202612030038",
     "title": "2027년 울산 시사음악신문 콩쿠르 [ 피아노, 성악(동요), 관.현악 ]",
     "organization": "시사음악신문/시사음악신문",
@@ -2912,6 +2864,22 @@
     "source": "콘테스트코리아"
   },
   {
+    "id": "contestkorea-202612080031",
+    "title": "2027 공익·인권 모의재판 경연대회",
+    "organization": "서울대학교 법학전문대학원 공익법률센터·한국인권학회·인권법학회·한국형사법무정책연구원",
+    "start_date": "2026-12-01",
+    "deadline": "2026-12-24",
+    "category": "학문•과학•IT",
+    "category_group": "IT",
+    "eligibility": "대학생 , 대학원생",
+    "award": "상장",
+    "award_detail": "",
+    "apply_method": "온라인접수",
+    "status": "마감 임박",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612080031",
+    "source": "콘테스트코리아"
+  },
+  {
     "id": "contestkorea-202612090001",
     "title": "2027 Beyond Your Imagination AI 숏폼 콘테스트",
     "organization": "아도바주식회사, 텐센트클라우드/아도바주식회사",
@@ -2944,6 +2912,22 @@
     "source": "콘테스트코리아"
   },
   {
+    "id": "contestkorea-202612090009",
+    "title": "TH ENM 걸그룹 오디션",
+    "organization": "TH ENM",
+    "start_date": "2026-12-07",
+    "deadline": "2026-12-28",
+    "category": "요리•뷰티•배우•오디션",
+    "category_group": "ETC",
+    "eligibility": "고등학생 , 일반인 , 해당자 ▶ ( 16세 ~ 21세 )",
+    "award": "없음",
+    "award_detail": "",
+    "apply_method": "이메일접수, 온라인접수",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612090009",
+    "source": "콘테스트코리아"
+  },
+  {
     "id": "contestkorea-202612090011",
     "title": "‘코로나 피해 소상공인 특별채무조정 프로그램’ 명칭 공모전",
     "organization": "캠코(한국자산관리공사)",
@@ -2957,6 +2941,22 @@
     "apply_method": "온라인접수",
     "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030210001&str_no=202612090011",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612090012",
+    "title": "「RAS ON! 나의 하루를 담다!」- RAS 실천 숏폼 영상 공모전",
+    "organization": "경기도교육청",
+    "start_date": "2026-12-07",
+    "deadline": "2026-12-24",
+    "category": "사진•영상•영화제",
+    "category_group": "ETC",
+    "eligibility": "초등학생 , 중학생 , 고등학생 , 해당자 ▶ ( 경기도내 재학 중인 학생 )",
+    "award": "상장",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "마감 임박",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612090012",
     "source": "콘테스트코리아"
   },
   {
@@ -3264,6 +3264,22 @@
     "source": "콘테스트코리아"
   },
   {
+    "id": "contestkorea-202612150008",
+    "title": "'숏~폼나는 빙판생활' 숏폼 공모전",
+    "organization": "서울특별시체육회",
+    "start_date": "2026-12-18",
+    "deadline": "2027-02-09",
+    "category": "사진•영상•영화제",
+    "category_group": "ETC",
+    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+    "award": "상품(인형)",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 예정",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612150008",
+    "source": "콘테스트코리아"
+  },
+  {
     "id": "contestkorea-202612150012",
     "title": "제 1회 에임무비 AI 영화 공모전",
     "organization": "에임무비, 스튜디오 에임",
@@ -3373,6 +3389,22 @@
     "apply_method": "온라인접수",
     "status": "접수 예정",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612160029",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612170004",
+    "title": "곤충요리 숏폼 공모전",
+    "organization": "원광대학교 앵커사업단",
+    "start_date": "2026-12-08",
+    "deadline": "2026-12-28",
+    "category": "사진•영상•영화제",
+    "category_group": "ETC",
+    "eligibility": "유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인",
+    "award": "상금(총상금 : 170만원 / 1위 : 100만원)",
+    "award_detail": "",
+    "apply_method": "온라인접수",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612170004",
     "source": "콘테스트코리아"
   }
 ]
