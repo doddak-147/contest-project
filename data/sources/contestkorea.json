@@ -448,22 +448,6 @@
     "source": "콘테스트코리아"
   },
   {
-    "id": "contestkorea-202611100066",
-    "title": "인천광역시교육청 후원 '2026 J.S. 바흐 국제 페스티벌 콩쿠르 실용음악 부문'",
-    "organization": "한국예술문화교류학회, J. S. BACH International Festival Competition/Konzervator Olomouc Czech, Klimt Villa Vienna",
-    "start_date": "2026-11-11",
-    "deadline": "2026-12-17",
-    "category": "음악•콩쿠르•댄스",
-    "category_group": "ETC",
-    "eligibility": "초등학생 , 중학생 , 고등학생 , 대학생 , 일반인",
-    "award": "상장",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "접수 중",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202611100066",
-    "source": "콘테스트코리아"
-  },
-  {
     "id": "contestkorea-202611110005",
     "title": "2026 부산 미래 직업·평생교육 AI 영상 공모전",
     "organization": "부산과학기술대학교/KNN",
@@ -957,22 +941,6 @@
     "apply_method": "이메일접수",
     "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202611180001",
-    "source": "콘테스트코리아"
-  },
-  {
-    "id": "contestkorea-202611180019",
-    "title": "제60회 단종문화제 슬로건 공모전",
-    "organization": "영월문화관광재단",
-    "start_date": "2026-11-18",
-    "deadline": "2026-12-17",
-    "category": "네이밍•슬로건",
-    "category_group": "ETC",
-    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
-    "award": "상금(총상금 : 200만원 / 1위 : 100만원)",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "접수 중",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030210001&str_no=202611180019",
     "source": "콘테스트코리아"
   },
   {
@@ -2288,22 +2256,6 @@
     "source": "콘테스트코리아"
   },
   {
-    "id": "contestkorea-202612040025",
-    "title": "제5회 미르 전국 아마추어 성악콩쿠르",
-    "organization": "사)한국음악협회 용인시지부/미르 전국 아마추어 성악콩쿠르 운영위원회",
-    "start_date": "2026-10-12",
-    "deadline": "2026-12-17",
-    "category": "음악•콩쿠르•댄스",
-    "category_group": "ETC",
-    "eligibility": "일반인 , 해당자 ▶ ( 음악을 전공하지 않은 일반인 )",
-    "award": "기타 :오케스트라 협연 및 음악회 출연",
-    "award_detail": "",
-    "apply_method": "이메일접수",
-    "status": "마감 임박",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612040025",
-    "source": "콘테스트코리아"
-  },
-  {
     "id": "contestkorea-202612040027",
     "title": "56회 동백대상국제음악콩쿠르",
     "organization": "(사)한국문화예술진흥회 /동백엔터테인먼트",
@@ -2811,7 +2763,7 @@
     "award": "상금(총상금 : 425만원 / 1위 : 200만원)",
     "award_detail": "",
     "apply_method": "이메일접수",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612070058",
     "source": "콘테스트코리아"
   },
@@ -3024,6 +2976,38 @@
     "source": "콘테스트코리아"
   },
   {
+    "id": "contestkorea-202612090033",
+    "title": "연극 <차사들> 낭독극 오디션",
+    "organization": "막상뮤지컬컴퍼니",
+    "start_date": "2026-12-09",
+    "deadline": "2027-01-03",
+    "category": "요리•뷰티•배우•오디션",
+    "category_group": "ETC",
+    "eligibility": "일반인",
+    "award": "없음",
+    "award_detail": "",
+    "apply_method": "이메일접수",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612090033",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612090035",
+    "title": "종로구의회 홍보용 캐릭터 공모전",
+    "organization": "종로구의회",
+    "start_date": "2026-12-02",
+    "deadline": "2026-12-29",
+    "category": "미술•디자인•웹툰",
+    "category_group": "IT",
+    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+    "award": "상금+상품(총상금 : 250만원 / 1위 : 150만원 / 커피쿠폰 )",
+    "award_detail": "",
+    "apply_method": "이메일접수, 우편접수, 방문접수",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612090035",
+    "source": "콘테스트코리아"
+  },
+  {
     "id": "contestkorea-202612100003",
     "title": "아르콘의 AI디어 어워즈",
     "organization": "컴투스 <제우스: 오만의 신>",
@@ -3037,6 +3021,38 @@
     "apply_method": "온라인접수",
     "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612100003",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612100007",
+    "title": "2027 안양천 새봄맞이 마라톤",
+    "organization": "(사)대한생활체육연맹",
+    "start_date": "2026-12-09",
+    "deadline": "2027-02-28",
+    "category": "스포츠",
+    "category_group": "ETC",
+    "eligibility": "일반인",
+    "award": "상금+상품(총상금 : 310만원 / 1위 : 30만원 / 상장, 기부금 영수증 )",
+    "award_detail": "",
+    "apply_method": "온라인접수",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030810001&str_no=202612100007",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612100010",
+    "title": "제2회 안양천 벚꽃 마라톤",
+    "organization": "(사)대한생활체육연맹",
+    "start_date": "2026-12-09",
+    "deadline": "2027-04-04",
+    "category": "스포츠",
+    "category_group": "ETC",
+    "eligibility": "일반인",
+    "award": "상금+상품(총상금 : 0만원 / 1위 : 30만원 / 상장, 기부금 영수증 )",
+    "award_detail": "",
+    "apply_method": "온라인접수",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030810001&str_no=202612100010",
     "source": "콘테스트코리아"
   },
   {
@@ -3275,7 +3291,7 @@
     "award": "상품(인형)",
     "award_detail": "",
     "apply_method": "",
-    "status": "접수 예정",
+    "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612150008",
     "source": "콘테스트코리아"
   },
@@ -3291,7 +3307,7 @@
     "award": "상금+상품(총상금 : 730만원 / 1위 : 300만원 / 탭나우 크레딧)",
     "award_detail": "",
     "apply_method": "온라인접수",
-    "status": "접수 예정",
+    "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612150012",
     "source": "콘테스트코리아"
   },
@@ -3389,6 +3405,38 @@
     "apply_method": "온라인접수",
     "status": "접수 예정",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612160029",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612160045",
+    "title": "Dobogo AI Series Awards 2027 (도보고 AI 시리즈 어워즈 2027)",
+    "organization": "Dobogo (Fana AI)",
+    "start_date": "2026-12-04",
+    "deadline": "2026-12-30",
+    "category": "사진•영상•영화제",
+    "category_group": "IT",
+    "eligibility": "대학생 , 대학원생 , 일반인 , 외국인",
+    "award": "상금(총상금 : 3,975만원 / 1위 : 1,985만원)",
+    "award_detail": "",
+    "apply_method": "온라인접수",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612160045",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612160050",
+    "title": "2027년 1월 시인투데이 월간 작품상·신인상 공모",
+    "organization": "한국문예미디어/한국문예미디어",
+    "start_date": "2027-01-01",
+    "deadline": "2027-01-20",
+    "category": "문학•문예",
+    "category_group": "ETC",
+    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+    "award": "기타 :상장 및 소정의 원고료, 기타 특전",
+    "award_detail": "",
+    "apply_method": "온라인접수",
+    "status": "접수 예정",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612160050",
     "source": "콘테스트코리아"
   },
   {
