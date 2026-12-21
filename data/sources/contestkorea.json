@@ -432,38 +432,6 @@
     "source": "콘테스트코리아"
   },
   {
-    "id": "contestkorea-202611110007",
-    "title": "세종사이버대학교 전국민 AI 공모전 - AI 불씨",
-    "organization": "세종사이버대학교",
-    "start_date": "2026-11-23",
-    "deadline": "2026-12-20",
-    "category": "음악•콩쿠르•댄스",
-    "category_group": "IT",
-    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
-    "award": "상금(총상금 : 1,500만원 / 1위 : 200만원)",
-    "award_detail": "",
-    "apply_method": "",
-    "status": "접수 중",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202611110007",
-    "source": "콘테스트코리아"
-  },
-  {
-    "id": "contestkorea-202611110029",
-    "title": "2027 아티스타트 작가 모집",
-    "organization": "KT&G 상상마당 부산",
-    "start_date": "2026-11-09",
-    "deadline": "2026-12-20",
-    "category": "미술•디자인•웹툰",
-    "category_group": "IT",
-    "eligibility": "대학생 , 해당자 ▶ ( 부산·울산·대구·경남·경북·전남·전북·제주 지역 미술 대학 졸업 예정자(27년 2월) )",
-    "award": "기타 :상금, 상장, 상패, 순회전/단체전 기회 제공",
-    "award_detail": "",
-    "apply_method": "이메일접수",
-    "status": "접수 중",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202611110029",
-    "source": "콘테스트코리아"
-  },
-  {
     "id": "contestkorea-202611120025",
     "title": "제24회 KPR 대학생 PR 아이디어 공모전",
     "organization": "케이피알앤드어소시에이츠",
@@ -509,22 +477,6 @@
     "apply_method": "",
     "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202611130017",
-    "source": "콘테스트코리아"
-  },
-  {
-    "id": "contestkorea-202611130021",
-    "title": "2026 saaskr 게임 어워드",
-    "organization": "saaskr",
-    "start_date": "2026-10-21",
-    "deadline": "2026-12-20",
-    "category": "학문•과학•IT",
-    "category_group": "IT",
-    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
-    "award": "기타 :수상확인서 및 메인 배너",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "접수 중",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202611130021",
     "source": "콘테스트코리아"
   },
   {
@@ -685,22 +637,6 @@
     "apply_method": "온라인접수",
     "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202611130051",
-    "source": "콘테스트코리아"
-  },
-  {
-    "id": "contestkorea-202611130052",
-    "title": "제27회 전국국악동요경연대회",
-    "organization": "사.한국코다이협회/모드니예술",
-    "start_date": "2026-11-01",
-    "deadline": "2026-12-20",
-    "category": "음악•콩쿠르•댄스",
-    "category_group": "ETC",
-    "eligibility": "유치원 , 초등학생",
-    "award": "기타 :상장, 트로피, 상품",
-    "award_detail": "",
-    "apply_method": "이메일접수",
-    "status": "접수 중",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202611130052",
     "source": "콘테스트코리아"
   },
   {
@@ -896,22 +832,6 @@
     "source": "콘테스트코리아"
   },
   {
-    "id": "contestkorea-202611180001",
-    "title": "제5회 위즈덤하우스 어린이청소년 판타지문학상 공모",
-    "organization": "위즈덤하우스",
-    "start_date": "2026-04-30",
-    "deadline": "2026-12-20",
-    "category": "문학•문예",
-    "category_group": "ETC",
-    "eligibility": "대학생 , 대학원생 , 일반인",
-    "award": "상금(총상금 : 5,000만원 / 1위 : 2,000만원)",
-    "award_detail": "",
-    "apply_method": "이메일접수",
-    "status": "접수 중",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202611180001",
-    "source": "콘테스트코리아"
-  },
-  {
     "id": "contestkorea-202611190035",
     "title": "제 3회 스마트그리드 아이디어 공모전",
     "organization": "한국스마트그리드협회",
@@ -941,22 +861,6 @@
     "apply_method": "이메일접수, 우편접수",
     "status": "접수 예정",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202611190037",
-    "source": "콘테스트코리아"
-  },
-  {
-    "id": "contestkorea-202611190044",
-    "title": "AI 불씨",
-    "organization": "세종사이버대학교/세종사이버대학교 학생지원처",
-    "start_date": "2026-11-23",
-    "deadline": "2026-12-20",
-    "category": "미술•디자인•웹툰",
-    "category_group": "IT",
-    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
-    "award": "상금(총상금 : 960만원 / 1위 : 200만원)",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "접수 중",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202611190044",
     "source": "콘테스트코리아"
   },
   {
@@ -1264,22 +1168,6 @@
     "source": "콘테스트코리아"
   },
   {
-    "id": "contestkorea-202611260031",
-    "title": "장편영화 <너의 뒤에서> 주연 배우 모집",
-    "organization": "모쿠슈라",
-    "start_date": "2026-11-17",
-    "deadline": "2026-12-20",
-    "category": "요리•뷰티•배우•오디션",
-    "category_group": "ETC",
-    "eligibility": "대학생 , 대학원생 , 일반인",
-    "award": "기타 :출연료",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "마감 임박",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202611260031",
-    "source": "콘테스트코리아"
-  },
-  {
     "id": "contestkorea-202611260040",
     "title": "한중일 사진 공모전",
     "organization": "한중일3국협력사무국",
@@ -1536,22 +1424,6 @@
     "source": "콘테스트코리아"
   },
   {
-    "id": "contestkorea-202612010008",
-    "title": "수능 영어 부스터 AI영상 공모전",
-    "organization": "YBM",
-    "start_date": "2026-11-26",
-    "deadline": "2026-12-20",
-    "category": "사진•영상•영화제",
-    "category_group": "ETC",
-    "eligibility": "중학생 , 고등학생 , 일반인 , 해당자 ▶ ( 만 14세 이상 )",
-    "award": "상금(총상금 : 500만원 / 1위 : 100만원)",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "마감 임박",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612010008",
-    "source": "콘테스트코리아"
-  },
-  {
     "id": "contestkorea-202612010017",
     "title": "2026 초등 국어 교과서 단원 설계 콘테스트",
     "organization": "(주)미래엔/(주)미래엔",
@@ -1581,22 +1453,6 @@
     "apply_method": "온라인접수",
     "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612010018",
-    "source": "콘테스트코리아"
-  },
-  {
-    "id": "contestkorea-202612010019",
-    "title": "[매일경제] 매경 AladdinX AI 창업경진대회",
-    "organization": "매일경제/고투엑스(GotoX)",
-    "start_date": "2026-12-01",
-    "deadline": "2026-12-20",
-    "category": "아이디어•건축•창업",
-    "category_group": "IT",
-    "eligibility": "유치원 , 초등학생 , 중학생 , 대학생 , 대학원생 , 일반인 , 외국인",
-    "award": "상금(총상금 : 1,700만원 / 1위 : 1,000만원)",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "접수 중",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612010019",
     "source": "콘테스트코리아"
   },
   {
@@ -1645,22 +1501,6 @@
     "apply_method": "이메일접수",
     "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612010035",
-    "source": "콘테스트코리아"
-  },
-  {
-    "id": "contestkorea-202612010037",
-    "title": "[YBM] 부스터 AI영상 공모전",
-    "organization": "YBM/YBM",
-    "start_date": "2026-11-26",
-    "deadline": "2026-12-20",
-    "category": "사진•영상•영화제",
-    "category_group": "ETC",
-    "eligibility": "중학생 , 고등학생 , 대학생 , 대학원생 , 일반인",
-    "award": "상금(총상금 : 500만원 / 1위 : 100만원)",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "접수 중",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612010037",
     "source": "콘테스트코리아"
   },
   {
@@ -1933,22 +1773,6 @@
     "apply_method": "이메일접수",
     "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612030019",
-    "source": "콘테스트코리아"
-  },
-  {
-    "id": "contestkorea-202612030028",
-    "title": "더마드라이 AI디어 영상 광고 공모전",
-    "organization": "(주)트루석세스헬스앤메디컬",
-    "start_date": "2026-12-02",
-    "deadline": "2026-12-20",
-    "category": "사진•영상•영화제",
-    "category_group": "ETC",
-    "eligibility": "대학생",
-    "award": "상금(총상금 : 500만원 / 1위 : 200만원)",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "접수 중",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612030028",
     "source": "콘테스트코리아"
   },
   {
@@ -2352,22 +2176,6 @@
     "source": "콘테스트코리아"
   },
   {
-    "id": "contestkorea-202612070016",
-    "title": "2027 K-IBC 대학생 국제 창업 경진대회",
-    "organization": "국제지도자연합",
-    "start_date": "2026-12-07",
-    "deadline": "2026-12-20",
-    "category": "아이디어•건축•창업",
-    "category_group": "ETC",
-    "eligibility": "대학생",
-    "award": "기타 :참가확인서 및 우수 인재 추천서 발급 외",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "마감 임박",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612070016",
-    "source": "콘테스트코리아"
-  },
-  {
     "id": "contestkorea-202612070023",
     "title": "제 2회 모두의 보스 온라인 가요제 모집",
     "organization": "모두의 보스",
@@ -2608,22 +2416,6 @@
     "source": "콘테스트코리아"
   },
   {
-    "id": "contestkorea-202612070061",
-    "title": "내셔널지오그래픽 어패럴 고등학생 백팩 숏폼 공모전",
-    "organization": "내셔널지오그래픽",
-    "start_date": "2026-12-07",
-    "deadline": "2026-12-20",
-    "category": "사진•영상•영화제",
-    "category_group": "ETC",
-    "eligibility": "고등학생",
-    "award": "상품(내셔널지오그래픽 신학기 백팩 및 어패럴 의류 증정 외 )",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "마감 임박",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612070061",
-    "source": "콘테스트코리아"
-  },
-  {
     "id": "contestkorea-202612070062",
     "title": "제2회 BUSAN CONTENTS 경진대회",
     "organization": "rydbrqn. qntksrhkddurtl, gksrnrdusrnwoeks dhl",
@@ -2699,7 +2491,7 @@
     "award": "없음",
     "award_detail": "",
     "apply_method": "이메일접수, 온라인접수",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612090009",
     "source": "콘테스트코리아"
   },
@@ -2765,38 +2557,6 @@
     "apply_method": "방문접수, 온라인접수",
     "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612090029",
-    "source": "콘테스트코리아"
-  },
-  {
-    "id": "contestkorea-202612090030",
-    "title": "제85회 CRAMONG WINTER 디자인 공모전",
-    "organization": "끄라몽",
-    "start_date": "2026-12-04",
-    "deadline": "2026-12-20",
-    "category": "미술•디자인•웹툰",
-    "category_group": "IT",
-    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
-    "award": "상금(총상금 : 50만원 / 1위 : 50만원)",
-    "award_detail": "",
-    "apply_method": "",
-    "status": "마감 임박",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612090030",
-    "source": "콘테스트코리아"
-  },
-  {
-    "id": "contestkorea-202612090031",
-    "title": "[한국원자력협력재단] 2027 원자력 AI 부트캠프 참가자 모집(~'26.12.20)",
-    "organization": "한국원자력협력재단/한국원자력협력재단",
-    "start_date": "2026-11-26",
-    "deadline": "2026-12-20",
-    "category": "학문•과학•IT",
-    "category_group": "IT",
-    "eligibility": "대학생 , 대학원생",
-    "award": "상금(총상금 : 360만원 / 1위 : 120만원)",
-    "award_detail": "",
-    "apply_method": "이메일접수",
-    "status": "마감 임박",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612090031",
     "source": "콘테스트코리아"
   },
   {
@@ -2928,6 +2688,22 @@
     "source": "콘테스트코리아"
   },
   {
+    "id": "contestkorea-202612110009",
+    "title": "바디 퍼포먼스공연 'MANTIC :THE NEXT' 배우 모집",
+    "organization": "레드루즈씨어",
+    "start_date": "2026-12-10",
+    "deadline": "2026-12-27",
+    "category": "요리•뷰티•배우•오디션",
+    "category_group": "ETC",
+    "eligibility": "일반인 , 해당자 ▶ ( 만 20세 이상 )",
+    "award": "없음",
+    "award_detail": "",
+    "apply_method": "온라인접수",
+    "status": "마감 임박",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612110009",
+    "source": "콘테스트코리아"
+  },
+  {
     "id": "contestkorea-202612110012",
     "title": "ZENprep Global AI Marketing Challenge",
     "organization": "ZENprep",
@@ -3037,6 +2813,86 @@
     "apply_method": "온라인접수",
     "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612120001",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612130006",
+    "title": "계란공룡 동화 리메이크 스토리 공모전",
+    "organization": "계란공룡",
+    "start_date": "2026-12-11",
+    "deadline": "2027-01-15",
+    "category": "문학•문예",
+    "category_group": "ETC",
+    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+    "award": "상품(에어팟 맥스, 모바일 상품권 외 )",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612130006",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612130008",
+    "title": "AI 온이음 DREAM 챌린지 - AI 경진대회",
+    "organization": "교육부, 한국장학재단",
+    "start_date": "2026-11-24",
+    "deadline": "2026-12-31",
+    "category": "학문•과학•IT",
+    "category_group": "IT",
+    "eligibility": "고등학생",
+    "award": "상금+상품(총상금 : 3,000만원 / 1위 : 500만원 / 상장 )",
+    "award_detail": "",
+    "apply_method": "온라인접수",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612130008",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612130009",
+    "title": "2027년 제47회 진도신비의바닷길축제 AI 창작 노래 영상 공모전",
+    "organization": "진도군",
+    "start_date": "2026-12-09",
+    "deadline": "2027-02-28",
+    "category": "음악•콩쿠르•댄스",
+    "category_group": "IT",
+    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+    "award": "상금(총상금 : 500만원 / 1위 : 150만원)",
+    "award_detail": "",
+    "apply_method": "이메일접수",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612130009",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612130013",
+    "title": "2027 고래마라톤",
+    "organization": "울산광역시 남구육상연맹",
+    "start_date": "2026-12-21",
+    "deadline": "2027-04-11",
+    "category": "스포츠",
+    "category_group": "ETC",
+    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+    "award": "기타 :상장, 상패, 부상",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030810001&str_no=202612130013",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612130015",
+    "title": "2027 연극 <맨 끝줄 소년> 오디션",
+    "organization": "극단 아리",
+    "start_date": "2026-12-12",
+    "deadline": "2026-12-27",
+    "category": "요리•뷰티•배우•오디션",
+    "category_group": "ETC",
+    "eligibility": "일반인",
+    "award": "없음",
+    "award_detail": "",
+    "apply_method": "이메일접수",
+    "status": "마감 임박",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612130015",
     "source": "콘테스트코리아"
   },
   {
@@ -3275,7 +3131,7 @@
     "award": "상금(총상금 : 170만원 / 1위 : 100만원)",
     "award_detail": "",
     "apply_method": "온라인접수",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612170004",
     "source": "콘테스트코리아"
   },

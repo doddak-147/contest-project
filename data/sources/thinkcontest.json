@@ -491,7 +491,7 @@
     "award": "3천만원 미만~1천만원 이상",
     "award_detail": "1,000만원",
     "apply_method": "홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=111919",
     "source": "씽굿"
   },
@@ -784,22 +784,6 @@
     "source": "씽굿"
   },
   {
-    "id": "thinkcontest-112787",
-    "title": "세종사이버대학교 전국민 AI 공모전 「AI 불씨」",
-    "organization": "세종사이버대학교",
-    "start_date": "2026-11-23",
-    "deadline": "2026-12-20",
-    "category": "기획/아이디어, 영상/UCC",
-    "category_group": "IT",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음",
-    "award": "3천만원 미만~1천만원 이상",
-    "award_detail": "200만원",
-    "apply_method": "홈페이지",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112787",
-    "source": "씽굿"
-  },
-  {
     "id": "thinkcontest-112811",
     "title": "제1회 ALONA 웹소설 공모전",
     "organization": "ALONA",
@@ -848,38 +832,6 @@
     "source": "씽굿"
   },
   {
-    "id": "thinkcontest-112834",
-    "title": "신진 작가 지원 전시 2027 아티스타트 작가모집",
-    "organization": "KT&G상상마당 부산",
-    "start_date": "2026-11-09",
-    "deadline": "2026-12-20",
-    "category": "미술, 사진",
-    "category_group": "ETC",
-    "eligibility": "대학생, 지역 제한, 기타",
-    "award": "1천만원 미만",
-    "award_detail": "",
-    "apply_method": "이메일",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112834",
-    "source": "씽굿"
-  },
-  {
-    "id": "thinkcontest-112862",
-    "title": "2026 saaskr 게임 어워드 — AI로 만든 웹게임 공모",
-    "organization": "saaskr",
-    "start_date": "2026-10-21",
-    "deadline": "2026-12-20",
-    "category": "게임/소프트웨어",
-    "category_group": "IT",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음",
-    "award": "기타",
-    "award_detail": "없음(확인서·배너·블로그 소개)",
-    "apply_method": "홈페이지",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112862",
-    "source": "씽굿"
-  },
-  {
     "id": "thinkcontest-112911",
     "title": "제 6회 (전국)스마트폰 건강문화 실천 공모전",
     "organization": "게임.스마트폰 중독예방 시민연대",
@@ -923,7 +875,7 @@
     "award": "기타",
     "award_detail": "",
     "apply_method": "이메일",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112918",
     "source": "씽굿"
   },
@@ -960,22 +912,6 @@
     "source": "씽굿"
   },
   {
-    "id": "thinkcontest-113002",
-    "title": "제5회 위즈덤하우스 어린이청소년 판타지문학상 공모",
-    "organization": "위즈덤하우스",
-    "start_date": "2026-04-21",
-    "deadline": "2026-12-20",
-    "category": "문학/수기",
-    "category_group": "ETC",
-    "eligibility": "대학생, 대학원생, 일반인, 기타",
-    "award": "5천만원 미만~3천만원 이상",
-    "award_detail": "2천만 원",
-    "apply_method": "이메일",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113002",
-    "source": "씽굿"
-  },
-  {
     "id": "thinkcontest-113007",
     "title": "2027 제2회 Superb AI X BDAI Vision AI 해커톤",
     "organization": "Superb AI × BDAI",
@@ -992,22 +928,6 @@
     "source": "씽굿"
   },
   {
-    "id": "thinkcontest-113008",
-    "title": "제27회 전국국악동요경연대회",
-    "organization": "사단법인한국코다이협회",
-    "start_date": "2026-11-01",
-    "deadline": "2026-12-20",
-    "category": "음악",
-    "category_group": "ETC",
-    "eligibility": "어린이, 초등학생, 동 연령대 청소년, 기타",
-    "award": "기타",
-    "award_detail": "",
-    "apply_method": "접수폼, 이메일",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113008",
-    "source": "씽굿"
-  },
-  {
     "id": "thinkcontest-113013",
     "title": "제5회 진주남강청소년문학상 현상 공모",
     "organization": "진주남강문학회",
@@ -1021,22 +941,6 @@
     "apply_method": "우편",
     "status": "접수 중",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113013",
-    "source": "씽굿"
-  },
-  {
-    "id": "thinkcontest-113047",
-    "title": "세종사이버대학교 상담심리학부 공모전 <제6회 내마음의 식스센스?! -진짜 내 마음을 찾아라>",
-    "organization": "세종사이버대학교",
-    "start_date": "2026-11-18",
-    "deadline": "2026-12-20",
-    "category": "디자인, 문학/수기, 미술, 사진, 영상/UCC, 음악",
-    "category_group": "ETC",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음",
-    "award": "1천만원 미만",
-    "award_detail": "70만원",
-    "apply_method": "이메일",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113047",
     "source": "씽굿"
   },
   {
@@ -1104,22 +1008,6 @@
     "source": "씽굿"
   },
   {
-    "id": "thinkcontest-113121",
-    "title": "제1회 제주어 AI 음악 경진대회",
-    "organization": "월드 AI 사운드 마스터즈 협회 (WASMA)",
-    "start_date": "2026-11-18",
-    "deadline": "2026-12-20",
-    "category": "대회, 음악",
-    "category_group": "IT",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음",
-    "award": "1천만원 미만",
-    "award_detail": "300만원",
-    "apply_method": "홈페이지",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113121",
-    "source": "씽굿"
-  },
-  {
     "id": "thinkcontest-113151",
     "title": "2027 국가유산 재난안전 공모전",
     "organization": "국가유산청",
@@ -1131,7 +1019,7 @@
     "award": "3천만원 미만~1천만원 이상",
     "award_detail": "200만원",
     "apply_method": "홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113151",
     "source": "씽굿"
   },
@@ -1387,7 +1275,7 @@
     "award": "기타",
     "award_detail": "",
     "apply_method": "이메일",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113279",
     "source": "씽굿"
   },
@@ -1616,22 +1504,6 @@
     "source": "씽굿"
   },
   {
-    "id": "thinkcontest-113354",
-    "title": "[매일경제] 매경 AladdinX AI 창업경진대회 (총 상금 1,700만원)",
-    "organization": "매일경제",
-    "start_date": "2026-12-01",
-    "deadline": "2026-12-20",
-    "category": "기획/아이디어",
-    "category_group": "IT",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음",
-    "award": "3천만원 미만~1천만원 이상",
-    "award_detail": "1,000만원",
-    "apply_method": "홈페이지",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113354",
-    "source": "씽굿"
-  },
-  {
     "id": "thinkcontest-113373",
     "title": "우리가 쓰는 국민추천제 첫 문장! - 국민추천제 홍보 문구 공모",
     "organization": "인사혁신처",
@@ -1728,22 +1600,6 @@
     "source": "씽굿"
   },
   {
-    "id": "thinkcontest-113395",
-    "title": "더마드라이 AI디어 영상 광고 공모전",
-    "organization": "(주)트루석세스헬스앤메디컬",
-    "start_date": "2026-12-02",
-    "deadline": "2026-12-20",
-    "category": "기획/아이디어, 영상/UCC",
-    "category_group": "ETC",
-    "eligibility": "대학생",
-    "award": "1천만원 미만",
-    "award_detail": "200만원",
-    "apply_method": "접수폼",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113395",
-    "source": "씽굿"
-  },
-  {
     "id": "thinkcontest-113408",
     "title": "2027년 부동산경매 낙찰가 맞추기 전국경연대회",
     "organization": "(주)디지털태인",
@@ -1789,22 +1645,6 @@
     "apply_method": "홈페이지",
     "status": "접수 예정",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113422",
-    "source": "씽굿"
-  },
-  {
-    "id": "thinkcontest-113424",
-    "title": "🎄 2026 AMT 크리스마스 AI 음악 챌린지 – 신나는 크리스마스",
-    "organization": "주식회사 프롬프트뱅크",
-    "start_date": "2026-12-14",
-    "deadline": "2026-12-20",
-    "category": "음악",
-    "category_group": "IT",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음",
-    "award": "기타",
-    "award_detail": "메가커피 쿠폰 4장",
-    "apply_method": "홈페이지",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113424",
     "source": "씽굿"
   },
   {
@@ -2187,7 +2027,7 @@
     "award": "1천만원 미만",
     "award_detail": "100만원",
     "apply_method": "홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113509",
     "source": "씽굿"
   },
@@ -2224,22 +2064,6 @@
     "source": "씽굿"
   },
   {
-    "id": "thinkcontest-113538",
-    "title": "2026 호서대학교 지역문제 해결 청년창업 리빙랩 참여자 모집",
-    "organization": "교육부, 중소벤처기업부, 충청남도, 한국연구재단, 충남앵커센터, 창업진흥원",
-    "start_date": "2026-12-07",
-    "deadline": "2026-12-20",
-    "category": "기획/아이디어, 취업/창업",
-    "category_group": "ETC",
-    "eligibility": "동 연령대 청소년, 대학생, 일반인, 지역 제한",
-    "award": "기타",
-    "award_detail": "우수 3팀 시상 및 2027 창업중심대학 연계",
-    "apply_method": "접수폼",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113538",
-    "source": "씽굿"
-  },
-  {
     "id": "thinkcontest-113540",
     "title": "2026 천안시 AI 기본사회를 위한 아이디어 경진대회",
     "organization": "한국기술교육대학교 앵커사업단",
@@ -2253,22 +2077,6 @@
     "apply_method": "홈페이지",
     "status": "접수 중",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113540",
-    "source": "씽굿"
-  },
-  {
-    "id": "thinkcontest-113541",
-    "title": "제85회 CRAMONG WINTER 디자인 공모전",
-    "organization": "끄라몽",
-    "start_date": "2026-12-04",
-    "deadline": "2026-12-20",
-    "category": "기획/아이디어, 대회, 디자인, 만화/캐릭터, 미술",
-    "category_group": "ETC",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음",
-    "award": "1천만원 미만",
-    "award_detail": "50만원",
-    "apply_method": "홈페이지",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113541",
     "source": "씽굿"
   },
   {
@@ -2333,22 +2141,6 @@
     "apply_method": "홈페이지",
     "status": "접수 중",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113552",
-    "source": "씽굿"
-  },
-  {
-    "id": "thinkcontest-113556",
-    "title": "BAGELJAM : CAMPUS — 서울대학교 AI 게임잼",
-    "organization": "베이글코드",
-    "start_date": "2026-12-08",
-    "deadline": "2026-12-20",
-    "category": "게임/소프트웨어, 기획/아이디어, 디자인, 취업/창업",
-    "category_group": "IT",
-    "eligibility": "대학생, 대학원생, 기타",
-    "award": "3천만원 미만~1천만원 이상",
-    "award_detail": "500만원",
-    "apply_method": "접수폼, 기타",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113556",
     "source": "씽굿"
   },
   {
@@ -2427,7 +2219,7 @@
     "award": "기타",
     "award_detail": "",
     "apply_method": "홈페이지",
-    "status": "접수 예정",
+    "status": "접수 중",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113583",
     "source": "씽굿"
   },
@@ -2571,7 +2363,7 @@
     "award": "기타",
     "award_detail": "70만원",
     "apply_method": "이메일",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113604",
     "source": "씽굿"
   },
@@ -2624,22 +2416,6 @@
     "source": "씽굿"
   },
   {
-    "id": "thinkcontest-113616",
-    "title": "'내셔널지오그래픽 어패럴' 신학기 백팩 고등학생 숏폼 공모전",
-    "organization": "더네이쳐홀딩스",
-    "start_date": "2026-12-07",
-    "deadline": "2026-12-20",
-    "category": "영상/UCC",
-    "category_group": "ETC",
-    "eligibility": "고등학생",
-    "award": "기타",
-    "award_detail": "",
-    "apply_method": "접수폼",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113616",
-    "source": "씽굿"
-  },
-  {
     "id": "thinkcontest-113617",
     "title": "﻿﻿캠퍼스 불편수집소 대학생 창업 아이디어 공모전",
     "organization": "캠퍼스 불편수집소",
@@ -2653,22 +2429,6 @@
     "apply_method": "이메일",
     "status": "접수 예정",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113617",
-    "source": "씽굿"
-  },
-  {
-    "id": "thinkcontest-113618",
-    "title": "한–스리랑카 수교 50주년 기념 로고 공모전",
-    "organization": "외교부",
-    "start_date": "2026-12-01",
-    "deadline": "2026-12-20",
-    "category": "디자인",
-    "category_group": "ETC",
-    "eligibility": "기타",
-    "award": "기타",
-    "award_detail": "미화 500달러",
-    "apply_method": "접수폼",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113618",
     "source": "씽굿"
   },
   {
@@ -2749,22 +2509,6 @@
     "apply_method": "홈페이지",
     "status": "접수 중",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113626",
-    "source": "씽굿"
-  },
-  {
-    "id": "thinkcontest-113631",
-    "title": "﻿2027 관악아트홀 전시실 기획대관사업 공모",
-    "organization": "관악문화재단",
-    "start_date": "2026-12-03",
-    "deadline": "2026-12-20",
-    "category": "미술",
-    "category_group": "ETC",
-    "eligibility": "기타",
-    "award": "기타",
-    "award_detail": "",
-    "apply_method": "접수폼",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113631",
     "source": "씽굿"
   },
   {
@@ -2992,22 +2736,6 @@
     "source": "씽굿"
   },
   {
-    "id": "thinkcontest-113669",
-    "title": "⭐충청남도의회 '조례있슈' 보고, 느끼고, 남기고! 댓글 이벤트⭐",
-    "organization": "충청남도의회",
-    "start_date": "2026-12-09",
-    "deadline": "2026-12-20",
-    "category": "이벤트",
-    "category_group": "ETC",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음",
-    "award": "기타",
-    "award_detail": "",
-    "apply_method": "접수폼",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113669",
-    "source": "씽굿"
-  },
-  {
     "id": "thinkcontest-113673",
     "title": "Sh수협보험 12월 인스타그램 이벤트 <복이의 잃어버린 산타 모자를 찾아라!>",
     "organization": "Sh수협보험",
@@ -3085,22 +2813,6 @@
     "apply_method": "이메일",
     "status": "접수 중",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113680",
-    "source": "씽굿"
-  },
-  {
-    "id": "thinkcontest-113681",
-    "title": "감다쌀 릴스 챌린지",
-    "organization": "사단법인 한국쌀산업연합회",
-    "start_date": "2026-12-11",
-    "deadline": "2026-12-20",
-    "category": "영상/UCC",
-    "category_group": "ETC",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음",
-    "award": "기타",
-    "award_detail": "아이패드에어",
-    "apply_method": "기타",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113681",
     "source": "씽굿"
   },
   {
@@ -3371,7 +3083,7 @@
     "award": "3천만원 미만~1천만원 이상",
     "award_detail": "각 부문 300만원",
     "apply_method": "홈페이지",
-    "status": "접수 예정",
+    "status": "접수 중",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113711",
     "source": "씽굿"
   },
@@ -3504,6 +3216,22 @@
     "source": "씽굿"
   },
   {
+    "id": "thinkcontest-113732",
+    "title": "2027 DOAM OPEN CALL : 도암갤러리 기획 공모",
+    "organization": "도암갤러리",
+    "start_date": "2026-12-15",
+    "deadline": "2027-01-29",
+    "category": "기획/아이디어, 미술",
+    "category_group": "ETC",
+    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음",
+    "award": "기타",
+    "award_detail": "",
+    "apply_method": "이메일",
+    "status": "접수 중",
+    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113732",
+    "source": "씽굿"
+  },
+  {
     "id": "thinkcontest-113733",
     "title": "2027 RE:SSO 스토리 공모전",
     "organization": "RESSO",
@@ -3517,6 +3245,54 @@
     "apply_method": "홈페이지",
     "status": "접수 중",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113733",
+    "source": "씽굿"
+  },
+  {
+    "id": "thinkcontest-113735",
+    "title": "제3회 화성시 영아티스트 콩쿠르 참가자 모집",
+    "organization": "(사)도이치음악협회",
+    "start_date": "2026-12-12",
+    "deadline": "2027-03-07",
+    "category": "대회, 음악",
+    "category_group": "ETC",
+    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인",
+    "award": "1천만원 미만",
+    "award_detail": "50만원",
+    "apply_method": "홈페이지",
+    "status": "접수 중",
+    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113735",
+    "source": "씽굿"
+  },
+  {
+    "id": "thinkcontest-113738",
+    "title": "2027 제11회 ACO 아시아창의력올림피아드 참가자 모집 (말레이시아 쿠알라룸푸르)",
+    "organization": "사단법인 한국학교발명협회",
+    "start_date": "2026-12-16",
+    "deadline": "2027-01-10",
+    "category": "과학, 기획/아이디어, 대회, 해외",
+    "category_group": "ETC",
+    "eligibility": "초등학생, 중학생, 고등학생",
+    "award": "기타",
+    "award_detail": "해당 없음 (상장·트로피 시상)",
+    "apply_method": "홈페이지",
+    "status": "접수 중",
+    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113738",
+    "source": "씽굿"
+  },
+  {
+    "id": "thinkcontest-113746",
+    "title": "W브릿지 신규 회원가입 이벤트! 선착순 600명 배민 3천원 증정(~12/23)",
+    "organization": "한국여성과학기술인육성재단",
+    "start_date": "2026-12-18",
+    "deadline": "2026-12-23",
+    "category": "과학, 취업/창업",
+    "category_group": "ETC",
+    "eligibility": "고등학생, 대학생, 대학원생, 일반인",
+    "award": "기타",
+    "award_detail": "",
+    "apply_method": "접수폼",
+    "status": "마감 임박",
+    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113746",
     "source": "씽굿"
   }
 ]
