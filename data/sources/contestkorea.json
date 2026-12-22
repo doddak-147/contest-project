@@ -1056,22 +1056,6 @@
     "source": "콘테스트코리아"
   },
   {
-    "id": "contestkorea-202611240022",
-    "title": "2027 성평등사회조성사업 정기공모",
-    "organization": "한국여성재단",
-    "start_date": "2026-11-23",
-    "deadline": "2026-12-21",
-    "category": "아이디어•건축•창업",
-    "category_group": "ETC",
-    "eligibility": "일반인 , 해당자 ▶ ( 여성 단체 )",
-    "award": "없음",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "접수 중",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202611240022",
-    "source": "콘테스트코리아"
-  },
-  {
     "id": "contestkorea-202611250007",
     "title": "제14회 국제 e-모빌리티 엑스포 제3회 청소년 국제 컨퍼런스(학술 대회)",
     "organization": "국제e-모빌리티엑스포조직위원회, 미디어제주/주식회사 르네상스테크, 미디어제주",
@@ -2587,7 +2571,7 @@
     "award": "상금+상품(총상금 : 250만원 / 1위 : 150만원 / 커피쿠폰 )",
     "award_detail": "",
     "apply_method": "이메일접수, 우편접수, 방문접수",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612090035",
     "source": "콘테스트코리아"
   },
@@ -2768,22 +2752,6 @@
     "source": "콘테스트코리아"
   },
   {
-    "id": "contestkorea-202612110030",
-    "title": "굿즈 창업 꿈나무 모집! 연무랑길 올빼미 굿즈 팝업",
-    "organization": "맨땅에헤딩즈",
-    "start_date": "2026-12-11",
-    "deadline": "2026-12-21",
-    "category": "아이디어•건축•창업",
-    "category_group": "ETC",
-    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
-    "award": "기타 :전문가 멘토링 / 시제품 제작 지원 / 팝업 현장 판매",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "마감 임박",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612110030",
-    "source": "콘테스트코리아"
-  },
-  {
     "id": "contestkorea-202612110031",
     "title": "무신사 스튜디오 대학생 AI 브랜드 필름 공모전",
     "organization": "무신사 스튜디오",
@@ -2907,7 +2875,7 @@
     "award": "상장",
     "award_detail": "",
     "apply_method": "온라인접수",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612140012",
     "source": "콘테스트코리아"
   },
@@ -2957,6 +2925,22 @@
     "apply_method": "이메일접수",
     "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612150001",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612150004",
+    "title": "이머시브 뮤지컬 < Dear. > 배우 모집",
+    "organization": "(주)스테이지랩코리아",
+    "start_date": "2026-12-14",
+    "deadline": "2026-12-31",
+    "category": "요리•뷰티•배우•오디션",
+    "category_group": "ETC",
+    "eligibility": "일반인",
+    "award": "없음",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612150004",
     "source": "콘테스트코리아"
   },
   {
@@ -3072,6 +3056,38 @@
     "source": "콘테스트코리아"
   },
   {
+    "id": "contestkorea-202612160015",
+    "title": "대경문화예술협회 실버가요제",
+    "organization": "대경문화예술협회",
+    "start_date": "2026-12-03",
+    "deadline": "2026-12-31",
+    "category": "음악•콩쿠르•댄스",
+    "category_group": "ETC",
+    "eligibility": "일반인",
+    "award": "기타 :상금 및 상장, 트로피",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612160015",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612160019",
+    "title": "PMF 2027 오케스트라 아카데미 온라인 영상 오디션",
+    "organization": "PMF 조직위원회(PMF Organizing Committee)",
+    "start_date": "2026-10-30",
+    "deadline": "2027-01-13",
+    "category": "음악•콩쿠르•댄스",
+    "category_group": "ETC",
+    "eligibility": "일반인 , 해당자 ▶ ( 18~29세 오케스트라 악기 연주자 )",
+    "award": "없음",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612160019",
+    "source": "콘테스트코리아"
+  },
+  {
     "id": "contestkorea-202612160029",
     "title": "아엘음악콩쿠르",
     "organization": "아엘문화예술기획",
@@ -3181,6 +3197,38 @@
     "apply_method": "온라인접수",
     "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612180016",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612190003",
+    "title": "VIVID RE:PLAY 2.5 AI 영상 창작 공모전",
+    "organization": "(주)아캐인 /비비드(VIVID)",
+    "start_date": "2026-12-21",
+    "deadline": "2027-01-11",
+    "category": "사진•영상•영화제",
+    "category_group": "IT",
+    "eligibility": "고등학생 , 대학생 , 해당자 ▶ ( 만 15세 이상 )",
+    "award": "상금(총상금 : 800만원 / 1위 : 250만원)",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612190003",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612210038",
+    "title": "2027년 하반기 개관 예정 소사도서관 명칭 공모",
+    "organization": "부천시",
+    "start_date": "2026-12-21",
+    "deadline": "2026-12-30",
+    "category": "네이밍•슬로건",
+    "category_group": "ETC",
+    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+    "award": "기타 :소정의 기념품",
+    "award_detail": "",
+    "apply_method": "온라인접수",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030210001&str_no=202612210038",
     "source": "콘테스트코리아"
   }
 ]
