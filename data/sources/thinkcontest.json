@@ -496,22 +496,6 @@
     "source": "씽굿"
   },
   {
-    "id": "thinkcontest-112097",
-    "title": "2026년 제14회 한옥 디자인 국제 공모전",
-    "organization": "(사)한옥건축학회",
-    "start_date": "2026-10-01",
-    "deadline": "2026-12-24",
-    "category": "디자인",
-    "category_group": "ETC",
-    "eligibility": "대학생, 대학원생, 일반인, 기타",
-    "award": "1천만원 미만",
-    "award_detail": "200만원",
-    "apply_method": "이메일",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112097",
-    "source": "씽굿"
-  },
-  {
     "id": "thinkcontest-112129",
     "title": "제1회 자갈치문학상 공모",
     "organization": "자갈치문학상운영위원회",
@@ -928,22 +912,6 @@
     "source": "씽굿"
   },
   {
-    "id": "thinkcontest-113097",
-    "title": "제 3회 스마트그리드 아이디어 공모전",
-    "organization": "한국스마트그리드협회",
-    "start_date": "2026-11-16",
-    "deadline": "2026-12-24",
-    "category": "과학, 기획/아이디어",
-    "category_group": "ETC",
-    "eligibility": "대학생, 대학원생, 기타",
-    "award": "기타",
-    "award_detail": "50만원",
-    "apply_method": "이메일",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113097",
-    "source": "씽굿"
-  },
-  {
     "id": "thinkcontest-113111",
     "title": "월드 주니어 미술대회(World Junior Art Competition)",
     "organization": "국제파인아트디자인협회",
@@ -1259,7 +1227,7 @@
     "award": "기타",
     "award_detail": "",
     "apply_method": "기타",
-    "status": "접수 예정",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113320",
     "source": "씽굿"
   },
@@ -1789,22 +1757,6 @@
     "apply_method": "홈페이지",
     "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113489",
-    "source": "씽굿"
-  },
-  {
-    "id": "thinkcontest-113491",
-    "title": "2026 지역 중소기업 숏폼 영상 공모전",
-    "organization": "중소벤처기업부",
-    "start_date": "2026-12-04",
-    "deadline": "2026-12-24",
-    "category": "영상/UCC",
-    "category_group": "ETC",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음",
-    "award": "1억 미만~5천만원 이상",
-    "award_detail": "700만원",
-    "apply_method": "접수폼",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113491",
     "source": "씽굿"
   },
   {
@@ -2896,22 +2848,6 @@
     "source": "씽굿"
   },
   {
-    "id": "thinkcontest-113729",
-    "title": "2027 공익·인권 모의재판 경연대회",
-    "organization": "서울대학교 공익법률센터",
-    "start_date": "2026-12-01",
-    "deadline": "2026-12-24",
-    "category": "대회",
-    "category_group": "ETC",
-    "eligibility": "대학생, 대학원생",
-    "award": "기타",
-    "award_detail": "",
-    "apply_method": "접수폼",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113729",
-    "source": "씽굿"
-  },
-  {
     "id": "thinkcontest-113730",
     "title": "제5회 서울예술상 스팍 포커스상 후보작 공모",
     "organization": "서울문화재단",
@@ -3387,7 +3323,7 @@
     "award": "기타",
     "award_detail": "",
     "apply_method": "이메일",
-    "status": "접수 예정",
+    "status": "접수 중",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113823",
     "source": "씽굿"
   },
@@ -3405,6 +3341,54 @@
     "apply_method": "접수폼, 이메일",
     "status": "접수 중",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113829",
+    "source": "씽굿"
+  },
+  {
+    "id": "thinkcontest-113833",
+    "title": "학산문화사 제4회 장르불문 웹툰 공모전",
+    "organization": "주식회사 학산문화사",
+    "start_date": "2026-12-28",
+    "deadline": "2027-02-26",
+    "category": "만화/캐릭터, 미술",
+    "category_group": "IT",
+    "eligibility": "동 연령대 청소년, 대학생, 대학원생, 일반인",
+    "award": "5천만원 미만~3천만원 이상",
+    "award_detail": "1000만원",
+    "apply_method": "이메일",
+    "status": "접수 예정",
+    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113833",
+    "source": "씽굿"
+  },
+  {
+    "id": "thinkcontest-113837",
+    "title": "2027 브릴리언트 인터내셔널 뮤직 콩쿠르",
+    "organization": "브릴리언트 뮤직 아카데미",
+    "start_date": "2026-12-24",
+    "deadline": "2027-12-16",
+    "category": "대회, 음악",
+    "category_group": "ETC",
+    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 대학생, 일반인",
+    "award": "기타",
+    "award_detail": "",
+    "apply_method": "홈페이지",
+    "status": "접수 중",
+    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113837",
+    "source": "씽굿"
+  },
+  {
+    "id": "thinkcontest-113839",
+    "title": "애니메이션 〈인생의 계단〉 BGM 공모전 | 레모네이션",
+    "organization": "레몬사운드",
+    "start_date": "2026-12-22",
+    "deadline": "2027-02-01",
+    "category": "음악",
+    "category_group": "ETC",
+    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음",
+    "award": "기타",
+    "award_detail": "",
+    "apply_method": "홈페이지",
+    "status": "접수 중",
+    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113839",
     "source": "씽굿"
   }
 ]
