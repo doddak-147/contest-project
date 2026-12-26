@@ -219,7 +219,7 @@
     "award": "기타",
     "award_detail": "",
     "apply_method": "홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=109066",
     "source": "씽굿"
   },
@@ -896,22 +896,6 @@
     "source": "씽굿"
   },
   {
-    "id": "thinkcontest-113091",
-    "title": "KCA 글로벌 어린이 삼킴사고 예방 캠페인",
-    "organization": "한국소비자원",
-    "start_date": "2026-11-16",
-    "deadline": "2026-12-25",
-    "category": "이벤트",
-    "category_group": "ETC",
-    "eligibility": "대학생, 대학원생, 일반인, 기타",
-    "award": "기타",
-    "award_detail": "",
-    "apply_method": "접수폼",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113091",
-    "source": "씽굿"
-  },
-  {
     "id": "thinkcontest-113111",
     "title": "월드 주니어 미술대회(World Junior Art Competition)",
     "organization": "국제파인아트디자인협회",
@@ -1584,22 +1568,6 @@
     "source": "씽굿"
   },
   {
-    "id": "thinkcontest-113444",
-    "title": "월간 「삶의 온기」 27. 2월 호 원고 모집",
-    "organization": "도서출판 하영인",
-    "start_date": "2026-12-01",
-    "deadline": "2026-12-25",
-    "category": "문학/수기",
-    "category_group": "ETC",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음",
-    "award": "1천만원 미만",
-    "award_detail": "30,000",
-    "apply_method": "이메일",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113444",
-    "source": "씽굿"
-  },
-  {
     "id": "thinkcontest-113453",
     "title": "통합 진에어 항공기 디자인 & 음원 공모전",
     "organization": "진에어",
@@ -1659,7 +1627,7 @@
     "award": "1천만원 미만",
     "award_detail": "100만원",
     "apply_method": "홈페이지, 기타",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113456",
     "source": "씽굿"
   },
@@ -1899,7 +1867,7 @@
     "award": "1천만원 미만",
     "award_detail": "150만원 상당",
     "apply_method": "홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113540",
     "source": "씽굿"
   },
@@ -2381,22 +2349,6 @@
     "apply_method": "홈페이지",
     "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113646",
-    "source": "씽굿"
-  },
-  {
-    "id": "thinkcontest-113647",
-    "title": "YCU 숏폼 공모전",
-    "organization": "영진사이버대학교",
-    "start_date": "2026-12-04",
-    "deadline": "2026-12-25",
-    "category": "영상/UCC",
-    "category_group": "ETC",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음",
-    "award": "1천만원 미만",
-    "award_detail": "200만 원",
-    "apply_method": "이메일",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113647",
     "source": "씽굿"
   },
   {
