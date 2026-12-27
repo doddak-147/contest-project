@@ -1712,22 +1712,6 @@
     "source": "씽굿"
   },
   {
-    "id": "thinkcontest-113489",
-    "title": "제 2회 모두의 보스 온라인 가요제 개최!!",
-    "organization": "모두의 보스",
-    "start_date": "2026-12-01",
-    "deadline": "2026-12-26",
-    "category": "음악",
-    "category_group": "ETC",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음",
-    "award": "1천만원 미만",
-    "award_detail": "상금 10만 원",
-    "apply_method": "홈페이지",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113489",
-    "source": "씽굿"
-  },
-  {
     "id": "thinkcontest-113498",
     "title": "롯데 디자인 챌린지 2027",
     "organization": "롯데지주",
@@ -2304,22 +2288,6 @@
     "source": "씽굿"
   },
   {
-    "id": "thinkcontest-113641",
-    "title": "[서울시립영등포장애인복지관] 2026년 지역주민과 함께하는 제4회 힐링포스팅",
-    "organization": "서울시립영등포장애인복지관",
-    "start_date": "2026-12-15",
-    "deadline": "2026-12-26",
-    "category": "기획/아이디어, 네이밍/슬로건",
-    "category_group": "ETC",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음, 지역 제한",
-    "award": "기타",
-    "award_detail": "",
-    "apply_method": "접수폼",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113641",
-    "source": "씽굿"
-  },
-  {
     "id": "thinkcontest-113643",
     "title": "AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진대회)",
     "organization": "과학기술정보통신부",
@@ -2667,7 +2635,7 @@
     "award": "1천만원 미만",
     "award_detail": "",
     "apply_method": "기타",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113706",
     "source": "씽굿"
   },
@@ -2923,7 +2891,7 @@
     "award": "기타",
     "award_detail": "",
     "apply_method": "이메일",
-    "status": "접수 예정",
+    "status": "접수 중",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113765",
     "source": "씽굿"
   },

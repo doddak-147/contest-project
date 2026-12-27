@@ -1,83 +1,5 @@
 [
   {
-    "id": "thinkcontest-113641",
-    "title": "[서울시립영등포장애인복지관] 2026년 지역주민과 함께하는 제4회 힐링포스팅",
-    "organization": "서울시립영등포장애인복지관",
-    "start_date": "2026-12-15",
-    "deadline": "2026-12-26",
-    "category": "기획/아이디어, 네이밍/슬로건",
-    "category_group": "ETC",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음, 지역 제한",
-    "award": "기타",
-    "award_detail": "",
-    "apply_method": "접수폼",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113641",
-    "source": "씽굿",
-    "aliases": [
-      "thinkcontest-113641"
-    ],
-    "sources": [
-      {
-        "id": "thinkcontest-113641",
-        "name": "씽굿",
-        "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113641"
-      }
-    ]
-  },
-  {
-    "id": "thinkcontest-113489",
-    "title": "제 2회 모두의 보스 온라인 가요제 개최!!",
-    "organization": "모두의 보스",
-    "start_date": "2026-12-01",
-    "deadline": "2026-12-26",
-    "category": "음악",
-    "category_group": "ETC",
-    "eligibility": "어린이, 초등학생, 중학생, 고등학생, 동 연령대 청소년, 대학생, 대학원생, 일반인, 제한 없음",
-    "award": "1천만원 미만",
-    "award_detail": "상금 10만 원",
-    "apply_method": "홈페이지",
-    "status": "마감 임박",
-    "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113489",
-    "source": "씽굿",
-    "aliases": [
-      "thinkcontest-113489"
-    ],
-    "sources": [
-      {
-        "id": "thinkcontest-113489",
-        "name": "씽굿",
-        "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113489"
-      }
-    ]
-  },
-  {
-    "id": "contestkorea-202612070023",
-    "title": "제 2회 모두의 보스 온라인 가요제 모집",
-    "organization": "모두의 보스",
-    "start_date": "2026-12-01",
-    "deadline": "2026-12-26",
-    "category": "음악•콩쿠르•댄스",
-    "category_group": "ETC",
-    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
-    "award": "상금(총상금 : 10만원 / 1위 : 10만원)",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "접수 중",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612070023",
-    "source": "콘테스트코리아",
-    "aliases": [
-      "contestkorea-202612070023"
-    ],
-    "sources": [
-      {
-        "id": "contestkorea-202612070023",
-        "name": "콘테스트코리아",
-        "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612070023"
-      }
-    ]
-  },
-  {
     "id": "wevity-112927",
     "title": "2026 JST공유대학(원) 드림업(Dream Up) 기업분석 & 창업아이디어 경진대회",
     "organization": "JST공유대학(전북대학교) / 스마트크리에이터",
@@ -5385,7 +5307,7 @@
     "award": "상장",
     "award_detail": "",
     "apply_method": "온라인접수",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612220042",
     "source": "콘테스트코리아",
     "aliases": [
@@ -5593,7 +5515,7 @@
     "award": "없음",
     "award_detail": "",
     "apply_method": "이메일접수",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612090033",
     "source": "콘테스트코리아",
     "aliases": [
@@ -5749,7 +5671,7 @@
     "award": "1천만원 미만",
     "award_detail": "",
     "apply_method": "기타",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113706",
     "source": "씽굿",
     "aliases": [
@@ -8878,7 +8800,7 @@
     "award": "상품(테블릿PC / 동장군축제 종합이용권 2매 / 문화상품권 10만원권 1매 / 포천허브아일랜드 입장권2매 / 기타 상품)",
     "award_detail": "",
     "apply_method": "이메일접수",
-    "status": "접수 예정",
+    "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612210044",
     "source": "콘테스트코리아",
     "aliases": [
@@ -8904,7 +8826,7 @@
     "award": "기타",
     "award_detail": "",
     "apply_method": "이메일",
-    "status": "접수 예정",
+    "status": "접수 중",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113765",
     "source": "씽굿",
     "aliases": [
