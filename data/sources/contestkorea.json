@@ -208,22 +208,6 @@
     "source": "콘테스트코리아"
   },
   {
-    "id": "contestkorea-202611090063",
-    "title": "2027 창작지원 전시작가 공모",
-    "organization": "갤러리 소요",
-    "start_date": "2026-11-09",
-    "deadline": "2026-12-30",
-    "category": "미술•디자인•웹툰",
-    "category_group": "IT",
-    "eligibility": "일반인",
-    "award": "기타 :전시 지원",
-    "award_detail": "",
-    "apply_method": "이메일접수",
-    "status": "접수 중",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202611090063",
-    "source": "콘테스트코리아"
-  },
-  {
     "id": "contestkorea-202611100027",
     "title": "2026 S2엔터테인먼트 상시 이메일 오디션",
     "organization": "S2엔터테인먼트",
@@ -1021,22 +1005,6 @@
     "apply_method": "이메일접수",
     "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202611260016",
-    "source": "콘테스트코리아"
-  },
-  {
-    "id": "contestkorea-202611260019",
-    "title": "2027 K-디카시저널 디카시 신춘문예",
-    "organization": "K-디카시저널",
-    "start_date": "2026-12-01",
-    "deadline": "2026-12-30",
-    "category": "문학•문예",
-    "category_group": "ETC",
-    "eligibility": "일반인",
-    "award": "상금(총상금 : 300만원 / 1위 : 300만원)",
-    "award_detail": "",
-    "apply_method": "이메일접수",
-    "status": "접수 중",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202611260019",
     "source": "콘테스트코리아"
   },
   {
@@ -2640,22 +2608,6 @@
     "source": "콘테스트코리아"
   },
   {
-    "id": "contestkorea-202612160010",
-    "title": "파워그래핀동전패치 단상자 디자인 공모전",
-    "organization": "주식회사 금산패드",
-    "start_date": "2026-12-15",
-    "deadline": "2026-12-30",
-    "category": "미술•디자인•웹툰",
-    "category_group": "IT",
-    "eligibility": "대학생",
-    "award": "상금(총상금 : 290만원 / 1위 : 100만원)",
-    "award_detail": "",
-    "apply_method": "이메일접수",
-    "status": "마감 임박",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612160010",
-    "source": "콘테스트코리아"
-  },
-  {
     "id": "contestkorea-202612160015",
     "title": "대경문화예술협회 실버가요제",
     "organization": "대경문화예술협회",
@@ -2765,22 +2717,6 @@
     "apply_method": "온라인접수",
     "status": "접수 예정",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612160029",
-    "source": "콘테스트코리아"
-  },
-  {
-    "id": "contestkorea-202612160045",
-    "title": "Dobogo AI Series Awards 2027 (도보고 AI 시리즈 어워즈 2027)",
-    "organization": "Dobogo (Fana AI)",
-    "start_date": "2026-12-04",
-    "deadline": "2026-12-30",
-    "category": "사진•영상•영화제",
-    "category_group": "IT",
-    "eligibility": "대학생 , 대학원생 , 일반인 , 외국인",
-    "award": "상금(총상금 : 3,975만원 / 1위 : 1,985만원)",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "마감 임박",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612160045",
     "source": "콘테스트코리아"
   },
   {
@@ -3088,22 +3024,6 @@
     "source": "콘테스트코리아"
   },
   {
-    "id": "contestkorea-202612210038",
-    "title": "2027년 하반기 개관 예정 소사도서관 명칭 공모",
-    "organization": "부천시",
-    "start_date": "2026-12-21",
-    "deadline": "2026-12-30",
-    "category": "네이밍•슬로건",
-    "category_group": "ETC",
-    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
-    "award": "기타 :소정의 기념품",
-    "award_detail": "",
-    "apply_method": "온라인접수",
-    "status": "마감 임박",
-    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030210001&str_no=202612210038",
-    "source": "콘테스트코리아"
-  },
-  {
     "id": "contestkorea-202612210043",
     "title": "2027 창작뮤지컬 〈청산〉 배역·아역·앙상블 공개 오디션",
     "organization": "홍주문화관광재단, 홍성군문화도시센터",
@@ -3234,7 +3154,7 @@
   {
     "id": "contestkorea-202612220015",
     "title": "2027 뮤지컬 <루드윅> 발터(아역) 오디션",
-    "organization": "과수원뮤지컬컴퍼니",
+    "organization": "오차드뮤지컬컴퍼니, (주)오차드씨앤씨",
     "start_date": "2026-12-22",
     "deadline": "2027-01-06",
     "category": "요리•뷰티•배우•오디션",
@@ -3360,6 +3280,22 @@
     "source": "콘테스트코리아"
   },
   {
+    "id": "contestkorea-202612220041",
+    "title": "제 1회 키움증권 AI 트레이딩 에이전트 해커톤",
+    "organization": "키움증권",
+    "start_date": "2026-12-17",
+    "deadline": "2027-01-22",
+    "category": "학문•과학•IT",
+    "category_group": "IT",
+    "eligibility": "대학생 , 대학원생",
+    "award": "상금(총상금 : 1,000만원 / 1위 : 500만원)",
+    "award_detail": "",
+    "apply_method": "온라인접수",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612220041",
+    "source": "콘테스트코리아"
+  },
+  {
     "id": "contestkorea-202612220042",
     "title": "CAU AI 창업 해커톤",
     "organization": "(주)스타트런",
@@ -3373,6 +3309,22 @@
     "apply_method": "온라인접수",
     "status": "마감 임박",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612220042",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612220047",
+    "title": "제10회 ZA 문학 공모전",
+    "organization": "(주)민음인",
+    "start_date": "2027-01-01",
+    "deadline": "2027-02-28",
+    "category": "문학•문예",
+    "category_group": "ETC",
+    "eligibility": "일반인",
+    "award": "상금(총상금 : 450만원 / 1위 : 300만원)",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 예정",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612220047",
     "source": "콘테스트코리아"
   },
   {
@@ -3424,6 +3376,38 @@
     "source": "콘테스트코리아"
   },
   {
+    "id": "contestkorea-202612230015",
+    "title": "2027 플레디스엔터테인먼트(PLEDIS) 아이돌 공개 오디션",
+    "organization": "플레디스엔터테인먼트",
+    "start_date": "2026-12-23",
+    "deadline": "2027-01-14",
+    "category": "요리•뷰티•배우•오디션",
+    "category_group": "ETC",
+    "eligibility": "해당자 ▶ ( 2009년생 및 이후 출생 공모전 대외활동 사이트 : 코브랜드 http://www.cobrand.co.kr )",
+    "award": "없음",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612230015",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612230017",
+    "title": "후지필름 코리아 - Photo Dummy Book Award 2027",
+    "organization": "후지필름일렉트로닉이미징코리아㈜",
+    "start_date": "2027-01-06",
+    "deadline": "2027-02-14",
+    "category": "사진•영상•영화제",
+    "category_group": "ETC",
+    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+    "award": "상금+상품(총상금 : 3,500만원 / 1위 : 2,000만원 / 카메라, 상장 외 )",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 예정",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612230017",
+    "source": "콘테스트코리아"
+  },
+  {
     "id": "contestkorea-202612230020",
     "title": "청년 예술가 도전 프로젝트 BOOST 100",
     "organization": "MnJ문화복지재단",
@@ -3437,6 +3421,70 @@
     "apply_method": "온라인접수",
     "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612230020",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612230021",
+    "title": "2027 장애미술인 미술전시 공모",
+    "organization": "맨션나인",
+    "start_date": "2026-12-21",
+    "deadline": "2027-01-31",
+    "category": "미술•디자인•웹툰",
+    "category_group": "IT",
+    "eligibility": "일반인 , 해당자 ▶ ( 만 19세 이상 성인 장애미술인 )",
+    "award": "기타 :전시 지원",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612230021",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612230033",
+    "title": "2027 낭만러너마라톤",
+    "organization": "(사)중소자영업총연합회",
+    "start_date": "2026-11-04",
+    "deadline": "2027-02-14",
+    "category": "스포츠",
+    "category_group": "ETC",
+    "eligibility": "일반인",
+    "award": "상금(총상금 : 400만원 / 1위 : 30만원)",
+    "award_detail": "",
+    "apply_method": "온라인접수",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030810001&str_no=202612230033",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612230035",
+    "title": "2027 김해 부추 마라톤",
+    "organization": "김해대동면체육회, 전국러닝협회",
+    "start_date": "2026-12-22",
+    "deadline": "2027-02-24",
+    "category": "스포츠",
+    "category_group": "ETC",
+    "eligibility": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+    "award": "상금(총상금 : 220만원 / 1위 : 50만원)",
+    "award_detail": "",
+    "apply_method": "온라인접수",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030810001&str_no=202612230035",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612230041",
+    "title": "2026 교육박물관 특별기획전 연계 공모전",
+    "organization": "교육박물관",
+    "start_date": "2026-11-25",
+    "deadline": "2027-01-17",
+    "category": "문학•문예",
+    "category_group": "ETC",
+    "eligibility": "일반인",
+    "award": "없음",
+    "award_detail": "",
+    "apply_method": "이메일접수",
+    "status": "접수 중",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612230041",
     "source": "콘테스트코리아"
   },
   {
@@ -3524,7 +3572,7 @@
     "title": "2027 제11회 ACO 아시아창의력올림피아드",
     "organization": "한국학교발명협회/한국창의교육평가원",
     "start_date": "2026-12-16",
-    "deadline": "2027-01-10",
+    "deadline": "2027-01-31",
     "category": "학문•과학•IT",
     "category_group": "IT",
     "eligibility": "초등학생 , 중학생 , 고등학생",
@@ -3776,6 +3824,22 @@
     "source": "콘테스트코리아"
   },
   {
+    "id": "contestkorea-202612290003",
+    "title": "[2027 남이섬세계책나라축제] 국제 어린이 미술 공모전",
+    "organization": "세계책나라축제위원회(남이섬)/남이섬교육문화그룹",
+    "start_date": "2027-01-01",
+    "deadline": "2027-02-12",
+    "category": "미술•디자인•웹툰",
+    "category_group": "IT",
+    "eligibility": "유치원 , 초등학생",
+    "award": "기타 :상장, 수상작 남이섬 내 전시",
+    "award_detail": "",
+    "apply_method": "이메일접수, 온라인접수",
+    "status": "접수 예정",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612290003",
+    "source": "콘테스트코리아"
+  },
+  {
     "id": "contestkorea-202612290012",
     "title": "드림어스에듀테인먼트 찾아가는 공연 「뮤지컬 갈라쇼」 팀 멤버(여성 3~4인조)를 모집합니다 :)",
     "organization": "(주)스파클링플래닛/드림어스에듀테인먼트",
@@ -3789,6 +3853,22 @@
     "apply_method": "이메일접수",
     "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612290012",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612290023",
+    "title": "[KR갤러리] 2027년 전시 대관 작가 2차 모집",
+    "organization": "KR갤러리",
+    "start_date": "2027-01-01",
+    "deadline": "2027-01-29",
+    "category": "미술•디자인•웹툰",
+    "category_group": "IT",
+    "eligibility": "대학생 , 일반인",
+    "award": "없음",
+    "award_detail": "",
+    "apply_method": "이메일접수",
+    "status": "접수 예정",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612290023",
     "source": "콘테스트코리아"
   },
   {
@@ -3869,6 +3949,22 @@
     "apply_method": "이메일접수",
     "status": "접수 중",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612290040",
+    "source": "콘테스트코리아"
+  },
+  {
+    "id": "contestkorea-202612300003",
+    "title": "홈앤쇼핑 2027 중소기업 상품 오픈소싱",
+    "organization": "홈앤쇼핑/홈앤쇼핑",
+    "start_date": "2027-01-04",
+    "deadline": "2027-01-24",
+    "category": "아이디어•건축•창업",
+    "category_group": "ETC",
+    "eligibility": "일반인",
+    "award": "기타 :방송판매, 생산자금 선지급, 직매입 등 상품 특성에 따른 맞춤 프로그램 지원",
+    "award_detail": "",
+    "apply_method": "온라인접수",
+    "status": "접수 예정",
+    "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612300003",
     "source": "콘테스트코리아"
   },
   {
