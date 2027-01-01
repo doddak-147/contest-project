@@ -1,40 +1,40 @@
 {
-  "updated_at": "2026-12-31T13:58:24+09:00",
-  "count": 589,
-  "raw_count": 735,
-  "duplicate_count": 146,
+  "updated_at": "2027-01-01T14:18:47+09:00",
+  "count": 467,
+  "raw_count": 597,
+  "duplicate_count": 130,
   "sources": {
     "thinkcontest": {
       "name": "씽굿",
       "url": "https://www.thinkcontest.com/thinkgood/user/contest/index.do",
-      "last_success_at": "2026-12-31T13:57:28+09:00",
+      "last_success_at": "2027-01-01T14:18:01+09:00",
       "scope": "active",
       "max_pages": null,
       "status": "success",
-      "count": 228,
-      "fetched_count": 228,
-      "pages": 32
+      "count": 187,
+      "fetched_count": 187,
+      "pages": 27
     },
     "wevity": {
       "name": "위비티",
       "url": "https://www.wevity.com/?c=find&s=1&gub=1",
-      "last_success_at": "2026-12-31T13:58:24+09:00",
+      "last_success_at": "2027-01-01T14:18:47+09:00",
       "scope": "recent",
       "max_pages": 5,
       "status": "success",
-      "count": 258,
-      "fetched_count": 110,
-      "pages": 8
+      "count": 231,
+      "fetched_count": 97,
+      "pages": 7
     },
     "contestkorea": {
       "name": "콘테스트코리아",
       "url": "https://www.contestkorea.com/sub/list.php?int_gbn=1",
-      "last_success_at": "2026-12-31T13:58:05+09:00",
+      "last_success_at": "2027-01-01T14:18:33+09:00",
       "scope": "recent",
       "max_pages": 5,
       "status": "success",
-      "count": 249,
-      "fetched_count": 60,
+      "count": 179,
+      "fetched_count": 58,
       "pages": 5
     }
   }
