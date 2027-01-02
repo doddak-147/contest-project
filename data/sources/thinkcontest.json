@@ -395,7 +395,7 @@
     "award": "기타",
     "award_detail": "",
     "apply_method": "이메일, 홈페이지",
-    "status": "접수 예정",
+    "status": "접수 중",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112530",
     "source": "씽굿"
   },
@@ -2251,7 +2251,7 @@
     "award": "기타",
     "award_detail": "",
     "apply_method": "홈페이지",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113858",
     "source": "씽굿"
   },

@@ -2265,7 +2265,7 @@
     "award": "기타 :상장, 트로피, 기념품",
     "award_detail": "",
     "apply_method": "온라인접수",
-    "status": "접수 중",
+    "status": "마감 임박",
     "link": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612270002",
     "source": "콘테스트코리아",
     "aliases": [
@@ -3219,6 +3219,32 @@
     ]
   },
   {
+    "id": "wevity-113164",
+    "title": "2027년 군포시청소년수련관 자치기구 청소년 모집",
+    "organization": "군포시청소년수련관",
+    "start_date": "2026-12-10",
+    "deadline": "2027-01-11",
+    "category": "기타",
+    "category_group": "ETC",
+    "eligibility": "기타",
+    "award": "다양한 혜택",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 중",
+    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113164",
+    "source": "위비티",
+    "aliases": [
+      "wevity-113164"
+    ],
+    "sources": [
+      {
+        "id": "wevity-113164",
+        "name": "위비티",
+        "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113164"
+      }
+    ]
+  },
+  {
     "id": "wevity-113066",
     "title": "2028 G20 정상회의 인천유치 넥스트(청년) 서포터즈단 모집﻿",
     "organization": "인천광역시 / 인천광역시자원봉사센터",
@@ -3564,6 +3590,32 @@
     ]
   },
   {
+    "id": "wevity-113150",
+    "title": "제26기(2027년) 파주시 청소년참여위원회 위원 모집",
+    "organization": "파주시",
+    "start_date": "2026-12-11",
+    "deadline": "2027-01-11",
+    "category": "기타",
+    "category_group": "ETC",
+    "eligibility": "기타",
+    "award": "다양한 혜택",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 중",
+    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113150",
+    "source": "위비티",
+    "aliases": [
+      "wevity-113150"
+    ],
+    "sources": [
+      {
+        "id": "wevity-113150",
+        "name": "위비티",
+        "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113150"
+      }
+    ]
+  },
+  {
     "id": "thinkcontest-113768",
     "title": "(재)영월문화관광재단 CI 로고 디자인 공모전",
     "organization": "(재)영월문화관광재단",
@@ -3619,6 +3671,32 @@
         "id": "thinkcontest-113948",
         "name": "씽굿",
         "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113948"
+      }
+    ]
+  },
+  {
+    "id": "wevity-113179",
+    "title": "제2기 중랑 동행 서포터즈 모집",
+    "organization": "서울특별시 중랑구",
+    "start_date": "2027-01-06",
+    "deadline": "2027-01-12",
+    "category": "대외활동/서포터즈",
+    "category_group": "ETC",
+    "eligibility": "기타",
+    "award": "다양한 혜택",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 예정",
+    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113179",
+    "source": "위비티",
+    "aliases": [
+      "wevity-113179"
+    ],
+    "sources": [
+      {
+        "id": "wevity-113179",
+        "name": "위비티",
+        "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113179"
       }
     ]
   },
@@ -3852,6 +3930,32 @@
         "id": "contestkorea-202612230015",
         "name": "콘테스트코리아",
         "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612230015"
+      }
+    ]
+  },
+  {
+    "id": "wevity-113190",
+    "title": "2027 한국식품연구원 대학생 서포터즈 푸디 모집",
+    "organization": "한국식품연구원",
+    "start_date": "2027-01-01",
+    "deadline": "2027-01-14",
+    "category": "대외활동/서포터즈",
+    "category_group": "ETC",
+    "eligibility": "대학생",
+    "award": "다양한 혜택",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 중",
+    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113190",
+    "source": "위비티",
+    "aliases": [
+      "wevity-113190"
+    ],
+    "sources": [
+      {
+        "id": "wevity-113190",
+        "name": "위비티",
+        "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113190"
       }
     ]
   },
@@ -4118,6 +4222,32 @@
         "id": "contestkorea-202612210004",
         "name": "콘테스트코리아",
         "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612210004"
+      }
+    ]
+  },
+  {
+    "id": "wevity-113176",
+    "title": "2027 과천시 SNS시민기자단 공개모집",
+    "organization": "과천시",
+    "start_date": "2027-01-04",
+    "deadline": "2027-01-15",
+    "category": "대외활동/서포터즈",
+    "category_group": "ETC",
+    "eligibility": "일반인, 대학생, 기타",
+    "award": "다양한 혜택",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 예정",
+    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113176",
+    "source": "위비티",
+    "aliases": [
+      "wevity-113176"
+    ],
+    "sources": [
+      {
+        "id": "wevity-113176",
+        "name": "위비티",
+        "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113176"
       }
     ]
   },
@@ -4976,6 +5106,32 @@
     ]
   },
   {
+    "id": "wevity-113155",
+    "title": "PKNU 미디어월 영상 공모전",
+    "organization": "국립부경대학교",
+    "start_date": "2026-12-14",
+    "deadline": "2027-01-17",
+    "category": "영상/UCC/사진",
+    "category_group": "ETC",
+    "eligibility": "기타",
+    "award": "1천만원이하",
+    "award_detail": "50만원",
+    "apply_method": "",
+    "status": "접수 중",
+    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113155",
+    "source": "위비티",
+    "aliases": [
+      "wevity-113155"
+    ],
+    "sources": [
+      {
+        "id": "wevity-113155",
+        "name": "위비티",
+        "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113155"
+      }
+    ]
+  },
+  {
     "id": "wevity-113061",
     "title": "[강원국제개발협력센터] 2026-2027년 SDGs 사진 공모전 (물의 증언)",
     "organization": "강원국제개발협력센터",
@@ -5186,6 +5342,32 @@
         "id": "thinkcontest-113619",
         "name": "씽굿",
         "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113619"
+      }
+    ]
+  },
+  {
+    "id": "wevity-113162",
+    "title": "전남광주통합특별시 도시브랜드 콘텐츠 공모전",
+    "organization": "전남대학교 전남광주인문사회연구원 로컬리티상생연구소",
+    "start_date": "2026-12-14",
+    "deadline": "2027-01-17",
+    "category": "기타",
+    "category_group": "ETC",
+    "eligibility": "기타",
+    "award": "1천만원이하",
+    "award_detail": "100만원",
+    "apply_method": "",
+    "status": "접수 중",
+    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113162",
+    "source": "위비티",
+    "aliases": [
+      "wevity-113162"
+    ],
+    "sources": [
+      {
+        "id": "wevity-113162",
+        "name": "위비티",
+        "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113162"
       }
     ]
   },
@@ -8479,6 +8661,32 @@
     ]
   },
   {
+    "id": "wevity-113195",
+    "title": "야옹이심 일본 태국 중국 미국 여행 eSIM 네이버 블로거 모집",
+    "organization": "야옹이심",
+    "start_date": "2027-01-02",
+    "deadline": "2027-01-31",
+    "category": "기타",
+    "category_group": "ETC",
+    "eligibility": "일반인, 대학생",
+    "award": "다양한 혜택",
+    "award_detail": "",
+    "apply_method": "",
+    "status": "접수 중",
+    "link": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113195",
+    "source": "위비티",
+    "aliases": [
+      "wevity-113195"
+    ],
+    "sources": [
+      {
+        "id": "wevity-113195",
+        "name": "위비티",
+        "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113195"
+      }
+    ]
+  },
+  {
     "id": "thinkcontest-113373",
     "title": "우리가 쓰는 국민추천제 첫 문장! - 국민추천제 홍보 문구 공모",
     "organization": "인사혁신처",
@@ -11741,7 +11949,7 @@
     "award": "기타",
     "award_detail": "",
     "apply_method": "이메일, 홈페이지",
-    "status": "접수 예정",
+    "status": "접수 중",
     "link": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=112530",
     "source": "씽굿",
     "aliases": [
